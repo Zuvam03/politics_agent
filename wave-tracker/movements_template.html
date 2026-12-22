@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Movement Replay</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0c1220;color:#e8edf7;font:14px/1.5 system-ui,Segoe UI,sans-serif;padding:16px;max-width:1100px;margin:auto}
+  h1{font-size:22px} h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#8e9ab5;margin-bottom:8px}
+  .dim{color:#8e9ab5} .card{background:#141c2f;border:1px solid #26314a;border-radius:10px;padding:12px;min-width:0}
+  .bar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;align-items:center}
+  button{font:inherit;color:#e8edf7;background:#141c2f;border:1px solid #26314a;border-radius:20px;padding:4px 12px;cursor:pointer}
+  button.on{background:#e8edf7;color:#0c1220}
+  .grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px}
+  @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+  canvas{display:block;width:100%}
+  .step{padding:8px;border-left:3px solid #26314a;cursor:pointer}
+  .step.on{background:#1d2842;border-left-color:var(--c)}
+</style>
+</head>
+<body>
+<h1>Movement Replay</h1>
+<p class="dim">Pick a movement and press play: see where it started, where it spread and how it ended.</p>
+<div class="bar" id="moves"></div>
+<div class="bar"><button id="play">▶ Replay</button><b id="when"></b></div>
+<div class="grid">
+  <div class="card"><canvas id="map"></canvas></div>
+  <div class="card"><h2>Key events</h2><div id="steps"></div></div>
+</div>
+<div class="card" style="margin-top:12px"><h2>How it ended</h2><p id="ending"></p></div>
+<div class="card" style="margin-top:12px"><h2>Public curiosity (monthly Wikipedia readers)</h2><canvas id="chart"></canvas><p class="dim" id="note"></p></div>
+<p class="dim" style="margin-top:12px">Events and cloud sizes are hand-curated: the size is an editor's judgement, not a head count. Lines join the starting point to places that joined; they show order of spread, not proof that one caused another. ✱ marks a step not yet checked against a source. No state borders are drawn.</p>
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const el = (tag, text) => { const e = document.createElement(tag); if (text != null) e.textContent = text; return e; };
+let m = D.moves[0], at = 0, timer = null, size = {};
+
+// strength of every place after a given step
+function stateAt(n) { const s = {}; m.steps.slice(0, n+1).forEach(step => Object.assign(s, step[3])); return s; }
+function fit(c, ratio) {
+  const w = c.clientWidth, h = Math.round(w*ratio), r = devicePixelRatio || 1;
+  if (c.width !== Math.round(w*r)) { c.width = w*r; c.height = h*r; }
+  const g = c.getContext("2d"); g.setTransform(r,0,0,r,0,0); g.clearRect(0,0,w,h); return [g,w,h];
+}
+function drawMap(ms) {
+  const [g,w,h] = fit($("map"), 1.02), u = w/600, now = stateAt(at);
+  const xy = p => [w*(0.06 + 0.88*(D.city[p][0]-69)/28), h*(0.05 + 0.9*(34-D.city[p][1])/26)];
+  Object.keys(D.city).forEach(p => { const [x,y] = xy(p); g.fillStyle = "#33415f"; g.beginPath(); g.arc(x,y,2,0,7); g.fill(); });
+  const origin = Object.keys(m.steps[0][3])[0], [ox,oy] = xy(origin);
+  const seen = Object.keys(now);
+  seen.forEach(p => { if (p === origin) return; const [x,y] = xy(p);
+    g.strokeStyle = m.color; g.globalAlpha = now[p] ? 0.55 : 0.15; g.lineWidth = 1.2; g.setLineDash([5,5]); g.lineDashOffset = -ms/60;
+    g.beginPath(); g.moveTo(ox,oy); g.quadraticCurveTo((ox+x)/2 + (y-oy)*0.15, (oy+y)/2 - (x-ox)*0.15, x, y); g.stroke(); });
+  g.setLineDash([]); g.globalAlpha = 1; g.textAlign = "center";
+  seen.forEach((p,n) => {
+    size[p] = (size[p] || 0) + ((now[p] || 0) - (size[p] || 0))*0.08;       // clouds swell and shrink smoothly
+    const [x,y] = xy(p), v = size[p];
+    if (v > 0.05) {
+      const rad = (12 + 22*v)*u*(1 + 0.05*Math.sin(ms/500 + n)), gr = g.createRadialGradient(x,y,0,x,y,rad);
+      gr.addColorStop(0, m.color + "dd"); gr.addColorStop(1, m.color + "00");
+      g.fillStyle = gr; g.beginPath(); g.arc(x,y,rad,0,7); g.fill();
+    }
+    g.fillStyle = v > 0.3 ? "#fff" : "#8e9ab5"; g.font = `${Math.max(9, 11*u)}px system-ui`;
+    g.fillText(p + (p === origin ? " (start)" : ""), x, y - 6*u - 2);
+  });
+}
+function drawChart() {
+  const [g,w,h] = fit($("chart"), innerWidth < 600 ? 0.5 : 0.22);
+  const months = [...new Set(Object.values(m.views).flatMap(v => Object.keys(v)))].sort();
+  const year = +m.years.slice(0,4);
+  if (!months.length || year < 2016) {
+    $("note").textContent = "This movement happened before Wikipedia readership was recorded (July 2015), so there is no curve for its active period.";
+    $("chart").style.display = "none"; return;
+  }
+  $("chart").style.display = "block";
+  const langs = {en:["English","#8ab8ff"], hi:["Hindi","#ffd23f"], bn:["Bengali","#2ee6c5"]};
+  const shown = months.filter(x => x >= year + "01" && x <= (year+3) + "12");
+  const max = Math.max(1, ...Object.values(m.views).flatMap(v => shown.map(x => v[x] || 0)));
+  const X = i => 8 + (w-16)*i/Math.max(1, shown.length-1), Y = v => h - 18 - (h-34)*v/max;
+  g.font = "11px system-ui"; g.textAlign = "left";
+  Object.entries(m.views).forEach(([lang, v], n) => { const [name, color] = langs[lang]; g.strokeStyle = g.fillStyle = color; g.lineWidth = 2;
+    g.beginPath(); shown.forEach((x,i) => i ? g.lineTo(X(i), Y(v[x]||0)) : g.moveTo(X(i), Y(v[x]||0))); g.stroke();
+    g.fillText(name, w - 60, 12 + n*14); });
+  g.fillStyle = "#8e9ab5";
+  shown.forEach((x,i) => { if (x.endsWith("01")) g.fillText(x.slice(0,4), X(i), h-4); });
+  g.fillText(`peak ${max.toLocaleString("en-IN")} in a month`, 8, 12);
+  $("note").textContent = "Readers of the article, worldwide, not only in India. It shows curiosity, not support or opposition. A curve can start late if the article was renamed (the farmers one begins in January 2021, missing the first weeks in Delhi).";
+}
+function show(n) {
+  at = n; $("when").textContent = m.steps[n][0] + " · " + m.steps[n][1];
+  [...$("steps").children].forEach((c,i) => c.classList.toggle("on", i === n));
+}
+function pick(x) {
+  stop(); m = x; size = {};
+  document.body.style.setProperty("--c", m.color);
+  [...$("moves").children].forEach(b => b.classList.toggle("on", b.dataset.n === m.name));
+  $("steps").replaceChildren(...m.steps.map((s,i) => {
+    const d = el("div"); d.className = "step"; d.append(el("b", s[0] + " · " + s[1] + (s[4] ? "" : " ✱")), el("div", s[2]));
+    d.onclick = () => { stop(); show(i); }; return d; }));
+  $("ending").textContent = m.ending;
+  show(0); drawChart();
+}
+function stop() { clearInterval(timer); timer = null; $("play").textContent = "▶ Replay"; }
+$("play").onclick = () => {
+  if (timer) return stop();
+  if (at === m.steps.length-1) { size = {}; show(0); }
+  $("play").textContent = "❚❚ Pause";
+  timer = setInterval(() => { if (at >= m.steps.length-1) return stop(); show(at+1); }, 2200);
+};
+D.moves.forEach(x => { const b = el("button", `${x.name} (${x.years})`); b.dataset.n = x.name; b.onclick = () => { pick(x); $("play").click(); }; $("moves").append(b); });
+addEventListener("resize", drawChart);
+pick(D.moves[3]);
+(function frame(ms){ drawMap(ms || 0); requestAnimationFrame(frame); })();
+</script>
+</body>
+</html>

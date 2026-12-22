@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vite/
+__pycache__/
+*.pyc
+.env
+*.env
+keys.env
+*.egg-info/
+.claude/settings.local.json

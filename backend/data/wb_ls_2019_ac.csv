@@ -1,0 +1,883 @@
+pc_name,ac_no,ac_name,candidate,party,votes
+Cooch Behar,2,Mathabhanga,,BJP,107063
+Cooch Behar,2,Mathabhanga,,AITC,86188
+Cooch Behar,2,Mathabhanga,,AIFB,5757
+Cooch Behar,3,Cooch Behar Uttar,,BJP,118606
+Cooch Behar,3,Cooch Behar Uttar,,AITC,91380
+Cooch Behar,3,Cooch Behar Uttar,,AIFB,9910
+Cooch Behar,4,Cooch Behar Dakshin,,BJP,86431
+Cooch Behar,4,Cooch Behar Dakshin,,AITC,80410
+Cooch Behar,4,Cooch Behar Dakshin,,AIFB,7197
+Cooch Behar,5,Sitalkuchi,,AITC,109771
+Cooch Behar,5,Sitalkuchi,,BJP,108541
+Cooch Behar,5,Sitalkuchi,,AIFB,7000
+Cooch Behar,6,Sitai,,AITC,123130
+Cooch Behar,6,Sitai,,BJP,88469
+Cooch Behar,6,Sitai,,INC,4455
+Cooch Behar,7,Dinhata,,BJP,114981
+Cooch Behar,7,Dinhata,,AITC,99442
+Cooch Behar,7,Dinhata,,AIFB,6037
+Cooch Behar,8,Natabari,,BJP,104543
+Cooch Behar,8,Natabari,,AITC,86018
+Cooch Behar,8,Natabari,,AIFB,7679
+Alipurduars,9,Tufanganj,,BJP,98776
+Alipurduars,9,Tufanganj,,AITC,91290
+Alipurduars,9,Tufanganj,,RSP,5392
+Alipurduars,10,Kumargram,,BJP,116023
+Alipurduars,10,Kumargram,,AITC,87210
+Alipurduars,10,Kumargram,,RSP,9343
+Alipurduars,11,Kalchini,,BJP,111477
+Alipurduars,11,Kalchini,,AITC,64045
+Alipurduars,11,Kalchini,,INC,4860
+Alipurduars,12,Alipurduars,,BJP,114879
+Alipurduars,12,Alipurduars,,AITC,77859
+Alipurduars,12,Alipurduars,,RSP,8455
+Alipurduars,13,Falakata,,BJP,109280
+Alipurduars,13,Falakata,,AITC,82210
+Alipurduars,13,Falakata,,RSP,10248
+Alipurduars,14,Madarihat,,BJP,93488
+Alipurduars,14,Madarihat,,AITC,49650
+Alipurduars,14,Madarihat,,RSP,5586
+Alipurduars,21,Nagrakata,,BJP,103865
+Alipurduars,21,Nagrakata,,AITC,53621
+Alipurduars,21,Nagrakata,,RSP,10641
+Jalpaiguri,1,Mekliganj,,BJP,87140
+Jalpaiguri,1,Mekliganj,,AITC,82435
+Jalpaiguri,1,Mekliganj,,CPI(M),8153
+Jalpaiguri,15,Dhupguri,,BJP,105729
+Jalpaiguri,15,Dhupguri,,AITC,87963
+Jalpaiguri,15,Dhupguri,,CPI(M),13016
+Jalpaiguri,16,Maynaguri,,BJP,110819
+Jalpaiguri,16,Maynaguri,,AITC,96072
+Jalpaiguri,16,Maynaguri,,CPI(M),5916
+Jalpaiguri,17,Jalpaiguri,,BJP,112147
+Jalpaiguri,17,Jalpaiguri,,AITC,72962
+Jalpaiguri,17,Jalpaiguri,,CPI(M),16412
+Jalpaiguri,18,Rajganj,,AITC,94727
+Jalpaiguri,18,Rajganj,,BJP,90407
+Jalpaiguri,18,Rajganj,,CPI(M),9926
+Jalpaiguri,19,Dabgram-Fulbari,,BJP,150566
+Jalpaiguri,19,Dabgram-Fulbari,,AITC,64449
+Jalpaiguri,19,Dabgram-Fulbari,,CPI(M),13408
+Jalpaiguri,20,Mal,,BJP,100998
+Jalpaiguri,20,Mal,,AITC,76939
+Jalpaiguri,20,Mal,,CPI(M),9223
+Darjeeling,22,Kalimpong,,BJP,96877
+Darjeeling,22,Kalimpong,,AITC,34302
+Darjeeling,22,Kalimpong,,AIJAP,3409
+Darjeeling,23,Darjeeling,,BJP,119428
+Darjeeling,23,Darjeeling,,AITC,33604
+Darjeeling,23,Darjeeling,,INC,2761
+Darjeeling,24,Kurseong,,BJP,122393
+Darjeeling,24,Kurseong,,AITC,34796
+Darjeeling,24,Kurseong,,INC,2967
+Darjeeling,25,Matigara-Naxalbari,,BJP,144175
+Darjeeling,25,Matigara-Naxalbari,,AITC,45277
+Darjeeling,25,Matigara-Naxalbari,,CPI(M),14540
+Darjeeling,26,Siliguri,,BJP,105148
+Darjeeling,26,Siliguri,,AITC,39662
+Darjeeling,26,Siliguri,,CPI(M),13901
+Darjeeling,27,Phansidewa,,BJP,107115
+Darjeeling,27,Phansidewa,,AITC,53854
+Darjeeling,27,Phansidewa,,INC,15526
+Darjeeling,28,Chopra,,AITC,94298
+Darjeeling,28,Chopra,,BJP,49521
+Darjeeling,28,Chopra,,INC,22769
+Raiganj,29,Islampur,,AITC,60976
+Raiganj,29,Islampur,,BJP,56531
+Raiganj,29,Islampur,,CPI(M),30479
+Raiganj,30,Goalpokhar,,AITC,79682
+Raiganj,30,Goalpokhar,,BJP,31441
+Raiganj,30,Goalpokhar,,CPI(M),30078
+Raiganj,31,Chakulia,,AITC,59129
+Raiganj,31,Chakulia,,BJP,51304
+Raiganj,31,Chakulia,,CPI(M),40348
+Raiganj,32,Karandighi,,BJP,82009
+Raiganj,32,Karandighi,,AITC,66045
+Raiganj,32,Karandighi,,CPI(M),30488
+Raiganj,33,Hemtabad,,BJP,85738
+Raiganj,33,Hemtabad,,AITC,79562
+Raiganj,33,Hemtabad,,CPI(M),19248
+Raiganj,34,Kaliaganj,,BJP,118895
+Raiganj,34,Kaliaganj,,AITC,62133
+Raiganj,34,Kaliaganj,,CPI(M),19240
+Raiganj,35,Raiganj,,BJP,83944
+Raiganj,35,Raiganj,,AITC,41742
+Raiganj,35,Raiganj,,CPI(M),11429
+Balurghat,36,Itahar,,AITC,87506
+Balurghat,36,Itahar,,BJP,59729
+Balurghat,36,Itahar,,INC,13831
+Balurghat,37,Kushmandi,,AITC,77648
+Balurghat,37,Kushmandi,,BJP,76908
+Balurghat,37,Kushmandi,,RSP,9522
+Balurghat,38,Kumarganj,,AITC,81518
+Balurghat,38,Kumarganj,,BJP,62759
+Balurghat,38,Kumarganj,,RSP,9517
+Balurghat,39,Balurghat,,BJP,81293
+Balurghat,39,Balurghat,,AITC,42277
+Balurghat,39,Balurghat,,RSP,14816
+Balurghat,40,Tapan,,BJP,89737
+Balurghat,40,Tapan,,AITC,66483
+Balurghat,40,Tapan,,RSP,12485
+Balurghat,41,Gangarampur,,BJP,92138
+Balurghat,41,Gangarampur,,AITC,70053
+Balurghat,41,Gangarampur,,RSP,8802
+Balurghat,42,Harirampur,,AITC,79978
+Balurghat,42,Harirampur,,BJP,75013
+Balurghat,42,Harirampur,,RSP,9612
+Maldaha Uttar,43,Habibpur,,BJP,107630
+Maldaha Uttar,43,Habibpur,,AITC,53794
+Maldaha Uttar,43,Habibpur,,INC,11399
+Maldaha Uttar,44,Gazole,,BJP,108351
+Maldaha Uttar,44,Gazole,,AITC,67180
+Maldaha Uttar,44,Gazole,,INC,18550
+Maldaha Uttar,45,Chanchal,,INC,64338
+Maldaha Uttar,45,Chanchal,,AITC,55144
+Maldaha Uttar,45,Chanchal,,BJP,48987
+Maldaha Uttar,46,Harischandrapur,,AITC,63117
+Maldaha Uttar,46,Harischandrapur,,INC,60605
+Maldaha Uttar,46,Harischandrapur,,BJP,47490
+Maldaha Uttar,47,Malatipur,,INC,64438
+Maldaha Uttar,47,Malatipur,,AITC,58794
+Maldaha Uttar,47,Malatipur,,BJP,35488
+Maldaha Uttar,48,Ratua,,AITC,76008
+Maldaha Uttar,48,Ratua,,INC,57913
+Maldaha Uttar,48,Ratua,,BJP,55027
+Maldaha Uttar,50,Maldaha,,BJP,104825
+Maldaha Uttar,50,Maldaha,,AITC,50480
+Maldaha Uttar,50,Maldaha,,INC,27721
+Maldaha Dakshin,49,Manickchak,,BJP,81809
+Maldaha Dakshin,49,Manickchak,,INC,51920
+Maldaha Dakshin,49,Manickchak,,AITC,47785
+Maldaha Dakshin,51,English Bazar,,BJP,132860
+Maldaha Dakshin,51,English Bazar,,AITC,38478
+Maldaha Dakshin,51,English Bazar,,INC,37607
+Maldaha Dakshin,52,Mothabari,,INC,61393
+Maldaha Dakshin,52,Mothabari,,BJP,43054
+Maldaha Dakshin,52,Mothabari,,AITC,36764
+Maldaha Dakshin,53,Sujapur,,INC,91168
+Maldaha Dakshin,53,Sujapur,,AITC,62558
+Maldaha Dakshin,53,Sujapur,,BJP,18848
+Maldaha Dakshin,54,Baishnabnagar,,BJP,81475
+Maldaha Dakshin,54,Baishnabnagar,,AITC,55146
+Maldaha Dakshin,54,Baishnabnagar,,INC,52291
+Maldaha Dakshin,55,Farakka,,INC,76107
+Maldaha Dakshin,55,Farakka,,BJP,46886
+Maldaha Dakshin,55,Farakka,,AITC,44528
+Maldaha Dakshin,56,Samserganj,,INC,73054
+Maldaha Dakshin,56,Samserganj,,AITC,65115
+Maldaha Dakshin,56,Samserganj,,BJP,29071
+Jangipur,57,Suti,,AITC,94911
+Jangipur,57,Suti,,BJP,50957
+Jangipur,57,Suti,,INC,29290
+Jangipur,58,Jangipur,,AITC,79527
+Jangipur,58,Jangipur,,BJP,66193
+Jangipur,58,Jangipur,,INC,28934
+Jangipur,59,Raghunathganj,,AITC,93156
+Jangipur,59,Raghunathganj,,INC,30598
+Jangipur,59,Raghunathganj,,BJP,28727
+Jangipur,60,Sagardighi,,AITC,75374
+Jangipur,60,Sagardighi,,BJP,41967
+Jangipur,60,Sagardighi,,INC,40626
+Jangipur,61,Lalgola,,AITC,65128
+Jangipur,61,Lalgola,,INC,46588
+Jangipur,61,Lalgola,,BJP,28172
+Jangipur,65,Nabagram,,AITC,76574
+Jangipur,65,Nabagram,,BJP,51757
+Jangipur,65,Nabagram,,INC,48089
+Jangipur,66,Khargram,,AITC,77848
+Jangipur,66,Khargram,,BJP,48374
+Jangipur,66,Khargram,,INC,31429
+Baharampur,67,Burwan,,INC,65513
+Baharampur,67,Burwan,,AITC,61712
+Baharampur,67,Burwan,,BJP,29902
+Baharampur,68,Kandi,,INC,95290
+Baharampur,68,Kandi,,AITC,59419
+Baharampur,68,Kandi,,BJP,12592
+Baharampur,69,Bharatpur,,AITC,81200
+Baharampur,69,Bharatpur,,INC,73511
+Baharampur,69,Bharatpur,,BJP,14395
+Baharampur,70,Rejinagar,,AITC,99691
+Baharampur,70,Rejinagar,,INC,64309
+Baharampur,70,Rejinagar,,BJP,23041
+Baharampur,71,Beldanga,,AITC,83992
+Baharampur,71,Beldanga,,INC,80904
+Baharampur,71,Beldanga,,BJP,18790
+Baharampur,72,Baharampur,,INC,130190
+Baharampur,72,Baharampur,,AITC,41129
+Baharampur,72,Baharampur,,BJP,25165
+Baharampur,74,Nowda,,AITC,82743
+Baharampur,74,Nowda,,INC,79863
+Baharampur,74,Nowda,,BJP,17346
+Murshidabad,62,Bhagawangola,,AITC,93108
+Murshidabad,62,Bhagawangola,,INC,68136
+Murshidabad,62,Bhagawangola,,CPI(M),25911
+Murshidabad,63,Raninagar,,AITC,94455
+Murshidabad,63,Raninagar,,INC,54993
+Murshidabad,63,Raninagar,,CPI(M),33725
+Murshidabad,64,Murshidabad,,BJP,80966
+Murshidabad,64,Murshidabad,,AITC,77567
+Murshidabad,64,Murshidabad,,INC,39297
+Murshidabad,73,Hariharpara,,AITC,87139
+Murshidabad,73,Hariharpara,,INC,67329
+Murshidabad,73,Hariharpara,,CPI(M),22616
+Murshidabad,75,Domkal,,AITC,84808
+Murshidabad,75,Domkal,,INC,71112
+Murshidabad,75,Domkal,,CPI(M),35719
+Murshidabad,76,Jalangi,,AITC,79434
+Murshidabad,76,Jalangi,,INC,54757
+Murshidabad,76,Jalangi,,BJP,34941
+Murshidabad,77,Karimpur,,AITC,87513
+Murshidabad,77,Karimpur,,BJP,73173
+Murshidabad,77,Karimpur,,INC,22097
+Krishnanagar,78,Tehatta,,BJP,89430
+Krishnanagar,78,Tehatta,,AITC,87369
+Krishnanagar,78,Tehatta,,CPI(M),18087
+Krishnanagar,79,Palashipara,,AITC,95195
+Krishnanagar,79,Palashipara,,BJP,59135
+Krishnanagar,79,Palashipara,,CPI(M),20605
+Krishnanagar,80,Kaliganj,,AITC,99839
+Krishnanagar,80,Kaliganj,,BJP,62611
+Krishnanagar,80,Kaliganj,,CPI(M),18932
+Krishnanagar,81,Nakashipara,,AITC,87893
+Krishnanagar,81,Nakashipara,,BJP,82813
+Krishnanagar,81,Nakashipara,,CPI(M),15978
+Krishnanagar,82,Chapra,,AITC,104975
+Krishnanagar,82,Chapra,,BJP,55603
+Krishnanagar,82,Chapra,,CPI(M),20324
+Krishnanagar,83,Krishnanagar Uttar,,BJP,115875
+Krishnanagar,83,Krishnanagar Uttar,,AITC,62324
+Krishnanagar,83,Krishnanagar Uttar,,CPI(M),10506
+Krishnanagar,85,Krishnanagar Dakshin,,BJP,82781
+Krishnanagar,85,Krishnanagar Dakshin,,AITC,76057
+Krishnanagar,85,Krishnanagar Dakshin,,CPI(M),15584
+Ranaghat,84,Nabadwip,,AITC,88421
+Ranaghat,84,Nabadwip,,BJP,84357
+Ranaghat,84,Nabadwip,,CPI(M),22368
+Ranaghat,86,Santipur,,BJP,112599
+Ranaghat,86,Santipur,,AITC,77587
+Ranaghat,86,Santipur,,CPI(M),11628
+Ranaghat,87,Ranaghat Uttar Paschim,,BJP,119000
+Ranaghat,87,Ranaghat Uttar Paschim,,AITC,74568
+Ranaghat,87,Ranaghat Uttar Paschim,,CPI(M),14121
+Ranaghat,88,Krishnaganj,,BJP,121236
+Ranaghat,88,Krishnaganj,,AITC,83729
+Ranaghat,88,Krishnaganj,,CPI(M),10131
+Ranaghat,89,Ranaghat Uttar Purba,,BJP,116837
+Ranaghat,89,Ranaghat Uttar Purba,,AITC,73611
+Ranaghat,89,Ranaghat Uttar Purba,,CPI(M),6633
+Ranaghat,90,Ranaghat Dakshin,,BJP,124607
+Ranaghat,90,Ranaghat Dakshin,,AITC,79676
+Ranaghat,90,Ranaghat Dakshin,,CPI(M),13913
+Ranaghat,91,Chakdaha,,BJP,101131
+Ranaghat,91,Chakdaha,,AITC,71144
+Ranaghat,91,Chakdaha,,CPI(M),18668
+Bangaon,92,Kalyani,,BJP,93292
+Bangaon,92,Kalyani,,AITC,86236
+Bangaon,92,Kalyani,,CPI(M),16893
+Bangaon,93,Haringhata,,BJP,94366
+Bangaon,93,Haringhata,,AITC,84899
+Bangaon,93,Haringhata,,CPI(M),13454
+Bangaon,94,Bagdah,,BJP,109740
+Bangaon,94,Bagdah,,AITC,85283
+Bangaon,94,Bagdah,,CPI(M),6957
+Bangaon,95,Bongaon Uttar,,BJP,104558
+Bangaon,95,Bongaon Uttar,,AITC,76188
+Bangaon,95,Bongaon Uttar,,CPI(M),9868
+Bangaon,96,Bongaon Dakshin,,BJP,105156
+Bangaon,96,Bongaon Dakshin,,AITC,76628
+Bangaon,96,Bongaon Dakshin,,CPI(M),8212
+Bangaon,97,Gaighata,,BJP,109922
+Bangaon,97,Gaighata,,AITC,73974
+Bangaon,97,Gaighata,,CPI(M),11815
+Bangaon,98,Swarupnagar(SC),,AITC,92174
+Bangaon,98,Swarupnagar(SC),,BJP,68203
+Bangaon,98,Swarupnagar(SC),,CPI(M),22797
+Barrackpur,102,Amdanga,,AITC,98653
+Barrackpur,102,Amdanga,,BJP,62087
+Barrackpur,102,Amdanga,,CPI(M),25352
+Barrackpur,103,Bijpur,,BJP,58912
+Barrackpur,103,Bijpur,,AITC,51016
+Barrackpur,103,Bijpur,,CPI(M),14385
+Barrackpur,104,Naihati,,BJP,65601
+Barrackpur,104,Naihati,,AITC,64375
+Barrackpur,104,Naihati,,CPI(M),13361
+Barrackpur,105,Bhatpara,,BJP,64680
+Barrackpur,105,Bhatpara,,AITC,34973
+Barrackpur,105,Bhatpara,,CPI(M),4524
+Barrackpur,106,Jagatdal,,BJP,77733
+Barrackpur,106,Jagatdal,,AITC,69369
+Barrackpur,106,Jagatdal,,CPI(M),18138
+Barrackpur,107,Noapara,,AITC,78957
+Barrackpur,107,Noapara,,BJP,78431
+Barrackpur,107,Noapara,,CPI(M),24886
+Barrackpur,108,Barrackpur,,BJP,64046
+Barrackpur,108,Barrackpur,,AITC,60527
+Barrackpur,108,Barrackpur,,CPI(M),16708
+Dum Dum,109,Khardaha,,AITC,73767
+Dum Dum,109,Khardaha,,BJP,72499
+Dum Dum,109,Khardaha,,CPI(M),20069
+Dum Dum,110,Dum Dum Uttar,,AITC,83995
+Dum Dum,110,Dum Dum Uttar,,BJP,78346
+Dum Dum,110,Dum Dum Uttar,,CPI(M),35604
+Dum Dum,111,Panihati,,AITC,73802
+Dum Dum,111,Panihati,,BJP,64071
+Dum Dum,111,Panihati,,CPI(M),21770
+Dum Dum,112,Kamarhati,,AITC,63356
+Dum Dum,112,Kamarhati,,BJP,45631
+Dum Dum,112,Kamarhati,,CPI(M),21433
+Dum Dum,113,Baranagar,,AITC,70176
+Dum Dum,113,Baranagar,,BJP,55481
+Dum Dum,113,Baranagar,,CPI(M),23561
+Dum Dum,114,Dum Dum,,AITC,76526
+Dum Dum,114,Dum Dum,,BJP,71414
+Dum Dum,114,Dum Dum,,CPI(M),22600
+Dum Dum,117,Rajarhat Gopalpur,,BJP,70828
+Dum Dum,117,Rajarhat Gopalpur,,AITC,70085
+Dum Dum,117,Rajarhat Gopalpur,,CPI(M),22212
+Barasat,100,Habra,,BJP,97310
+Barasat,100,Habra,,AITC,77858
+Barasat,100,Habra,,AIFB,10115
+Barasat,101,Ashoknagar,,AITC,93109
+Barasat,101,Ashoknagar,,BJP,79592
+Barasat,101,Ashoknagar,,AIFB,19423
+Barasat,115,Rajarhat New Town,,AITC,103343
+Barasat,115,Rajarhat New Town,,BJP,79700
+Barasat,115,Rajarhat New Town,,AIFB,14982
+Barasat,116,Bidhannagar,,BJP,77872
+Barasat,116,Bidhannagar,,AITC,58956
+Barasat,116,Bidhannagar,,AIFB,14314
+Barasat,118,Madhyamgram,,AITC,106815
+Barasat,118,Madhyamgram,,BJP,72379
+Barasat,118,Madhyamgram,,AIFB,24652
+Barasat,119,Barasat,,AITC,93023
+Barasat,119,Barasat,,BJP,89433
+Barasat,119,Barasat,,AIFB,21033
+Barasat,120,Deganga,,AITC,114715
+Barasat,120,Deganga,,BJP,40809
+Barasat,120,Deganga,,AIFB,19298
+Basirhat,99,Baduria,,AITC,96216
+Basirhat,99,Baduria,,BJP,56310
+Basirhat,99,Baduria,,INC,29289
+Basirhat,121,Haroa,,AITC,134543
+Basirhat,121,Haroa,,BJP,36995
+Basirhat,121,Haroa,,INC,17209
+Basirhat,122,Minakhan(SC),,AITC,118433
+Basirhat,122,Minakhan(SC),,BJP,51867
+Basirhat,122,Minakhan(SC),,CPI,10387
+Basirhat,123,Sandeshkhali(ST),,AITC,103600
+Basirhat,123,Sandeshkhali(ST),,BJP,76688
+Basirhat,123,Sandeshkhali(ST),,CPI,5545
+Basirhat,124,Basirhat Dakshin,,AITC,105406
+Basirhat,124,Basirhat Dakshin,,BJP,90506
+Basirhat,124,Basirhat Dakshin,,INC,13949
+Basirhat,125,Basirhat Uttar,,AITC,127736
+Basirhat,125,Basirhat Uttar,,BJP,44980
+Basirhat,125,Basirhat Uttar,,INC,30408
+Basirhat,126,Hingalganj(SC),,AITC,95986
+Basirhat,126,Hingalganj(SC),,BJP,73759
+Basirhat,126,Hingalganj(SC),,CPI,6081
+Jaynagar,127,Gosaba,,AITC,101522
+Jaynagar,127,Gosaba,,BJP,72236
+Jaynagar,127,Gosaba,,RSP,3713
+Jaynagar,128,Basanti,,AITC,113384
+Jaynagar,128,Basanti,,BJP,56927
+Jaynagar,128,Basanti,,RSP,12539
+Jaynagar,129,Kultali,,AITC,87106
+Jaynagar,129,Kultali,,BJP,78695
+Jaynagar,129,Kultali,,SUCI(C),21949
+Jaynagar,136,Jaynagar,,AITC,89672
+Jaynagar,136,Jaynagar,,BJP,73095
+Jaynagar,136,Jaynagar,,SUCI(C),7808
+Jaynagar,138,Canning Paschim,,AITC,102402
+Jaynagar,138,Canning Paschim,,BJP,77056
+Jaynagar,138,Canning Paschim,,RSP,10923
+Jaynagar,139,Canning Purba,,AITC,166897
+Jaynagar,139,Canning Purba,,BJP,23724
+Jaynagar,139,Canning Purba,,RSP,7375
+Jaynagar,141,Magrahat Purba,,AITC,99951
+Jaynagar,141,Magrahat Purba,,BJP,62307
+Jaynagar,141,Magrahat Purba,,RSP,15832
+Mathurapur,130,Patharpratima,,AITC,113060
+Mathurapur,130,Patharpratima,,BJP,77281
+Mathurapur,130,Patharpratima,,CPI(M),17138
+Mathurapur,131,Kakdwip,,AITC,106230
+Mathurapur,131,Kakdwip,,BJP,80747
+Mathurapur,131,Kakdwip,,CPI(M),9730
+Mathurapur,132,Sagar,,AITC,119070
+Mathurapur,132,Sagar,,BJP,87058
+Mathurapur,132,Sagar,,CPI(M),13896
+Mathurapur,133,Kulpi,,AITC,90512
+Mathurapur,133,Kulpi,,BJP,64824
+Mathurapur,133,Kulpi,,CPI(M),10560
+Mathurapur,134,Raidighi,,AITC,104261
+Mathurapur,134,Raidighi,,BJP,91342
+Mathurapur,134,Raidighi,,CPI(M),16123
+Mathurapur,135,Mandirbazar,,AITC,93819
+Mathurapur,135,Mandirbazar,,BJP,72595
+Mathurapur,135,Mandirbazar,,CPI(M),12496
+Mathurapur,142,Magrahat Paschim,,AITC,99511
+Mathurapur,142,Magrahat Paschim,,BJP,48420
+Mathurapur,142,Magrahat Paschim,,CPI(M),12429
+Diamond Harbour,143,Diamond Harbour,,AITC,109134
+Diamond Harbour,143,Diamond Harbour,,BJP,73673
+Diamond Harbour,143,Diamond Harbour,,CPI(M),16904
+Diamond Harbour,144,Falta,,AITC,114689
+Diamond Harbour,144,Falta,,BJP,70912
+Diamond Harbour,144,Falta,,CPI(M),5456
+Diamond Harbour,145,Satgachia,,AITC,111540
+Diamond Harbour,145,Satgachia,,BJP,86761
+Diamond Harbour,145,Satgachia,,CPI(M),14943
+Diamond Harbour,146,Bishnupur,,AITC,117617
+Diamond Harbour,146,Bishnupur,,BJP,73529
+Diamond Harbour,146,Bishnupur,,CPI(M),16642
+Diamond Harbour,155,Maheshtala,,AITC,98092
+Diamond Harbour,155,Maheshtala,,BJP,69252
+Diamond Harbour,155,Maheshtala,,CPI(M),21276
+Diamond Harbour,156,Budge Budge,,AITC,119675
+Diamond Harbour,156,Budge Budge,,BJP,63118
+Diamond Harbour,156,Budge Budge,,CPI(M),9411
+Diamond Harbour,157,Metiaburuz,,AITC,119978
+Diamond Harbour,157,Metiaburuz,,BJP,32802
+Diamond Harbour,157,Metiaburuz,,CPI(M),9201
+Jadavpur,137,Baruipur Purba,,AITC,99719
+Jadavpur,137,Baruipur Purba,,BJP,72214
+Jadavpur,137,Baruipur Purba,,CPI(M),23793
+Jadavpur,140,Baruipur Paschim,,AITC,94359
+Jadavpur,140,Baruipur Paschim,,BJP,59327
+Jadavpur,140,Baruipur Paschim,,CPI(M),30969
+Jadavpur,147,Sonarpur Dakshin,,AITC,88354
+Jadavpur,147,Sonarpur Dakshin,,BJP,73800
+Jadavpur,147,Sonarpur Dakshin,,CPI(M),43550
+Jadavpur,148,Bhangar,,AITC,146723
+Jadavpur,148,Bhangar,,CPI(M),34758
+Jadavpur,148,Bhangar,,BJP,24963
+Jadavpur,150,Jadavpur,,AITC,80670
+Jadavpur,150,Jadavpur,,CPI(M),68515
+Jadavpur,150,Jadavpur,,BJP,48696
+Jadavpur,151,Sonarpur Uttar,,AITC,100167
+Jadavpur,151,Sonarpur Uttar,,BJP,67796
+Jadavpur,151,Sonarpur Uttar,,CPI(M),41159
+Jadavpur,152,Tollygunge,,AITC,77781
+Jadavpur,152,Tollygunge,,CPI(M),58816
+Jadavpur,152,Tollygunge,,BJP,45814
+Kolkata Dakshin,149,Kasba,,AITC,98535
+Kolkata Dakshin,149,Kasba,,BJP,63894
+Kolkata Dakshin,149,Kasba,,CPI(M),29582
+Kolkata Dakshin,153,Behala Purba,,AITC,89341
+Kolkata Dakshin,153,Behala Purba,,BJP,73483
+Kolkata Dakshin,153,Behala Purba,,CPI(M),32794
+Kolkata Dakshin,154,Behala Paschim,,AITC,91216
+Kolkata Dakshin,154,Behala Paschim,,BJP,75051
+Kolkata Dakshin,154,Behala Paschim,,CPI(M),39836
+Kolkata Dakshin,158,Kolkata Port,,AITC,82102
+Kolkata Dakshin,158,Kolkata Port,,BJP,45863
+Kolkata Dakshin,158,Kolkata Port,,INC,8941
+Kolkata Dakshin,159,Bhabanipur,,AITC,61137
+Kolkata Dakshin,159,Bhabanipur,,BJP,57969
+Kolkata Dakshin,159,Bhabanipur,,CPI(M),8700
+Kolkata Dakshin,160,Rashbehari,,BJP,57976
+Kolkata Dakshin,160,Rashbehari,,AITC,52555
+Kolkata Dakshin,160,Rashbehari,,CPI(M),16364
+Kolkata Dakshin,161,Ballygunge,,AITC,97302
+Kolkata Dakshin,161,Ballygunge,,BJP,42850
+Kolkata Dakshin,161,Ballygunge,,INC,8591
+Kolkata Uttar,162,Chowrangee,,AITC,65445
+Kolkata Uttar,162,Chowrangee,,BJP,38885
+Kolkata Uttar,162,Chowrangee,,INC,6439
+Kolkata Uttar,163,Entally,,AITC,89711
+Kolkata Uttar,163,Entally,,BJP,48391
+Kolkata Uttar,163,Entally,,CPI(M),8137
+Kolkata Uttar,164,Beleghata,,AITC,97583
+Kolkata Uttar,164,Beleghata,,BJP,46681
+Kolkata Uttar,164,Beleghata,,CPI(M),10767
+Kolkata Uttar,165,Jorasanko,,BJP,51147
+Kolkata Uttar,165,Jorasanko,,AITC,47265
+Kolkata Uttar,165,Jorasanko,,CPI(M),6020
+Kolkata Uttar,166,Shyampukur,,BJP,48905
+Kolkata Uttar,166,Shyampukur,,AITC,46735
+Kolkata Uttar,166,Shyampukur,,CPI(M),13569
+Kolkata Uttar,167,Maniktala,,AITC,61134
+Kolkata Uttar,167,Maniktala,,BJP,60273
+Kolkata Uttar,167,Maniktala,,CPI(M),13522
+Kolkata Uttar,168,Kashipur-Belgachia,,AITC,66617
+Kolkata Uttar,168,Kashipur-Belgachia,,BJP,53025
+Kolkata Uttar,168,Kashipur-Belgachia,,CPI(M),14373
+Howrah,169,Bally,,AITC,51951
+Howrah,169,Bally,,BJP,51656
+Howrah,169,Bally,,CPI(M),13125
+Howrah,170,Howrah Uttar,,BJP,67017
+Howrah,170,Howrah Uttar,,AITC,64056
+Howrah,170,Howrah Uttar,,CPI(M),6645
+Howrah,171,Howrah Madhya,,AITC,87747
+Howrah,171,Howrah Madhya,,BJP,69673
+Howrah,171,Howrah Madhya,,CPI(M),14431
+Howrah,172,Shibpur,,AITC,75355
+Howrah,172,Shibpur,,BJP,66644
+Howrah,172,Shibpur,,CPI(M),19933
+Howrah,173,Howrah Dakshin,,AITC,97699
+Howrah,173,Howrah Dakshin,,BJP,73115
+Howrah,173,Howrah Dakshin,,CPI(M),22033
+Howrah,174,Sankrail,,AITC,96124
+Howrah,174,Sankrail,,BJP,75019
+Howrah,174,Sankrail,,CPI(M),18445
+Howrah,175,Panchla,,AITC,103567
+Howrah,175,Panchla,,BJP,69332
+Howrah,175,Panchla,,CPI(M),10809
+Uluberia,176,Uluberia Purba,,AITC,86179
+Uluberia,176,Uluberia Purba,,BJP,66391
+Uluberia,176,Uluberia Purba,,CPI(M),17353
+Uluberia,177,Uluberia Uttar,,AITC,82871
+Uluberia,177,Uluberia Uttar,,BJP,68888
+Uluberia,177,Uluberia Uttar,,CPI(M),10783
+Uluberia,178,Uluberia Dakshin,,AITC,96445
+Uluberia,178,Uluberia Dakshin,,BJP,71498
+Uluberia,178,Uluberia Dakshin,,CPI(M),10574
+Uluberia,179,Shyampur,,AITC,107867
+Uluberia,179,Shyampur,,BJP,76573
+Uluberia,179,Shyampur,,CPI(M),11693
+Uluberia,180,Bagnan,,AITC,109070
+Uluberia,180,Bagnan,,BJP,60776
+Uluberia,180,Bagnan,,CPI(M),10629
+Uluberia,181,Amta,,AITC,104259
+Uluberia,181,Amta,,BJP,66785
+Uluberia,181,Amta,,CPI(M),13763
+Uluberia,182,Udaynarayanpur,,AITC,107926
+Uluberia,182,Udaynarayanpur,,BJP,68105
+Uluberia,182,Udaynarayanpur,,CPI(M),6354
+Sreerampur,183,Jagatballavpur,,AITC,100571
+Sreerampur,183,Jagatballavpur,,BJP,88641
+Sreerampur,183,Jagatballavpur,,CPI(M),18449
+Sreerampur,184,Domjur,,AITC,125410
+Sreerampur,184,Domjur,,BJP,70377
+Sreerampur,184,Domjur,,CPI(M),21674
+Sreerampur,185,Uttarpara,,AITC,75438
+Sreerampur,185,Uttarpara,,BJP,71947
+Sreerampur,185,Uttarpara,,CPI(M),34223
+Sreerampur,186,Sreerampur,,BJP,75326
+Sreerampur,186,Sreerampur,,AITC,72823
+Sreerampur,186,Sreerampur,,CPI(M),19223
+Sreerampur,187,Champdani,,AITC,80930
+Sreerampur,187,Champdani,,BJP,79071
+Sreerampur,187,Champdani,,CPI(M),19292
+Sreerampur,194,Chanditala,,AITC,88101
+Sreerampur,194,Chanditala,,BJP,70885
+Sreerampur,194,Chanditala,,CPI(M),24892
+Sreerampur,195,Jangipara,,AITC,93958
+Sreerampur,195,Jangipara,,BJP,82026
+Sreerampur,195,Jangipara,,CPI(M),14297
+Hooghly,188,Singur,,BJP,93177
+Hooghly,188,Singur,,AITC,82748
+Hooghly,188,Singur,,CPI(M),17632
+Hooghly,189,Chandannagar,,AITC,71196
+Hooghly,189,Chandannagar,,BJP,68321
+Hooghly,189,Chandannagar,,CPI(M),23460
+Hooghly,190,Chunchura,,BJP,116603
+Hooghly,190,Chunchura,,AITC,95587
+Hooghly,190,Chunchura,,CPI(M),22797
+Hooghly,191,Balagarh,,BJP,110175
+Hooghly,191,Balagarh,,AITC,76121
+Hooghly,191,Balagarh,,CPI(M),15163
+Hooghly,192,Pandua,,BJP,89883
+Hooghly,192,Pandua,,AITC,89181
+Hooghly,192,Pandua,,CPI(M),25141
+Hooghly,193,Saptagram,,BJP,94392
+Hooghly,193,Saptagram,,AITC,72807
+Hooghly,193,Saptagram,,CPI(M),9377
+Hooghly,197,Dhanekhali,,AITC,109842
+Hooghly,197,Dhanekhali,,BJP,97480
+Hooghly,197,Dhanekhali,,CPI(M),7759
+Arambagh,196,Haripal,,AITC,95295
+Arambagh,196,Haripal,,BJP,85731
+Arambagh,196,Haripal,,CPI(M),20497
+Arambagh,198,Tarakeswar,,AITC,88096
+Arambagh,198,Tarakeswar,,BJP,83753
+Arambagh,198,Tarakeswar,,CPI(M),15747
+Arambagh,199,Pursurah,,BJP,107759
+Arambagh,199,Pursurah,,AITC,81917
+Arambagh,199,Pursurah,,CPI(M),10887
+Arambagh,200,Arambagh,,AITC,93883
+Arambagh,200,Arambagh,,BJP,89876
+Arambagh,200,Arambagh,,CPI(M),11643
+Arambagh,201,Goghat,,BJP,95284
+Arambagh,201,Goghat,,AITC,87217
+Arambagh,201,Goghat,,CPI(M),14947
+Arambagh,202,Khanakul,,AITC,96405
+Arambagh,202,Khanakul,,BJP,82183
+Arambagh,202,Khanakul,,CPI(M),11825
+Arambagh,232,Chandrakona,,AITC,106800
+Arambagh,232,Chandrakona,,BJP,103169
+Arambagh,232,Chandrakona,,CPI(M),14827
+Tamluk,203,Tamluk,,AITC,93680
+Tamluk,203,Tamluk,,BJP,87132
+Tamluk,203,Tamluk,,CPI(M),27958
+Tamluk,204,Panskura Purba,,AITC,79437
+Tamluk,204,Panskura Purba,,BJP,72057
+Tamluk,204,Panskura Purba,,CPI(M),21054
+Tamluk,206,Moyna,,AITC,100880
+Tamluk,206,Moyna,,BJP,88497
+Tamluk,206,Moyna,,CPI(M),12389
+Tamluk,207,Nandakumar,,AITC,97474
+Tamluk,207,Nandakumar,,BJP,82116
+Tamluk,207,Nandakumar,,CPI(M),24918
+Tamluk,208,Mahisadal,,AITC,96215
+Tamluk,208,Mahisadal,,BJP,79299
+Tamluk,208,Mahisadal,,CPI(M),21835
+Tamluk,209,Haldia,,AITC,125296
+Tamluk,209,Haldia,,BJP,61475
+Tamluk,209,Haldia,,CPI(M),18355
+Tamluk,210,Nandigram,,AITC,130659
+Tamluk,210,Nandigram,,BJP,62268
+Tamluk,210,Nandigram,,CPI(M),9353
+Kanthi,211,Chandipur,,AITC,99573
+Kanthi,211,Chandipur,,BJP,84110
+Kanthi,211,Chandipur,,CPI(M),17119
+Kanthi,212,Patashpur,,AITC,99048
+Kanthi,212,Patashpur,,BJP,84693
+Kanthi,212,Patashpur,,CPI(M),8757
+Kanthi,213,Kanthi Uttar,,AITC,105033
+Kanthi,213,Kanthi Uttar,,BJP,91959
+Kanthi,213,Kanthi Uttar,,CPI(M),11891
+Kanthi,214,Bhagabanpur,,AITC,117197
+Kanthi,214,Bhagabanpur,,BJP,79806
+Kanthi,214,Bhagabanpur,,CPI(M),11750
+Kanthi,215,Khejuri,,AITC,96506
+Kanthi,215,Khejuri,,BJP,90953
+Kanthi,215,Khejuri,,CPI(M),7215
+Kanthi,216,Kanthi Dakshin,,AITC,93792
+Kanthi,216,Kanthi Dakshin,,BJP,74777
+Kanthi,216,Kanthi Dakshin,,CPI(M),8712
+Kanthi,217,Ramnagar,,AITC,100084
+Kanthi,217,Ramnagar,,BJP,92318
+Kanthi,217,Ramnagar,,CPI(M),10558
+Ghatal,205,Panskura Paschim,,BJP,97528
+Ghatal,205,Panskura Paschim,,AITC,94683
+Ghatal,205,Panskura Paschim,,CPI,13074
+Ghatal,226,Sabang,,AITC,94798
+Ghatal,226,Sabang,,BJP,88628
+Ghatal,226,Sabang,,CPI,19318
+Ghatal,227,Pingla,,AITC,99760
+Ghatal,227,Pingla,,BJP,98062
+Ghatal,227,Pingla,,CPI,9893
+Ghatal,229,Debra,,BJP,84618
+Ghatal,229,Debra,,AITC,80599
+Ghatal,229,Debra,,CPI,21636
+Ghatal,230,Daspur,,AITC,99246
+Ghatal,230,Daspur,,BJP,89306
+Ghatal,230,Daspur,,CPI,17569
+Ghatal,231,Ghatal,,AITC,103331
+Ghatal,231,Ghatal,,BJP,97465
+Ghatal,231,Ghatal,,CPI,8156
+Ghatal,235,Keshpur,,AITC,144990
+Ghatal,235,Keshpur,,BJP,52916
+Ghatal,235,Keshpur,,CPI,7297
+Jhargram,220,Nayagram,,BJP,84316
+Jhargram,220,Nayagram,,AITC,80978
+Jhargram,220,Nayagram,,CPI(M),7305
+Jhargram,221,Gopiballavpur,,BJP,89034
+Jhargram,221,Gopiballavpur,,AITC,82205
+Jhargram,221,Gopiballavpur,,CPI(M),6128
+Jhargram,222,Jhargram,,BJP,83812
+Jhargram,222,Jhargram,,AITC,82169
+Jhargram,222,Jhargram,,CPI(M),9571
+Jhargram,233,Garbeta,,BJP,91328
+Jhargram,233,Garbeta,,AITC,84517
+Jhargram,233,Garbeta,,CPI(M),10343
+Jhargram,234,Salboni,,AITC,112431
+Jhargram,234,Salboni,,BJP,103706
+Jhargram,234,Salboni,,CPI(M),11024
+Jhargram,237,Binpur,,AITC,76197
+Jhargram,237,Binpur,,BJP,73138
+Jhargram,237,Binpur,,CPI(M),10301
+Jhargram,238,Bandwan,,BJP,98039
+Jhargram,238,Bandwan,,AITC,95069
+Jhargram,238,Bandwan,,CPI(M),20707
+Medinipur,218,Egra,,BJP,109509
+Medinipur,218,Egra,,AITC,100815
+Medinipur,218,Egra,,CPI,8977
+Medinipur,219,Dantan,,BJP,92413
+Medinipur,219,Dantan,,AITC,85724
+Medinipur,219,Dantan,,CPI,5883
+Medinipur,223,Keshiary,,BJP,100032
+Medinipur,223,Keshiary,,AITC,89158
+Medinipur,223,Keshiary,,CPI,7545
+Medinipur,224,Kharagpur Sadar,,BJP,93425
+Medinipur,224,Kharagpur Sadar,,AITC,48293
+Medinipur,224,Kharagpur Sadar,,INC,8274
+Medinipur,225,Narayangarh,,BJP,97324
+Medinipur,225,Narayangarh,,AITC,88574
+Medinipur,225,Narayangarh,,CPI,11568
+Medinipur,228,Kharagpur,,AITC,89677
+Medinipur,228,Kharagpur,,BJP,80210
+Medinipur,228,Kharagpur,,CPI,10116
+Medinipur,236,Medinipur,,BJP,110372
+Medinipur,236,Medinipur,,AITC,93731
+Medinipur,236,Medinipur,,CPI,9987
+Purulia,239,Balarampur,,BJP,100419
+Purulia,239,Balarampur,,AITC,64950
+Purulia,239,Balarampur,,INC,6709
+Purulia,240,Baghmundi,,BJP,100312
+Purulia,240,Baghmundi,,AITC,47604
+Purulia,240,Baghmundi,,INC,29518
+Purulia,241,Joypur,,BJP,88087
+Purulia,241,Joypur,,AITC,56343
+Purulia,241,Joypur,,INC,26989
+Purulia,242,Purulia,,BJP,102749
+Purulia,242,Purulia,,AITC,66252
+Purulia,242,Purulia,,AIFB,9994
+Purulia,243,Manbazar,,AITC,93897
+Purulia,243,Manbazar,,BJP,83314
+Purulia,243,Manbazar,,AIFB,13440
+Purulia,244,Kashipur,,BJP,91079
+Purulia,244,Kashipur,,AITC,74925
+Purulia,244,Kashipur,,AIFB,7368
+Purulia,245,Para,,BJP,100056
+Purulia,245,Para,,AITC,58814
+Purulia,245,Para,,AIFB,9048
+Bankura,246,Raghunathpur,,BJP,109832
+Bankura,246,Raghunathpur,,AITC,67199
+Bankura,246,Raghunathpur,,CPI(M),11566
+Bankura,247,Saltora,,BJP,89073
+Bankura,247,Saltora,,AITC,74017
+Bankura,247,Saltora,,CPI(M),13648
+Bankura,248,Chhatna,,BJP,95661
+Bankura,248,Chhatna,,AITC,64479
+Bankura,248,Chhatna,,CPI(M),11132
+Bankura,249,Ranibandh,,BJP,93956
+Bankura,249,Ranibandh,,AITC,78142
+Bankura,249,Ranibandh,,CPI(M),16538
+Bankura,250,Raipur,,BJP,83774
+Bankura,250,Raipur,,AITC,80423
+Bankura,250,Raipur,,CPI(M),11418
+Bankura,251,Taldangra,,BJP,87826
+Bankura,251,Taldangra,,AITC,70558
+Bankura,251,Taldangra,,CPI(M),20569
+Bankura,252,Bankura,,BJP,112080
+Bankura,252,Bankura,,AITC,65304
+Bankura,252,Bankura,,CPI(M),15143
+Bishnupur,253,Barjora,,BJP,91736
+Bishnupur,253,Barjora,,AITC,80116
+Bishnupur,253,Barjora,,CPI(M),23171
+Bishnupur,254,Onda,,BJP,106788
+Bishnupur,254,Onda,,AITC,80415
+Bishnupur,254,Onda,,CPI(M),8866
+Bishnupur,255,Bishnupur,,BJP,89806
+Bishnupur,255,Bishnupur,,AITC,66988
+Bishnupur,255,Bishnupur,,CPI(M),13753
+Bishnupur,256,Kotulpur,,BJP,97907
+Bishnupur,256,Kotulpur,,AITC,88808
+Bishnupur,256,Kotulpur,,CPI(M),14081
+Bishnupur,257,Indas,,BJP,98184
+Bishnupur,257,Indas,,AITC,84591
+Bishnupur,257,Indas,,CPI(M),12106
+Bishnupur,258,Sonamukhi,,BJP,98983
+Bishnupur,258,Sonamukhi,,AITC,75148
+Bishnupur,258,Sonamukhi,,CPI(M),11070
+Bishnupur,259,Khandaghosh,,AITC,102494
+Bishnupur,259,Khandaghosh,,BJP,71500
+Bishnupur,259,Khandaghosh,,CPI(M),19451
+Bardhaman Purba,261,Raina,,AITC,113180
+Bardhaman Purba,261,Raina,,BJP,58331
+Bardhaman Purba,261,Raina,,CPI(M),33510
+Bardhaman Purba,262,Jamalpur,,AITC,81941
+Bardhaman Purba,262,Jamalpur,,BJP,78257
+Bardhaman Purba,262,Jamalpur,,CPI(M),26007
+Bardhaman Purba,264,Kalna,,AITC,86357
+Bardhaman Purba,264,Kalna,,BJP,82724
+Bardhaman Purba,264,Kalna,,CPI(M),19661
+Bardhaman Purba,265,Memari,,AITC,86282
+Bardhaman Purba,265,Memari,,BJP,81383
+Bardhaman Purba,265,Memari,,CPI(M),28780
+Bardhaman Purba,268,Purbasthali Dakshin,,AITC,100240
+Bardhaman Purba,268,Purbasthali Dakshin,,BJP,78332
+Bardhaman Purba,268,Purbasthali Dakshin,,CPI(M),17836
+Bardhaman Purba,269,Purbasthali Uttar,,AITC,85174
+Bardhaman Purba,269,Purbasthali Uttar,,BJP,82469
+Bardhaman Purba,269,Purbasthali Uttar,,CPI(M),26763
+Bardhaman Purba,270,Katwa,,BJP,89175
+Bardhaman Purba,270,Katwa,,AITC,87316
+Bardhaman Purba,270,Katwa,,CPI(M),23211
+Bardhaman–Durgapur,260,Bardhaman Dakshin,,AITC,85301
+Bardhaman–Durgapur,260,Bardhaman Dakshin,,BJP,83963
+Bardhaman–Durgapur,260,Bardhaman Dakshin,,CPI(M),18848
+Bardhaman–Durgapur,263,Monteswar,,AITC,95202
+Bardhaman–Durgapur,263,Monteswar,,BJP,67166
+Bardhaman–Durgapur,263,Monteswar,,CPI(M),23435
+Bardhaman–Durgapur,266,Bardhaman Uttar,,AITC,108663
+Bardhaman–Durgapur,266,Bardhaman Uttar,,BJP,80617
+Bardhaman–Durgapur,266,Bardhaman Uttar,,CPI(M),25373
+Bardhaman–Durgapur,267,Bhatar,,AITC,99383
+Bardhaman–Durgapur,267,Bhatar,,BJP,72919
+Bardhaman–Durgapur,267,Bhatar,,CPI(M),21427
+Bardhaman–Durgapur,274,Galsi,,BJP,93177
+Bardhaman–Durgapur,274,Galsi,,AITC,83556
+Bardhaman–Durgapur,274,Galsi,,CPI(M),21712
+Bardhaman–Durgapur,276,Durgapur Purba,,BJP,90455
+Bardhaman–Durgapur,276,Durgapur Purba,,AITC,63864
+Bardhaman–Durgapur,276,Durgapur Purba,,CPI(M),28297
+Bardhaman–Durgapur,277,Durgapur Paschim,,BJP,109153
+Bardhaman–Durgapur,277,Durgapur Paschim,,AITC,59642
+Bardhaman–Durgapur,277,Durgapur Paschim,,CPI(M),22011
+Asansol,275,Pandabeswar,,BJP,70296
+Asansol,275,Pandabeswar,,AITC,64275
+Asansol,275,Pandabeswar,,CPI(M),11583
+Asansol,278,Raniganj,,BJP,92882
+Asansol,278,Raniganj,,AITC,61172
+Asansol,278,Raniganj,,CPI(M),18436
+Asansol,279,Jamuria,,BJP,76051
+Asansol,279,Jamuria,,AITC,57999
+Asansol,279,Jamuria,,CPI(M),15549
+Asansol,280,Asansol Dakshin,,BJP,111021
+Asansol,280,Asansol Dakshin,,AITC,57201
+Asansol,280,Asansol Dakshin,,CPI(M),14394
+Asansol,281,Asansol Uttar,,BJP,98020
+Asansol,281,Asansol Uttar,,AITC,77706
+Asansol,281,Asansol Uttar,,CPI(M),9843
+Asansol,282,Kulti,,BJP,105176
+Asansol,282,Kulti,,AITC,55825
+Asansol,282,Kulti,,CPI(M),5987
+Asansol,283,Barabani,,BJP,79281
+Asansol,283,Barabani,,AITC,61406
+Asansol,283,Barabani,,CPI(M),11761
+Bolpur,271,Ketugram,,AITC,102679
+Bolpur,271,Ketugram,,BJP,75165
+Bolpur,271,Ketugram,,CPI(M),14034
+Bolpur,272,Mangalkot,,AITC,105397
+Bolpur,272,Mangalkot,,BJP,76170
+Bolpur,272,Mangalkot,,CPI(M),13211
+Bolpur,273,Ausgram,,AITC,95460
+Bolpur,273,Ausgram,,BJP,80592
+Bolpur,273,Ausgram,,CPI(M),18391
+Bolpur,286,Bolpur,,AITC,106172
+Bolpur,286,Bolpur,,BJP,90560
+Bolpur,286,Bolpur,,CPI(M),14076
+Bolpur,287,Nanoor,,AITC,108717
+Bolpur,287,Nanoor,,BJP,90986
+Bolpur,287,Nanoor,,CPI(M),14129
+Bolpur,288,Labpur,,AITC,94515
+Bolpur,288,Labpur,,BJP,90712
+Bolpur,288,Labpur,,CPI(M),8217
+Bolpur,290,Mayureswar,,BJP,87260
+Bolpur,290,Mayureswar,,AITC,85501
+Bolpur,290,Mayureswar,,CPI(M),9773
+Birbhum,284,Dubrajpur,,BJP,95466
+Birbhum,284,Dubrajpur,,AITC,80954
+Birbhum,284,Dubrajpur,,CPI(M),7159
+Birbhum,285,Suri,,BJP,100228
+Birbhum,285,Suri,,AITC,91097
+Birbhum,285,Suri,,CPI(M),10120
+Birbhum,289,Sainthia,,BJP,97010
+Birbhum,289,Sainthia,,AITC,96795
+Birbhum,289,Sainthia,,CPI(M),8041
+Birbhum,291,Rampurhat,,BJP,98174
+Birbhum,291,Rampurhat,,AITC,85049
+Birbhum,291,Rampurhat,,CPI(M),13666
+Birbhum,292,Hansan,,AITC,91351
+Birbhum,292,Hansan,,BJP,61441
+Birbhum,292,Hansan,,CPI(M),20040
+Birbhum,293,Nalhati,,AITC,89970
+Birbhum,293,Nalhati,,BJP,62589
+Birbhum,293,Nalhati,,INC,20276
+Birbhum,294,Murarai,,AITC,118210
+Birbhum,294,Murarai,,BJP,48807
+Birbhum,294,Murarai,,CPI(M),18251

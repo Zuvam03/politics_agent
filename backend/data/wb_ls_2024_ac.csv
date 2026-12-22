@@ -1,0 +1,883 @@
+pc_name,ac_no,ac_name,candidate,party,votes
+Cooch Behar,2,Mathabhanga(SC),Nisith Pramanik,BJP,110612
+Cooch Behar,2,Mathabhanga(SC),Jagadish Basunia,AITC,99974
+Cooch Behar,2,Mathabhanga(SC),Nitish Chandra Roy,AIFB,4197
+Cooch Behar,3,Cooch Behar Uttar(SC),Nisith Pramanik,BJP,123859
+Cooch Behar,3,Cooch Behar Uttar(SC),Jagadish Basunia,AITC,105870
+Cooch Behar,3,Cooch Behar Uttar(SC),Nitish Chandra Roy,AIFB,6251
+Cooch Behar,4,Cooch Behar Dakshin,Jagadish Basunia,AITC,95092
+Cooch Behar,4,Cooch Behar Dakshin,Nisith Pramanik,BJP,87383
+Cooch Behar,4,Cooch Behar Dakshin,Nitish Chandra Roy,AIFB,5275
+Cooch Behar,5,Sitalkuchi(SC),Jagadish Basunia,AITC,129633
+Cooch Behar,5,Sitalkuchi(SC),Nisith Pramanik,BJP,113357
+Cooch Behar,5,Sitalkuchi(SC),Nitish Chandra Roy,AIFB,4147
+Cooch Behar,6,Sitai(SC),Jagadish Basunia,AITC,128189
+Cooch Behar,6,Sitai(SC),Nisith Pramanik,BJP,99812
+Cooch Behar,6,Sitai(SC),Nitish Chandra Roy,AIFB,2162
+Cooch Behar,7,Dinhata,Jagadish Basunia,AITC,123072
+Cooch Behar,7,Dinhata,Nisith Pramanik,BJP,105058
+Cooch Behar,7,Dinhata,Nitish Chandra Roy,AIFB,3263
+Cooch Behar,8,Natabari,Nisith Pramanik,BJP,105063
+Cooch Behar,8,Natabari,Jagadish Basunia,AITC,103917
+Cooch Behar,8,Natabari,Nitish Chandra Roy,AIFB,4697
+Alipurduars,9,Tufanganj,Manoj Tigga,BJP,104302
+Alipurduars,9,Tufanganj,Prakash Chik Baraik,AITC,97087
+Alipurduars,9,Tufanganj,Mili Oraon,RSP,4316
+Alipurduars,10,Kumargram(ST),Manoj Tigga,BJP,110394
+Alipurduars,10,Kumargram(ST),Prakash Chik Baraik,AITC,102753
+Alipurduars,10,Kumargram(ST),Mili Oraon,RSP,6514
+Alipurduars,11,Kalchini(ST),Manoj Tigga,BJP,96931
+Alipurduars,11,Kalchini(ST),Prakash Chik Baraik,AITC,81526
+Alipurduars,11,Kalchini(ST),Mili Oraon,RSP,2954
+Alipurduars,12,Alipurduars,Manoj Tigga,BJP,114821
+Alipurduars,12,Alipurduars,Prakash Chik Baraik,AITC,86257
+Alipurduars,12,Alipurduars,Mili Oraon,RSP,7266
+Alipurduars,13,Falakata(SC),Manoj Tigga,BJP,105972
+Alipurduars,13,Falakata(SC),Prakash Chik Baraik,AITC,97006
+Alipurduars,13,Falakata(SC),Mili Oraon,RSP,6704
+Alipurduars,14,Madarihat(ST),Manoj Tigga,BJP,79921
+Alipurduars,14,Madarihat(ST),Prakash Chik Baraik,AITC,68858
+Alipurduars,14,Madarihat(ST),Mili Oraon,RSP,4043
+Alipurduars,21,Nagrakata(ST),Prakash Chik Baraik,AITC,83279
+Alipurduars,21,Nagrakata(ST),Manoj Tigga,BJP,79732
+Alipurduars,21,Nagrakata(ST),Mili Oraon,RSP,7627
+Jalpaiguri,1,Mekliganj(SC),Nirmal Chandra Roy,AITC,94842
+Jalpaiguri,1,Mekliganj(SC),Jayanta Kumar Roy,BJP,92024
+Jalpaiguri,1,Mekliganj(SC),Debraj Barman,CPI(M),6115
+Jalpaiguri,15,Dhupguri(SC),Jayanta Kumar Roy,BJP,106651
+Jalpaiguri,15,Dhupguri(SC),Nirmal Chandra Roy,AITC,100322
+Jalpaiguri,15,Dhupguri(SC),Debraj Barman,CPI(M),9733
+Jalpaiguri,16,Maynaguri(SC),Jayanta Kumar Roy,BJP,112763
+Jalpaiguri,16,Maynaguri(SC),Nirmal Chandra Roy,AITC,108018
+Jalpaiguri,16,Maynaguri(SC),Debraj Barman,CPI(M),5988
+Jalpaiguri,17,Jalpaiguri(SC),Jayanta Kumar Roy,BJP,110008
+Jalpaiguri,17,Jalpaiguri(SC),Nirmal Chandra Roy,AITC,84474
+Jalpaiguri,17,Jalpaiguri(SC),Debraj Barman,CPI(M),20119
+Jalpaiguri,18,Rajganj(SC),Nirmal Chandra Roy,AITC,104594
+Jalpaiguri,18,Rajganj(SC),Jayanta Kumar Roy,BJP,97114
+Jalpaiguri,18,Rajganj(SC),Debraj Barman,CPI(M),10781
+Jalpaiguri,19,Dabgram-Fulbari,Jayanta Kumar Roy,BJP,156023
+Jalpaiguri,19,Dabgram-Fulbari,Nirmal Chandra Roy,AITC,83778
+Jalpaiguri,19,Dabgram-Fulbari,Debraj Barman,CPI(M),11486
+Jalpaiguri,20,Mal(ST),Nirmal Chandra Roy,AITC,101468
+Jalpaiguri,20,Mal(ST),Jayanta Kumar Roy,BJP,88653
+Jalpaiguri,20,Mal(ST),Debraj Barman,CPI(M),9407
+Darjeeling,22,Kalimpong,Raju Bista,BJP,77745
+Darjeeling,22,Kalimpong,Gopal Lama,AITC,54113
+Darjeeling,22,Kalimpong,Munish Tamang,INC,6092
+Darjeeling,23,Darjeeling,Raju Bista,BJP,87252
+Darjeeling,23,Darjeeling,Gopal Lama,AITC,55907
+Darjeeling,23,Darjeeling,Munish Tamang,INC,6691
+Darjeeling,24,Kurseong,Raju Bista,BJP,93981
+Darjeeling,24,Kurseong,Gopal Lama,AITC,55474
+Darjeeling,24,Kurseong,Munish Tamang,INC,5075
+Darjeeling,25,Matigara-Naxalbari(SC),Raju Bista,BJP,154140
+Darjeeling,25,Matigara-Naxalbari(SC),Gopal Lama,AITC,70185
+Darjeeling,25,Matigara-Naxalbari(SC),Munish Tamang,INC,15190
+Darjeeling,26,Siliguri,Raju Bista,BJP,114570
+Darjeeling,26,Siliguri,Gopal Lama,AITC,48561
+Darjeeling,26,Siliguri,Munish Tamang,INC,10732
+Darjeeling,27,Phansidewa(ST),Raju Bista,BJP,106491
+Darjeeling,27,Phansidewa(ST),Gopal Lama,AITC,81273
+Darjeeling,27,Phansidewa(ST),Munish Tamang,INC,13309
+Darjeeling,28,Chopra,Gopal Lama,AITC,133276
+Darjeeling,28,Chopra,Raju Bista,BJP,41145
+Darjeeling,28,Chopra,Munish Tamang,INC,25508
+Raiganj,29,Islampur,Krishna Kalyani,AITC,86994
+Raiganj,29,Islampur,Kartick Chandra Paul,BJP,62987
+Raiganj,29,Islampur,Ali Imran Ramz,INC,15536
+Raiganj,30,Goalpokhar,Krishna Kalyani,AITC,67554
+Raiganj,30,Goalpokhar,Ali Imran Ramz,INC,66888
+Raiganj,30,Goalpokhar,Kartick Chandra Paul,BJP,31884
+Raiganj,31,Chakulia,Ali Imran Ramz,INC,59825
+Raiganj,31,Chakulia,Krishna Kalyani,AITC,58653
+Raiganj,31,Chakulia,Kartick Chandra Paul,BJP,51774
+Raiganj,32,Karandighi,Kartick Chandra Paul,BJP,86135
+Raiganj,32,Karandighi,Krishna Kalyani,AITC,64563
+Raiganj,32,Karandighi,Ali Imran Ramz,INC,55046
+Raiganj,33,Hemtabad(SC),Kartick Chandra Paul,BJP,96161
+Raiganj,33,Hemtabad(SC),Krishna Kalyani,AITC,88366
+Raiganj,33,Hemtabad(SC),Ali Imran Ramz,INC,33115
+Raiganj,34,Kaliaganj(SC),Kartick Chandra Paul,BJP,136301
+Raiganj,34,Kaliaganj(SC),Krishna Kalyani,AITC,78357
+Raiganj,34,Kaliaganj(SC),Ali Imran Ramz,INC,17807
+Raiganj,35,Raiganj,Kartick Chandra Paul,BJP,93402
+Raiganj,35,Raiganj,Krishna Kalyani,AITC,46663
+Raiganj,35,Raiganj,Ali Imran Ramz,INC,14477
+Balurghat,36,Itahar,Biplab Mitra,AITC,97697
+Balurghat,36,Itahar,Sukanta Majumdar,BJP,66928
+Balurghat,36,Itahar,Joydeb Siddhanta,RSP,10999
+Balurghat,37,Kushmandi(SC),Biplab Mitra,AITC,85929
+Balurghat,37,Kushmandi(SC),Sukanta Majumdar,BJP,81406
+Balurghat,37,Kushmandi(SC),Joydeb Siddhanta,RSP,8983
+Balurghat,38,Kumarganj,Biplab Mitra,AITC,88900
+Balurghat,38,Kumarganj,Sukanta Majumdar,BJP,65861
+Balurghat,38,Kumarganj,Joydeb Siddhanta,RSP,6838
+Balurghat,39,Balurghat,Sukanta Majumdar,BJP,89824
+Balurghat,39,Balurghat,Biplab Mitra,AITC,47467
+Balurghat,39,Balurghat,Joydeb Siddhanta,RSP,7427
+Balurghat,40,Tapan(ST),Sukanta Majumdar,BJP,95548
+Balurghat,40,Tapan(ST),Biplab Mitra,AITC,76447
+Balurghat,40,Tapan(ST),Joydeb Siddhanta,RSP,5744
+Balurghat,41,Gangarampur(SC),Sukanta Majumdar,BJP,93813
+Balurghat,41,Gangarampur(SC),Biplab Mitra,AITC,77013
+Balurghat,41,Gangarampur(SC),Joydeb Siddhanta,RSP,6382
+Balurghat,42,Harirampur,Biplab Mitra,AITC,89799
+Balurghat,42,Harirampur,Sukanta Majumdar,BJP,79545
+Balurghat,42,Harirampur,Joydeb Siddhanta,RSP,7708
+Maldaha Uttar,43,Habibpur(ST),Khagen Murmu,BJP,105449
+Maldaha Uttar,43,Habibpur(ST),Prasun Banerjee,AITC,68497
+Maldaha Uttar,43,Habibpur(ST),Mostaque Alam,INC,10645
+Maldaha Uttar,44,Gazole(SC),Khagen Murmu,BJP,113071
+Maldaha Uttar,44,Gazole(SC),Prasun Banerjee,AITC,74200
+Maldaha Uttar,44,Gazole(SC),Mostaque Alam,INC,25215
+Maldaha Uttar,45,Chanchal,Mostaque Alam,INC,67265
+Maldaha Uttar,45,Chanchal,Prasun Banerjee,AITC,66911
+Maldaha Uttar,45,Chanchal,Khagen Murmu,BJP,50623
+Maldaha Uttar,46,Harishchandrapur,Mostaque Alam,INC,74109
+Maldaha Uttar,46,Harishchandrapur,Prasun Banerjee,AITC,69766
+Maldaha Uttar,46,Harishchandrapur,Khagen Murmu,BJP,49433
+Maldaha Uttar,47,Malatipur,Mostaque Alam,INC,77720
+Maldaha Uttar,47,Malatipur,Prasun Banerjee,AITC,61799
+Maldaha Uttar,47,Malatipur,Khagen Murmu,BJP,36156
+Maldaha Uttar,48,Ratua,Mostaque Alam,INC,91880
+Maldaha Uttar,48,Ratua,Prasun Banerjee,AITC,58021
+Maldaha Uttar,48,Ratua,Khagen Murmu,BJP,57908
+Maldaha Uttar,50,Maldaha,Khagen Murmu,BJP,112469
+Maldaha Uttar,50,Maldaha,Prasun Banerjee,AITC,49040
+Maldaha Uttar,50,Maldaha,Mostaque Alam,INC,37229
+Maldaha Dakshin,49,Manikchak,Sreerupa Mitra Chaudhury,BJP,82081
+Maldaha Dakshin,49,Manikchak,Isha Khan Choudhury,INC,73546
+Maldaha Dakshin,49,Manikchak,Shahnawaz Ali Raihan,AITC,33371
+Maldaha Dakshin,51,English Bazar,Sreerupa Mitra Chaudhury,BJP,134222
+Maldaha Dakshin,51,English Bazar,Isha Khan Choudhury,INC,51350
+Maldaha Dakshin,51,English Bazar,Shahnawaz Ali Raihan,AITC,35414
+Maldaha Dakshin,52,Mothabari,Isha Khan Choudhury,INC,77235
+Maldaha Dakshin,52,Mothabari,Sreerupa Mitra Chaudhury,BJP,43101
+Maldaha Dakshin,52,Mothabari,Shahnawaz Ali Raihan,AITC,31547
+Maldaha Dakshin,53,Sujapur,Isha Khan Choudhury,INC,129420
+Maldaha Dakshin,53,Sujapur,Shahnawaz Ali Raihan,AITC,45791
+Maldaha Dakshin,53,Sujapur,Sreerupa Mitra Chaudhury,BJP,18094
+Maldaha Dakshin,54,Baisnabnagar,Sreerupa Mitra Chaudhury,BJP,87953
+Maldaha Dakshin,54,Baisnabnagar,Isha Khan Choudhury,INC,68031
+Maldaha Dakshin,54,Baisnabnagar,Shahnawaz Ali Raihan,AITC,46966
+Maldaha Dakshin,55,Farakka,Isha Khan Choudhury,INC,87765
+Maldaha Dakshin,55,Farakka,Sreerupa Mitra Chaudhury,BJP,47232
+Maldaha Dakshin,55,Farakka,Shahnawaz Ali Raihan,AITC,36931
+Maldaha Dakshin,56,Samserganj,Isha Khan Choudhury,INC,83619
+Maldaha Dakshin,56,Samserganj,Shahnawaz Ali Raihan,AITC,69805
+Maldaha Dakshin,56,Samserganj,Sreerupa Mitra Chaudhury,BJP,28848
+Jangipur,57,Suti,Khalilur Rahaman,AITC,83094
+Jangipur,57,Suti,Murtaza Hossain,INC,63171
+Jangipur,57,Suti,Dhananjay Ghosh,BJP,54152
+Jangipur,58,Jangipur,Dhananjay Ghosh,BJP,73808
+Jangipur,58,Jangipur,Khalilur Rahaman,AITC,70542
+Jangipur,58,Jangipur,Murtaza Hossain,INC,54090
+Jangipur,59,Raghunathganj,Khalilur Rahaman,AITC,77126
+Jangipur,59,Raghunathganj,Murtaza Hossain,INC,73369
+Jangipur,59,Raghunathganj,Dhananjay Ghosh,BJP,27057
+Jangipur,60,Sagardighi,Khalilur Rahaman,AITC,82062
+Jangipur,60,Sagardighi,Murtaza Hossain,INC,50289
+Jangipur,60,Sagardighi,Dhananjay Ghosh,BJP,42742
+Jangipur,61,Lalgola,Murtaza Hossain,INC,81745
+Jangipur,61,Lalgola,Khalilur Rahaman,AITC,67607
+Jangipur,61,Lalgola,Dhananjay Ghosh,BJP,29039
+Jangipur,65,Nabagram(SC),Khalilur Rahaman,AITC,81122
+Jangipur,65,Nabagram(SC),Murtaza Hossain,INC,61484
+Jangipur,65,Nabagram(SC),Dhananjay Ghosh,BJP,58322
+Jangipur,66,Khargram(SC),Khalilur Rahaman,AITC,81896
+Jangipur,66,Khargram(SC),Dhananjay Ghosh,BJP,54748
+Jangipur,66,Khargram(SC),Murtaza Hossain,INC,42957
+Baharampur,67,Burwan(SC),Nirmal Kumar Saha,BJP,63476
+Baharampur,67,Burwan(SC),Yusuf Pathan,AITC,62918
+Baharampur,67,Burwan(SC),Adhir Ranjan Chowdhury,INC,39064
+Baharampur,68,Kandi,Yusuf Pathan,AITC,72763
+Baharampur,68,Kandi,Adhir Ranjan Chowdhury,INC,59808
+Baharampur,68,Kandi,Nirmal Kumar Saha,BJP,50003
+Baharampur,69,Bharatpur,Yusuf Pathan,AITC,78514
+Baharampur,69,Bharatpur,Adhir Ranjan Chowdhury,INC,59956
+Baharampur,69,Bharatpur,Nirmal Kumar Saha,BJP,39385
+Baharampur,70,Rejinagar,Yusuf Pathan,AITC,96834
+Baharampur,70,Rejinagar,Adhir Ranjan Chowdhury,INC,54706
+Baharampur,70,Rejinagar,Nirmal Kumar Saha,BJP,50425
+Baharampur,71,Beldanga,Yusuf Pathan,AITC,77122
+Baharampur,71,Beldanga,Adhir Ranjan Chowdhury,INC,72667
+Baharampur,71,Beldanga,Nirmal Kumar Saha,BJP,50060
+Baharampur,72,Baharampur,Adhir Ranjan Chowdhury,INC,83401
+Baharampur,72,Baharampur,Nirmal Kumar Saha,BJP,76474
+Baharampur,72,Baharampur,Yusuf Pathan,AITC,46994
+Baharampur,74,Nowda,Yusuf Pathan,AITC,88485
+Baharampur,74,Nowda,Adhir Ranjan Chowdhury,INC,68569
+Baharampur,74,Nowda,Nirmal Kumar Saha,BJP,40547
+Murshidabad,62,Bhagabangola,Abu Taher Khan,AITC,110857
+Murshidabad,62,Bhagabangola,Mohammed Salim,CPI(M),87081
+Murshidabad,62,Bhagabangola,Gouri Shankar Ghosh,BJP,18490
+Murshidabad,63,Raninagar,Mohammed Salim,CPI(M),96310
+Murshidabad,63,Raninagar,Abu Taher Khan,AITC,95589
+Murshidabad,63,Raninagar,Gouri Shankar Ghosh,BJP,20495
+Murshidabad,64,Murshidabad,Gouri Shankar Ghosh,BJP,94164
+Murshidabad,64,Murshidabad,Abu Taher Khan,AITC,86313
+Murshidabad,64,Murshidabad,Mohammed Salim,CPI(M),40651
+Murshidabad,73,Hariharpara,Abu Taher Khan,AITC,97299
+Murshidabad,73,Hariharpara,Mohammed Salim,CPI(M),74917
+Murshidabad,73,Hariharpara,Gouri Shankar Ghosh,BJP,24320
+Murshidabad,75,Domkal,Abu Taher Khan,AITC,108805
+Murshidabad,75,Domkal,Mohammed Salim,CPI(M),95334
+Murshidabad,75,Domkal,Gouri Shankar Ghosh,BJP,12065
+Murshidabad,76,Jalangi,Abu Taher Khan,AITC,89482
+Murshidabad,76,Jalangi,Mohammed Salim,CPI(M),83724
+Murshidabad,76,Jalangi,Gouri Shankar Ghosh,BJP,40473
+Murshidabad,77,Karimpur,Abu Taher Khan,AITC,93329
+Murshidabad,77,Karimpur,Gouri Shankar Ghosh,BJP,81006
+Murshidabad,77,Karimpur,Mohammed Salim,CPI(M),39716
+Krishnanagar,78,Tehatta,Amrita Roy,BJP,94589
+Krishnanagar,78,Tehatta,Mahua Moitra,AITC,86233
+Krishnanagar,78,Tehatta,S. M. Saadi,CPI(M),28459
+Krishnanagar,79,Palashipara,Mahua Moitra,AITC,97667
+Krishnanagar,79,Palashipara,Amrita Roy,BJP,63567
+Krishnanagar,79,Palashipara,S. M. Saadi,CPI(M),29364
+Krishnanagar,80,Kaliganj,Mahua Moitra,AITC,94018
+Krishnanagar,80,Kaliganj,Amrita Roy,BJP,63245
+Krishnanagar,80,Kaliganj,S. M. Saadi,CPI(M),36698
+Krishnanagar,81,Nakashipara,Mahua Moitra,AITC,90441
+Krishnanagar,81,Nakashipara,Amrita Roy,BJP,84342
+Krishnanagar,81,Nakashipara,S. M. Saadi,CPI(M),24373
+Krishnanagar,82,Chapra,Mahua Moitra,AITC,113538
+Krishnanagar,82,Chapra,Amrita Roy,BJP,56663
+Krishnanagar,82,Chapra,S. M. Saadi,CPI(M),25084
+Krishnanagar,83,Krishnanagar Uttar,Amrita Roy,BJP,119038
+Krishnanagar,83,Krishnanagar Uttar,Mahua Moitra,AITC,65568
+Krishnanagar,83,Krishnanagar Uttar,S. M. Saadi,CPI(M),11848
+Krishnanagar,85,Krishnanagar Dakshin,Amrita Roy,BJP,86814
+Krishnanagar,85,Krishnanagar Dakshin,Mahua Moitra,AITC,77246
+Krishnanagar,85,Krishnanagar Dakshin,S. M. Saadi,CPI(M),23237
+Ranaghat,84,Nabadwip,Mukut Mani Adhikari,AITC,92208
+Ranaghat,84,Nabadwip,Jagannath Sarkar,BJP,86652
+Ranaghat,84,Nabadwip,Alokesh Das,CPI(M),24346
+Ranaghat,86,Shantipur,Jagannath Sarkar,BJP,110823
+Ranaghat,86,Shantipur,Mukut Mani Adhikari,AITC,80876
+Ranaghat,86,Shantipur,Alokesh Das,CPI(M),17526
+Ranaghat,87,Ranaghat Uttar Paschim,Jagannath Sarkar,BJP,115286
+Ranaghat,87,Ranaghat Uttar Paschim,Mukut Mani Adhikari,AITC,81087
+Ranaghat,87,Ranaghat Uttar Paschim,Alokesh Das,CPI(M),17816
+Ranaghat,88,Krishnaganj(SC),Jagannath Sarkar,BJP,118880
+Ranaghat,88,Krishnaganj(SC),Mukut Mani Adhikari,AITC,91755
+Ranaghat,88,Krishnaganj(SC),Alokesh Das,CPI(M),12761
+Ranaghat,89,Ranaghat Uttar Purba(SC),Jagannath Sarkar,BJP,118534
+Ranaghat,89,Ranaghat Uttar Purba(SC),Mukut Mani Adhikari,AITC,79135
+Ranaghat,89,Ranaghat Uttar Purba(SC),Alokesh Das,CPI(M),10347
+Ranaghat,90,Ranaghat Dakshin(SC),Jagannath Sarkar,BJP,123568
+Ranaghat,90,Ranaghat Dakshin(SC),Mukut Mani Adhikari,AITC,86632
+Ranaghat,90,Ranaghat Dakshin(SC),Alokesh Das,CPI(M),21219
+Ranaghat,91,Chakdaha,Jagannath Sarkar,BJP,104303
+Ranaghat,91,Chakdaha,Mukut Mani Adhikari,AITC,80583
+Ranaghat,91,Chakdaha,Alokesh Das,CPI(M),18955
+Bongaon,92,Kalyani(SC),Shantanu Thakur,BJP,104680
+Bongaon,92,Kalyani(SC),Biswajit Das,AITC,94258
+Bongaon,92,Kalyani(SC),Pradip Biswas,INC,11707
+Bongaon,93,Haringhata(SC),Shantanu Thakur,BJP,98538
+Bongaon,93,Haringhata(SC),Biswajit Das,AITC,87769
+Bongaon,93,Haringhata(SC),Pradip Biswas,INC,7258
+Bongaon,94,Bagdah(SC),Shantanu Thakur,BJP,112704
+Bongaon,94,Bagdah(SC),Biswajit Das,AITC,92090
+Bongaon,94,Bagdah(SC),Pradip Biswas,INC,4839
+Bongaon,95,Bongaon Uttar(SC),Shantanu Thakur,BJP,109848
+Bongaon,95,Bongaon Uttar(SC),Biswajit Das,AITC,84818
+Bongaon,95,Bongaon Uttar(SC),Pradip Biswas,INC,7066
+Bongaon,96,Bongaon Dakshin(SC),Shantanu Thakur,BJP,108457
+Bongaon,96,Bongaon Dakshin(SC),Biswajit Das,AITC,89780
+Bongaon,96,Bongaon Dakshin(SC),Pradip Biswas,INC,4956
+Bongaon,97,Gaighata(SC),Shantanu Thakur,BJP,115191
+Bongaon,97,Gaighata(SC),Biswajit Das,AITC,88186
+Bongaon,97,Gaighata(SC),Pradip Biswas,INC,7671
+Bongaon,98,Swarupnagar(SC),Biswajit Das,AITC,106752
+Bongaon,98,Swarupnagar(SC),Shantanu Thakur,BJP,67534
+Bongaon,98,Swarupnagar(SC),Pradip Biswas,INC,21362
+Barrackpore,102,Amdanga,Partha Bhowmick,AITC,104500
+Barrackpore,102,Amdanga,Arjun Singh,BJP,69227
+Barrackpore,102,Amdanga,Debdut Ghosh,CPI(M),16811
+Barrackpore,103,Bijpur,Partha Bhowmick,AITC,64742
+Barrackpore,103,Bijpur,Arjun Singh,BJP,55071
+Barrackpore,103,Bijpur,Debdut Ghosh,CPI(M),13778
+Barrackpore,104,Naihati,Partha Bhowmick,AITC,75390
+Barrackpore,104,Naihati,Arjun Singh,BJP,59872
+Barrackpore,104,Naihati,Debdut Ghosh,CPI(M),14925
+Barrackpore,105,Bhatpara,Arjun Singh,BJP,58084
+Barrackpore,105,Bhatpara,Partha Bhowmick,AITC,40621
+Barrackpore,105,Bhatpara,Debdut Ghosh,CPI(M),4592
+Barrackpore,106,Jagaddal,Partha Bhowmick,AITC,81963
+Barrackpore,106,Jagaddal,Arjun Singh,BJP,75979
+Barrackpore,106,Jagaddal,Debdut Ghosh,CPI(M),17473
+Barrackpore,107,Noapara,Partha Bhowmick,AITC,86737
+Barrackpore,107,Noapara,Arjun Singh,BJP,74878
+Barrackpore,107,Noapara,Debdut Ghosh,CPI(M),24497
+Barrackpore,108,Barrackpore,Partha Bhowmick,AITC,64533
+Barrackpore,108,Barrackpore,Arjun Singh,BJP,61073
+Barrackpore,108,Barrackpore,Debdut Ghosh,CPI(M),16962
+Dum Dum,109,Khardaha,Saugata Roy,AITC,81000
+Dum Dum,109,Khardaha,Shilbadra Dutta,BJP,70028
+Dum Dum,109,Khardaha,Sujan Chakraborty,CPI(M),32719
+Dum Dum,110,Dum Dum Uttar,Saugata Roy,AITC,86417
+Dum Dum,110,Dum Dum Uttar,Shilbhadra Dutta,BJP,80115
+Dum Dum,110,Dum Dum Uttar,Sujan Chakraborty,CPI(M),45096
+Dum Dum,111,Panihati,Saugata Roy,AITC,71909
+Dum Dum,111,Panihati,Shilbhadra Dutta,BJP,59474
+Dum Dum,111,Panihati,Sujan Chakraborty,CPI(M),35849
+Dum Dum,112,Kamarhati,Saugata Roy,AITC,62011
+Dum Dum,112,Kamarhati,Shilbhadra Dutta,BJP,43211
+Dum Dum,112,Kamarhati,Sujan Chakraborty,CPI(M),33082
+Dum Dum,113,Baranagar,Saugata Roy,AITC,69427
+Dum Dum,113,Baranagar,Shilbhadra Dutta,BJP,57450
+Dum Dum,113,Baranagar,Sujan Chakraborty,CPI(M),29572
+Dum Dum,114,Dum Dum,Saugata Roy,AITC,80289
+Dum Dum,114,Dum Dum,Shilbhadra Dutta,BJP,70698
+Dum Dum,114,Dum Dum,Sujan Chakraborty,CPI(M),32714
+Dum Dum,117,Rajarhat Gopalpur,Saugata Roy,AITC,75236
+Dum Dum,117,Rajarhat Gopalpur,Shilbhadra Dutta,BJP,75162
+Dum Dum,117,Rajarhat Gopalpur,Sujan Chakraborty,CPI(M),30386
+Barasat,100,Habra,Swapan Majumder,BJP,102089
+Barasat,100,Habra,Kakoli Ghosh Dastidar,AITC,82156
+Barasat,100,Habra,Sanjib Chatterjee,AIFB,9314
+Barasat,101,Ashoknagar,Kakoli Ghosh Dastidar,AITC,97801
+Barasat,101,Ashoknagar,Swapan Majumder,BJP,84707
+Barasat,101,Ashoknagar,Tapas Banerjee,AISF,21183
+Barasat,115,Rajarhat New Town,Kakoli Ghosh Dastidar,AITC,119822
+Barasat,115,Rajarhat New Town,Swapan Majumder,BJP,91405
+Barasat,115,Rajarhat New Town,Sanjib Chatterjee,AIFB,15858
+Barasat,116,Bidhannagar,Swapan Majumder,BJP,78883
+Barasat,116,Bidhannagar,Kakoli Ghosh Dastidar,AITC,67727
+Barasat,116,Bidhannagar,Sanjib Chatterjee,AIFB,13936
+Barasat,118,Madhyamgram,Kakoli Ghosh Dastidar,AITC,110832
+Barasat,118,Madhyamgram,Swapan Majumder,BJP,79182
+Barasat,118,Madhyamgram,Tapas Banerjee,AISF,20216
+Barasat,119,Barasat,Kakoli Ghosh Dastidar,AITC,100548
+Barasat,119,Barasat,Swapan Majumder,BJP,97376
+Barasat,119,Barasat,Sanjib Chatterjee,AIFB,21900
+Barasat,120,Deganga,Kakoli Ghosh Dastidar,AITC,110627
+Barasat,120,Deganga,Tapas Banerjee,AISF,50249
+Barasat,120,Deganga,Swapan Majumder,BJP,42382
+Basirhat,99,Baduria,Haji Nurul Islam,AITC,109296
+Basirhat,99,Baduria,Rekha Patra,BJP,58734
+Basirhat,99,Baduria,Akhtar Rahaman Biswas,AISF,20281
+Basirhat,121,Haroa,Haji Nurul Islam,AITC,145356
+Basirhat,121,Haroa,Akhtar Rahaman Biswas,AISF,34365
+Basirhat,121,Haroa,Rekha Patra,BJP,34235
+Basirhat,122,Minakhan(SC),Haji Nurul Islam,AITC,122957
+Basirhat,122,Minakhan(SC),Rekha Patra,BJP,51789
+Basirhat,122,Minakhan(SC),Akhtar Rahaman Biswas,AISF,25204
+Basirhat,123,Sandeshkhali(ST),Rekha Patra,BJP,95862
+Basirhat,123,Sandeshkhali(ST),Haji Nurul Islam,AITC,87475
+Basirhat,123,Sandeshkhali(ST),Akhtar Rahaman Biswas,AISF,7566
+Basirhat,124,Basirhat Dakshin,Haji Nurul Islam,AITC,110182
+Basirhat,124,Basirhat Dakshin,Rekha Patra,BJP,95159
+Basirhat,124,Basirhat Dakshin,Nirapada Sardar,CPI(M),12129
+Basirhat,125,Basirhat Uttar,Haji Nurul Islam,AITC,134562
+Basirhat,125,Basirhat Uttar,Rekha Patra,BJP,51607
+Basirhat,125,Basirhat Uttar,Nirapada Sardar,CPI(M),22574
+Basirhat,126,Hingalganj(SC),Haji Nurul Islam,AITC,91714
+Basirhat,126,Hingalganj(SC),Rekha Patra,BJP,81207
+Basirhat,126,Hingalganj(SC),Nirapada Sardar,CPI(M),7190
+Joynagar,127,Gosaba(SC),Pratima Mondal,AITC,101627
+Joynagar,127,Gosaba(SC),Ashok Kandari,BJP,74775
+Joynagar,127,Gosaba(SC),Meghnath Halder,AISF,3171
+Joynagar,128,Basanti(SC),Pratima Mondal,AITC,132044
+Joynagar,128,Basanti(SC),Ashok Kandari,BJP,54043
+Joynagar,128,Basanti(SC),Meghnath Halder,AISF,12304
+Joynagar,129,Kultali(SC),Pratima Mondal,AITC,118358
+Joynagar,129,Kultali(SC),Ashok Kandari,BJP,79951
+Joynagar,129,Kultali(SC),Meghnath Halder,AISF,9306
+Joynagar,136,Joynagar(SC),Pratima Mondal,AITC,111757
+Joynagar,136,Joynagar(SC),Ashok Kandari,BJP,69467
+Joynagar,136,Joynagar(SC),Samarendra Nath Mandal,RSP,5848
+Joynagar,138,Canning Paschim(SC),Pratima Mondal,AITC,132888
+Joynagar,138,Canning Paschim(SC),Ashok Kandari,BJP,63026
+Joynagar,138,Canning Paschim(SC),Meghnath Halder,AISF,14867
+Joynagar,139,Canning Purba,Pratima Mondal,AITC,184569
+Joynagar,139,Canning Purba,Ashok Kandari,BJP,18345
+Joynagar,139,Canning Purba,Meghnath Halder,AISF,17516
+Joynagar,141,Magrahat Purba(SC),Pratima Mondal,AITC,109810
+Joynagar,141,Magrahat Purba(SC),Ashok Kandari,BJP,62939
+Joynagar,141,Magrahat Purba(SC),Samarendra Nath Mandal,RSP,20646
+Mathurapur,130,Patharpratima,Bapi Halder,AITC,114889
+Mathurapur,130,Patharpratima,Ashok Purkait,BJP,89717
+Mathurapur,130,Patharpratima,Sarat Chandra Halder,CPI(M),9103
+Mathurapur,131,Kakdwip,Bapi Halder,AITC,111884
+Mathurapur,131,Kakdwip,Ashok Purkait,BJP,86478
+Mathurapur,131,Kakdwip,Ajay Kumar Das,AISF,9596
+Mathurapur,132,Sagar,Bapi Halder,AITC,120963
+Mathurapur,132,Sagar,Ashok Purkait,BJP,102248
+Mathurapur,132,Sagar,Sarat Chandra Halder,CPI(M),7409
+Mathurapur,133,Kulpi,Bapi Halder,AITC,92773
+Mathurapur,133,Kulpi,Ashok Purkait,BJP,60727
+Mathurapur,133,Kulpi,Ajay Kumar Das,AISF,24729
+Mathurapur,134,Raidighi,Bapi Halder,AITC,113701
+Mathurapur,134,Raidighi,Ashok Purkait,BJP,92764
+Mathurapur,134,Raidighi,Ajay Kumar Das,AISF,13444
+Mathurapur,135,Mandirbazar(SC),Bapi Halder,AITC,93939
+Mathurapur,135,Mandirbazar(SC),Ashok Purkait,BJP,73528
+Mathurapur,135,Mandirbazar(SC),Ajay Kumar Das,AISF,15549
+Mathurapur,142,Magrahat Paschim,Bapi Halder,AITC,104337
+Mathurapur,142,Magrahat Paschim,Ashok Purkait,BJP,47336
+Mathurapur,142,Magrahat Paschim,Ajay Kumar Das,AISF,17457
+Diamond Harbour,143,Diamond Harbour,Abhishek Banerjee,AITC,147343
+Diamond Harbour,143,Diamond Harbour,Abhijit Das,BJP,43176
+Diamond Harbour,143,Diamond Harbour,Majnu Laskar,AISF,9918
+Diamond Harbour,144,Falta,Abhishek Banerjee,AITC,183635
+Diamond Harbour,144,Falta,Abhijit Das,BJP,15263
+Diamond Harbour,144,Falta,Pratikur Rahaman,CPI(M),2315
+Diamond Harbour,145,Satgachhia,Abhishek Banerjee,AITC,136067
+Diamond Harbour,145,Satgachhia,Abhijit Das,BJP,75449
+Diamond Harbour,145,Satgachhia,Pratikur Rahaman,CPI(M),13537
+Diamond Harbour,146,Bishnupur(SC),Abhishek Banerjee,AITC,140709
+Diamond Harbour,146,Bishnupur(SC),Abhijit Das,BJP,69557
+Diamond Harbour,146,Bishnupur(SC),Pratikur Rahaman,CPI(M),16439
+Diamond Harbour,155,Maheshtala,Abhishek Banerjee,AITC,130063
+Diamond Harbour,155,Maheshtala,Abhijit Das,BJP,60525
+Diamond Harbour,155,Maheshtala,Pratikur Rahaman,CPI(M),22105
+Diamond Harbour,156,Budge Budge,Abhishek Banerjee,AITC,159780
+Diamond Harbour,156,Budge Budge,Abhijit Das,BJP,41942
+Diamond Harbour,156,Budge Budge,Pratikur Rahaman,CPI(M),8087
+Diamond Harbour,157,Metiaburuz,Abhishek Banerjee,AITC,145896
+Diamond Harbour,157,Metiaburuz,Abhijit Das,BJP,30156
+Diamond Harbour,157,Metiaburuz,Pratikur Rahaman,CPI(M),16664
+Jadavpur,137,Baruipur Purba(SC),Saayoni Ghosh,AITC,118938
+Jadavpur,137,Baruipur Purba(SC),Anirban Ganguly,BJP,70162
+Jadavpur,137,Baruipur Purba(SC),Srijan Bhattacharya,CPI(M),22606
+Jadavpur,140,Baruipur Paschim,Saayoni Ghosh,AITC,105413
+Jadavpur,140,Baruipur Paschim,Anirban Ganguly,BJP,65165
+Jadavpur,140,Baruipur Paschim,Srijan Bhattacharya,CPI(M),34383
+Jadavpur,147,Sonarpur Dakshin,Saayoni Ghosh,AITC,97628
+Jadavpur,147,Sonarpur Dakshin,Anirban Ganguly,BJP,87909
+Jadavpur,147,Sonarpur Dakshin,Srijan Bhattacharya,CPI(M),40696
+Jadavpur,148,Bhangar,Saayoni Ghosh,AITC,116486
+Jadavpur,148,Bhangar,Nur Alam Khan,AISF,75004
+Jadavpur,148,Bhangar,Anirban Ganguly,BJP,29211
+Jadavpur,150,Jadavpur,Saayoni Ghosh,AITC,81897
+Jadavpur,150,Jadavpur,Anirban Ganguly,BJP,64048
+Jadavpur,150,Jadavpur,Srijan Bhattacharya,CPI(M),59987
+Jadavpur,151,Sonarpur Uttar,Saayoni Ghosh,AITC,116671
+Jadavpur,151,Sonarpur Uttar,Anirban Ganguly,BJP,84031
+Jadavpur,151,Sonarpur Uttar,Srijan Bhattacharya,CPI(M),38164
+Jadavpur,152,Tollygunge,Saayoni Ghosh,AITC,77016
+Jadavpur,152,Tollygunge,Anirban Ganguly,BJP,56781
+Jadavpur,152,Tollygunge,Srijan Bhattacharya,CPI(M),50856
+Kolkata Dakshin,149,Kasba,Mala Roy,AITC,118379
+Kolkata Dakshin,149,Kasba,Debasree Chaudhuri,BJP,71529
+Kolkata Dakshin,149,Kasba,Saira Shah Halim,CPI(M),29641
+Kolkata Dakshin,153,Behala Purba,Mala Roy,AITC,97125
+Kolkata Dakshin,153,Behala Purba,Debasree Chaudhuri,BJP,81899
+Kolkata Dakshin,153,Behala Purba,Saira Shah Halim,CPI(M),30471
+Kolkata Dakshin,154,Behala Paschim,Mala Roy,AITC,96209
+Kolkata Dakshin,154,Behala Paschim,Debasree Chaudhuri,BJP,81013
+Kolkata Dakshin,154,Behala Paschim,Saira Shah Halim,CPI(M),37507
+Kolkata Dakshin,158,Kolkata Port,Mala Roy,AITC,84816
+Kolkata Dakshin,158,Kolkata Port,Debasree Chaudhuri,BJP,41923
+Kolkata Dakshin,158,Kolkata Port,Saira Shah Halim,CPI(M),21904
+Kolkata Dakshin,159,Bhabanipur,Mala Roy,AITC,62461
+Kolkata Dakshin,159,Bhabanipur,Debasree Chaudhuri,BJP,54164
+Kolkata Dakshin,159,Bhabanipur,Saira Shah Halim,CPI(M),14006
+Kolkata Dakshin,160,Rashbehari,Mala Roy,AITC,57905
+Kolkata Dakshin,160,Rashbehari,Debasree Chaudhuri,BJP,56214
+Kolkata Dakshin,160,Rashbehari,Saira Shah Halim,CPI(M),15003
+Kolkata Dakshin,161,Ballygunge,Mala Roy,AITC,95830
+Kolkata Dakshin,161,Ballygunge,Debasree Chaudhuri,BJP,39717
+Kolkata Dakshin,161,Ballygunge,Saira Shah Halim,CPI(M),19239
+Kolkata Uttar,162,Chowrangee,Sudip Bandyopadhyay,AITC,55031
+Kolkata Uttar,162,Chowrangee,Tapas Roy,BJP,40386
+Kolkata Uttar,162,Chowrangee,Pradip Bhattacharya,INC,18285
+Kolkata Uttar,163,Entally,Sudip Bandyopadhyay,AITC,83446
+Kolkata Uttar,163,Entally,Tapas Roy,BJP,54317
+Kolkata Uttar,163,Entally,Pradip Bhattacharya,INC,24305
+Kolkata Uttar,164,Beleghata,Sudip Bandyopadhyay,AITC,92643
+Kolkata Uttar,164,Beleghata,Tapas Roy,BJP,46531
+Kolkata Uttar,164,Beleghata,Pradip Bhattacharya,INC,24706
+Kolkata Uttar,165,Jorasanko,Tapas Roy,BJP,49294
+Kolkata Uttar,165,Jorasanko,Sudip Bandyopadhyay,AITC,41893
+Kolkata Uttar,165,Jorasanko,Pradip Bhattacharya,INC,12293
+Kolkata Uttar,166,Shyampukur,Tapas Roy,BJP,49662
+Kolkata Uttar,166,Shyampukur,Sudip Bandyopadhyay,AITC,48063
+Kolkata Uttar,166,Shyampukur,Pradip Bhattacharya,INC,9528
+Kolkata Uttar,167,Maniktala,Sudip Bandyopadhyay,AITC,66964
+Kolkata Uttar,167,Maniktala,Tapas Roy,BJP,63389
+Kolkata Uttar,167,Maniktala,Pradip Bhattacharya,INC,9421
+Kolkata Uttar,168,Kashipur-Belgachhia,Sudip Bandyopadhyay,AITC,65137
+Kolkata Uttar,168,Kashipur-Belgachhia,Tapas Roy,BJP,57869
+Kolkata Uttar,168,Kashipur-Belgachhia,Pradip Bhattacharya,INC,16018
+Howrah,169,Bally,Prasun Banerjee,AITC,52906
+Howrah,169,Bally,Rathin Chakraborty,BJP,46414
+Howrah,169,Bally,Sabyasachi Chatterjee,CPI(M),16217
+Howrah,170,Howrah Uttar,Prasun Banerjee,AITC,69826
+Howrah,170,Howrah Uttar,Rathin Chakraborty,BJP,59795
+Howrah,170,Howrah Uttar,Sabyasachi Chatterjee,CPI(M),8936
+Howrah,171,Howrah Madhya,Prasun Banerjee,AITC,94136
+Howrah,171,Howrah Madhya,Rathin Chakraborty,BJP,68821
+Howrah,171,Howrah Madhya,Sabyasachi Chatterjee,CPI(M),21264
+Howrah,172,Shibpur,Prasun Banerjee,AITC,79464
+Howrah,172,Shibpur,Rathin Chakraborty,BJP,65258
+Howrah,172,Shibpur,Sabyasachi Chatterjee,CPI(M),26171
+Howrah,173,Howrah Dakshin,Prasun Banerjee,AITC,102763
+Howrah,173,Howrah Dakshin,Rathin Chakraborty,BJP,73091
+Howrah,173,Howrah Dakshin,Sabyasachi Chatterjee,CPI(M),29236
+Howrah,174,Sankrail(SC),Prasun Banerjee,AITC,103109
+Howrah,174,Sankrail(SC),Rathin Chakraborty,BJP,76250
+Howrah,174,Sankrail(SC),Sabyasachi Chatterjee,CPI(M),32406
+Howrah,175,Panchla,Prasun Banerjee,AITC,123025
+Howrah,175,Panchla,Rathin Chakraborty,BJP,66367
+Howrah,175,Panchla,Sabyasachi Chatterjee,CPI(M),17253
+Uluberia,176,Uluberia Purba,Sajda Ahmed,AITC,91924
+Uluberia,176,Uluberia Purba,Arun Uday Paul Chowdhury,BJP,67498
+Uluberia,176,Uluberia Purba,Azahar Mollick,INC,19260
+Uluberia,177,Uluberia Uttar(SC),Sajda Ahmed,AITC,89361
+Uluberia,177,Uluberia Uttar(SC),Arun Uday Paul Chowdhury,BJP,71358
+Uluberia,177,Uluberia Uttar(SC),Azahar Mollick,INC,8116
+Uluberia,178,Uluberia Dakshin,Sajda Ahmed,AITC,103696
+Uluberia,178,Uluberia Dakshin,Arun Uday Paul Chowdhury,BJP,70563
+Uluberia,178,Uluberia Dakshin,Mofikul Islam,AISF,10107
+Uluberia,179,Shyampur,Sajda Ahmed,AITC,113532
+Uluberia,179,Shyampur,Arun Uday Paul Chowdhury,BJP,83619
+Uluberia,179,Shyampur,Azahar Mollick,INC,9981
+Uluberia,180,Bagnan,Sajda Ahmed,AITC,107616
+Uluberia,180,Bagnan,Arun Uday Paul Chowdhury,BJP,69143
+Uluberia,180,Bagnan,Azahar Mollick,INC,10921
+Uluberia,181,Amta,Sajda Ahmed,AITC,101868
+Uluberia,181,Amta,Arun Uday Paul Chowdhury,BJP,74370
+Uluberia,181,Amta,Azahar Mollick,INC,15984
+Uluberia,182,Udaynarayanpur,Sajda Ahmed,AITC,114589
+Uluberia,182,Udaynarayanpur,Arun Uday Paul Chowdhury,BJP,68060
+Uluberia,182,Udaynarayanpur,Azahar Mollick,INC,4739
+Sreerampur,183,Jagatballavpur,Kalyan Banerjee,AITC,113092
+Sreerampur,183,Jagatballavpur,Kabir Shankar Bose,BJP,86482
+Sreerampur,183,Jagatballavpur,Dipsita Dhar,CPI(M),20433
+Sreerampur,184,Domjur,Kalyan Banerjee,AITC,129382
+Sreerampur,184,Domjur,Kabir Shankar Bose,BJP,70669
+Sreerampur,184,Domjur,Dipsita Dhar,CPI(M),36768
+Sreerampur,185,Uttarpara,Kalyan Banerjee,AITC,74618
+Sreerampur,185,Uttarpara,Kabir Shankar Bose,BJP,65578
+Sreerampur,185,Uttarpara,Dipsita Dhar,CPI(M),50328
+Sreerampur,186,Sreerampur,Kalyan Banerjee,AITC,71927
+Sreerampur,186,Sreerampur,Kabir Shankar Bose,BJP,64106
+Sreerampur,186,Sreerampur,Dipsita Dhar,CPI(M),42033
+Sreerampur,187,Champdani,Kalyan Banerjee,AITC,80759
+Sreerampur,187,Champdani,Kabir Shankar Bose,BJP,72168
+Sreerampur,187,Champdani,Dipsita Dhar,CPI(M),38206
+Sreerampur,194,Chanditala,Kalyan Banerjee,AITC,99001
+Sreerampur,194,Chanditala,Kabir Shankar Bose,BJP,63651
+Sreerampur,194,Chanditala,Dipsita Dhar,CPI(M),31562
+Sreerampur,195,Jangipara,Kalyan Banerjee,AITC,103086
+Sreerampur,195,Jangipara,Kabir Shankar Bose,BJP,75066
+Sreerampur,195,Jangipara,Dipsita Dhar,CPI(M),18801
+Hooghly,188,Singur,Rachna Banerjee,AITC,102740
+Hooghly,188,Singur,Locket Chatterjee,BJP,83914
+Hooghly,188,Singur,Manadip Ghosh,CPI(M),17769
+Hooghly,189,Chandannagar,Rachna Banerjee,AITC,79222
+Hooghly,189,Chandannagar,Locket Chatterjee,BJP,72758
+Hooghly,189,Chandannagar,Manadip Ghosh,CPI(M),23209
+Hooghly,190,Chunchura,Locket Chatterjee,BJP,112760
+Hooghly,190,Chunchura,Rachna Banerjee,AITC,104496
+Hooghly,190,Chunchura,Manadip Ghosh,CPI(M),27945
+Hooghly,191,Balagarh(SC),Locket Chatterjee,BJP,101412
+Hooghly,191,Balagarh(SC),Rachna Banerjee,AITC,95465
+Hooghly,191,Balagarh(SC),Manadip Ghosh,CPI(M),15359
+Hooghly,192,Pandua,Rachna Banerjee,AITC,106193
+Hooghly,192,Pandua,Locket Chatterjee,BJP,80407
+Hooghly,192,Pandua,Manadip Ghosh,CPI(M),30041
+Hooghly,193,Saptagram,Locket Chatterjee,BJP,87760
+Hooghly,193,Saptagram,Rachna Banerjee,AITC,85268
+Hooghly,193,Saptagram,Manadip Ghosh,CPI(M),12321
+Hooghly,197,Dhanekhali(SC),Rachna Banerjee,AITC,126736
+Hooghly,197,Dhanekhali(SC),Locket Chatterjee,BJP,84856
+Hooghly,197,Dhanekhali(SC),Manadip Ghosh,CPI(M),12606
+Arambagh,196,Haripal,Mitali Bag,AITC,115371
+Arambagh,196,Haripal,Arup Kanti Digar,BJP,82912
+Arambagh,196,Haripal,Biplab Kumar Moitra,CPI(M),16776
+Arambagh,198,Tarakeswar,Mitali Bag,AITC,97685
+Arambagh,198,Tarakeswar,Arup Kanti Digar,BJP,86517
+Arambagh,198,Tarakeswar,Biplab Kumar Moitra,CPI(M),15436
+Arambagh,199,Pursurah,Arup Kanti Digar,BJP,114636
+Arambagh,199,Pursurah,Mitali Bag,AITC,91744
+Arambagh,199,Pursurah,Biplab Kumar Moitra,CPI(M),9585
+Arambagh,200,Arambagh(SC),Mitali Bag,AITC,98847
+Arambagh,200,Arambagh(SC),Arup Kanti Digar,BJP,98301
+Arambagh,200,Arambagh(SC),Biplab Kumar Moitra,CPI(M),12846
+Arambagh,201,Goghat(SC),Arup Kanti Digar,BJP,102750
+Arambagh,201,Goghat(SC),Mitali Bag,AITC,96864
+Arambagh,201,Goghat(SC),Biplab Kumar Moitra,CPI(M),13554
+Arambagh,202,Khanakul,Arup Kanti Digar,BJP,107165
+Arambagh,202,Khanakul,Mitali Bag,AITC,90043
+Arambagh,202,Khanakul,Biplab Kumar Moitra,CPI(M),10977
+Arambagh,232,Chandrakona(SC),Mitali Bag,AITC,119878
+Arambagh,232,Chandrakona(SC),Arup Kanti Digar,BJP,111843
+Arambagh,232,Chandrakona(SC),Biplab Kumar Moitra,CPI(M),12899
+Tamluk,203,Tamluk,Abhijit Gangopadhyay,BJP,118398
+Tamluk,203,Tamluk,Debangshu Bhattacharya,AITC,97937
+Tamluk,203,Tamluk,Sayan Banerjee,CPI(M),15533
+Tamluk,204,Panskura Purba,Abhijit Gangopadhyay,BJP,91249
+Tamluk,204,Panskura Purba,Debangshu Bhattacharya,AITC,88528
+Tamluk,204,Panskura Purba,Sayan Banerjee,CPI(M),13050
+Tamluk,206,Moyna,Abhijit Gangopadhyay,BJP,111901
+Tamluk,206,Moyna,Debangshu Bhattacharya,AITC,101953
+Tamluk,206,Moyna,Sayan Banerjee,CPI(M),6836
+Tamluk,207,Nandakumar,Abhijit Gangopadhyay,BJP,110754
+Tamluk,207,Nandakumar,Debangshu Bhattacharya,AITC,102811
+Tamluk,207,Nandakumar,Sayan Banerjee,CPI(M),12144
+Tamluk,208,Mahisadal,Abhijit Gangopadhyay,BJP,105999
+Tamluk,208,Mahisadal,Debangshu Bhattacharya,AITC,96545
+Tamluk,208,Mahisadal,Sayan Banerjee,CPI(M),11791
+Tamluk,209,Haldia(SC),Abhijit Gangopadhyay,BJP,110772
+Tamluk,209,Haldia(SC),Debangshu Bhattacharya,AITC,92271
+Tamluk,209,Haldia(SC),Sayan Banerjee,CPI(M),17846
+Tamluk,210,Nandigram,Abhijit Gangopadhyay,BJP,112110
+Tamluk,210,Nandigram,Debangshu Bhattacharya,AITC,103910
+Tamluk,210,Nandigram,Sayan Banerjee,CPI(M),7574
+Kanthi,211,Chandipur,Soumendu Adhikari,BJP,107575
+Kanthi,211,Chandipur,Uttam Barik,AITC,106733
+Kanthi,211,Chandipur,Urbashi Banerjee,INC,6136
+Kanthi,212,Patashpur,Uttam Barik,AITC,106823
+Kanthi,212,Patashpur,Soumendu Adhikari,BJP,98215
+Kanthi,212,Patashpur,Urbashi Banerjee,INC,4344
+Kanthi,213,Kanthi Uttar,Soumendu Adhikari,BJP,114358
+Kanthi,213,Kanthi Uttar,Uttam Barik,AITC,107259
+Kanthi,213,Kanthi Uttar,Urbashi Banerjee,INC,4089
+Kanthi,214,Bhagabanpur,Soumendu Adhikari,BJP,109013
+Kanthi,214,Bhagabanpur,Uttam Barik,AITC,108428
+Kanthi,214,Bhagabanpur,Urbashi Banerjee,INC,4466
+Kanthi,215,Khejuri(SC),Soumendu Adhikari,BJP,114648
+Kanthi,215,Khejuri(SC),Uttam Barik,AITC,94365
+Kanthi,215,Khejuri(SC),Urbashi Banerjee,INC,3030
+Kanthi,216,Kanthi Dakshin,Soumendu Adhikari,BJP,102675
+Kanthi,216,Kanthi Dakshin,Uttam Barik,AITC,83901
+Kanthi,216,Kanthi Dakshin,Urbashi Banerjee,INC,4768
+Kanthi,217,Ramnagar,Soumendu Adhikari,BJP,111422
+Kanthi,217,Ramnagar,Uttam Barik,AITC,102254
+Kanthi,217,Ramnagar,Urbashi Banerjee,INC,3904
+Ghatal,205,Panskura Paschim,Hiran Chatterjee,BJP,108415
+Ghatal,205,Panskura Paschim,Deepak Adhikari,AITC,108239
+Ghatal,205,Panskura Paschim,Tapan Ganguly,CPI,10390
+Ghatal,226,Sabang,Deepak Adhikari,AITC,128024
+Ghatal,226,Sabang,Hiran Chatterjee,BJP,95341
+Ghatal,226,Sabang,Tapan Ganguly,CPI,9466
+Ghatal,227,Pingla,Deepak Adhikari,AITC,118627
+Ghatal,227,Pingla,Hiran Chatterjee,BJP,98714
+Ghatal,227,Pingla,Tapan Ganguly,CPI,8340
+Ghatal,229,Debra,Deepak Adhikari,AITC,94559
+Ghatal,229,Debra,Hiran Chatterjee,BJP,88793
+Ghatal,229,Debra,Tapan Ganguly,CPI,16187
+Ghatal,230,Daspur,Deepak Adhikari,AITC,113690
+Ghatal,230,Daspur,Hiran Chatterjee,BJP,97179
+Ghatal,230,Daspur,Tapan Ganguly,CPI,13487
+Ghatal,231,Ghatal(SC),Deepak Adhikari,AITC,109289
+Ghatal,231,Ghatal(SC),Hiran Chatterjee,BJP,104884
+Ghatal,231,Ghatal(SC),Tapan Ganguly,CPI,8582
+Ghatal,235,Keshpur(SC),Deepak Adhikari,AITC,162130
+Ghatal,235,Keshpur(SC),Hiran Chatterjee,BJP,58772
+Ghatal,235,Keshpur(SC),Tapan Ganguly,CPI,7947
+Jhargram,220,Nayagram(ST),Kalipada Soren,AITC,96788
+Jhargram,220,Nayagram(ST),Pranat Tudu,BJP,72523
+Jhargram,220,Nayagram(ST),Sonamani Tudu,CPI(M),6246
+Jhargram,221,Gopiballavpur,Kalipada Soren,AITC,101255
+Jhargram,221,Gopiballavpur,Pranat Tudu,BJP,78886
+Jhargram,221,Gopiballavpur,Sonamani Tudu,CPI(M),6594
+Jhargram,222,Jhargram,Kalipada Soren,AITC,96608
+Jhargram,222,Jhargram,Pranat Tudu,BJP,82507
+Jhargram,222,Jhargram,Sonamani Tudu,CPI(M),10448
+Jhargram,233,Garbeta,Kalipada Soren,AITC,106763
+Jhargram,233,Garbeta,Pranat Tudu,BJP,83566
+Jhargram,233,Garbeta,Sonamani Tudu,CPI(M),9685
+Jhargram,234,Salboni,Kalipada Soren,AITC,132226
+Jhargram,234,Salboni,Pranat Tudu,BJP,93965
+Jhargram,234,Salboni,Sonamani Tudu,CPI(M),14715
+Jhargram,237,Binpur(ST),Kalipada Soren,AITC,94318
+Jhargram,237,Binpur(ST),Pranat Tudu,BJP,70376
+Jhargram,237,Binpur(ST),Sonamani Tudu,CPI(M),8713
+Jhargram,238,Bandwan(ST),Kalipada Soren,AITC,112174
+Jhargram,238,Bandwan(ST),Pranat Tudu,BJP,84730
+Jhargram,238,Bandwan(ST),Sonamani Tudu,CPI(M),20449
+Medinipur,218,Egra,Agnimitra Paul,BJP,118355
+Medinipur,218,Egra,June Malia,AITC,109357
+Medinipur,218,Egra,Biplab Bhatta,CPI,6912
+Medinipur,219,Dantan,June Malia,AITC,96274
+Medinipur,219,Dantan,Agnimitra Paul,BJP,89940
+Medinipur,219,Dantan,Biplab Bhatta,CPI,4626
+Medinipur,223,Keshiary(ST),June Malia,AITC,102841
+Medinipur,223,Keshiary(ST),Agnimitra Paul,BJP,95059
+Medinipur,223,Keshiary(ST),Biplab Bhatta,CPI,7031
+Medinipur,224,Kharagpur Sadar,Agnimitra Paul,BJP,87722
+Medinipur,224,Kharagpur Sadar,June Malia,AITC,65816
+Medinipur,224,Kharagpur Sadar,Biplab Bhatta,CPI,8463
+Medinipur,225,Narayangarh,June Malia,AITC,106437
+Medinipur,225,Narayangarh,Agnimitra Paul,BJP,95823
+Medinipur,225,Narayangarh,Biplab Bhatta,CPI,8981
+Medinipur,228,Kharagpur,June Malia,AITC,108911
+Medinipur,228,Kharagpur,Agnimitra Paul,BJP,76673
+Medinipur,228,Kharagpur,Biplab Bhatta,CPI,10149
+Medinipur,236,Medinipur,June Malia,AITC,109926
+Medinipur,236,Medinipur,Agnimitra Paul,BJP,107756
+Medinipur,236,Medinipur,Biplab Bhatta,CPI,11183
+Purulia,239,Balarampur,Shantiram Mahato,AITC,84768
+Purulia,239,Balarampur,Jyotirmay Singh Mahato,BJP,83618
+Purulia,239,Balarampur,Ajit Prasad Mahato,IND,14292
+Purulia,240,Baghmundi,Jyotirmay Singh Mahato,BJP,83393
+Purulia,240,Baghmundi,Shantiram Mahato,AITC,72153
+Purulia,240,Baghmundi,Nepal Mahata,INC,29589
+Purulia,241,Joypur,Shantiram Mahato,AITC,78783
+Purulia,241,Joypur,Jyotirmay Singh Mahato,BJP,72222
+Purulia,241,Joypur,Ajit Prasad Mahato,IND,25441
+Purulia,242,Purulia,Jyotirmay Singh Mahato,BJP,92666
+Purulia,242,Purulia,Shantiram Mahato,AITC,70287
+Purulia,242,Purulia,Nepal Mahata,INC,21445
+Purulia,243,Manbazar(ST),Shantiram Mahato,AITC,95653
+Purulia,243,Manbazar(ST),Jyotirmay Singh Mahato,BJP,80282
+Purulia,243,Manbazar(ST),Nepal Mahata,INC,16874
+Purulia,244,Kashipur,Shantiram Mahato,AITC,81834
+Purulia,244,Kashipur,Jyotirmay Singh Mahato,BJP,79968
+Purulia,244,Kashipur,Nepal Mahata,INC,13513
+Purulia,245,Para(SC),Jyotirmay Singh Mahato,BJP,84097
+Purulia,245,Para(SC),Shantiram Mahato,AITC,75847
+Purulia,245,Para(SC),Nepal Mahata,INC,12982
+Bankura,246,Raghunathpur(SC),Arup Chakraborty,AITC,91780
+Bankura,246,Raghunathpur(SC),Subhash Sarkar,BJP,91325
+Bankura,246,Raghunathpur(SC),Nilanjan Dasgupta,CPI(M),14781
+Bankura,247,Saltora(SC),Arup Chakraborty,AITC,92657
+Bankura,247,Saltora(SC),Subhash Sarkar,BJP,81557
+Bankura,247,Saltora(SC),Nilanjan Dasgupta,CPI(M),14643
+Bankura,248,Chhatna,Arup Chakraborty,AITC,89912
+Bankura,248,Chhatna,Subhash Sarkar,BJP,84255
+Bankura,248,Chhatna,Nilanjan Dasgupta,CPI(M),11064
+Bankura,249,Ranibandh(ST),Arup Chakraborty,AITC,90299
+Bankura,249,Ranibandh(ST),Subhash Sarkar,BJP,84547
+Bankura,249,Ranibandh(ST),Nilanjan Dasgupta,CPI(M),21076
+Bankura,250,Raipur(ST),Arup Chakraborty,AITC,94729
+Bankura,250,Raipur(ST),Subhash Sarkar,BJP,77235
+Bankura,250,Raipur(ST),Nilanjan Dasgupta,CPI(M),11369
+Bankura,251,Taldangra,Arup Chakraborty,AITC,90790
+Bankura,251,Taldangra,Subhash Sarkar,BJP,82307
+Bankura,251,Taldangra,Nilanjan Dasgupta,CPI(M),16525
+Bankura,252,Bankura,Subhash Sarkar,BJP,103610
+Bankura,252,Bankura,Arup Chakraborty,AITC,87298
+Bankura,252,Bankura,Nilanjan Dasgupta,CPI(M),15076
+Bishnupur,253,Barjora,Saumitra Khan,BJP,101567
+Bishnupur,253,Barjora,Sujata Mondal,AITC,87529
+Bishnupur,253,Barjora,Sital Chandra Kaibartiya,CPI(M),20410
+Bishnupur,254,Onda,Saumitra Khan,BJP,104894
+Bishnupur,254,Onda,Sujata Mondal,AITC,98954
+Bishnupur,254,Onda,Sital Chandra Kaibartiya,CPI(M),10919
+Bishnupur,255,Bishnupur,Saumitra Khan,BJP,94725
+Bishnupur,255,Bishnupur,Sujata Mondal,AITC,79683
+Bishnupur,255,Bishnupur,Sital Chandra Kaibartiya,CPI(M),12653
+Bishnupur,256,Kotulpur(SC),Saumitra Khan,BJP,104935
+Bishnupur,256,Kotulpur(SC),Sujata Mondal,AITC,98604
+Bishnupur,256,Kotulpur(SC),Sital Chandra Kaibartiya,CPI(M),14755
+Bishnupur,257,Indas(SC),Sujata Mondal,AITC,106056
+Bishnupur,257,Indas(SC),Saumitra Khan,BJP,96909
+Bishnupur,257,Indas(SC),Sital Chandra Kaibartiya,CPI(M),9752
+Bishnupur,258,Sonamukhi(SC),Saumitra Khan,BJP,100705
+Bishnupur,258,Sonamukhi(SC),Sujata Mondal,AITC,89091
+Bishnupur,258,Sonamukhi(SC),Sital Chandra Kaibartiya,CPI(M),10902
+Bishnupur,259,Khandaghosh(SC),Sujata Mondal,AITC,111231
+Bishnupur,259,Khandaghosh(SC),Saumitra Khan,BJP,73585
+Bishnupur,259,Khandaghosh(SC),Sital Chandra Kaibartiya,CPI(M),25504
+Bardhaman Purba,261,Raina(SC),Sharmila Sarkar,AITC,114862
+Bardhaman Purba,261,Raina(SC),Ashim Kumar Sarkar,BJP,71297
+Bardhaman Purba,261,Raina(SC),Nirab Khan,CPI(M),32404
+Bardhaman Purba,262,Jamalpur(SC),Sharmila Sarkar,AITC,105306
+Bardhaman Purba,262,Jamalpur(SC),Ashim Kumar Sarkar,BJP,68938
+Bardhaman Purba,262,Jamalpur(SC),Nirab Khan,CPI(M),26536
+Bardhaman Purba,264,Kalna(SC),Sharmila Sarkar,AITC,94368
+Bardhaman Purba,264,Kalna(SC),Ashim Kumar Sarkar,BJP,84209
+Bardhaman Purba,264,Kalna(SC),Nirab Khan,CPI(M),20841
+Bardhaman Purba,265,Memari,Sharmila Sarkar,AITC,106306
+Bardhaman Purba,265,Memari,Ashim Kumar Sarkar,BJP,73475
+Bardhaman Purba,265,Memari,Nirab Khan,CPI(M),28870
+Bardhaman Purba,268,Purbasthali Dakshin,Sharmila Sarkar,AITC,102656
+Bardhaman Purba,268,Purbasthali Dakshin,Ashim Kumar Sarkar,BJP,81294
+Bardhaman Purba,268,Purbasthali Dakshin,Nirab Khan,CPI(M),21021
+Bardhaman Purba,269,Purbasthali Uttar,Sharmila Sarkar,AITC,92612
+Bardhaman Purba,269,Purbasthali Uttar,Ashim Kumar Sarkar,BJP,89374
+Bardhaman Purba,269,Purbasthali Uttar,Nirab Khan,CPI(M),23112
+Bardhaman Purba,270,Katwa,Sharmila Sarkar,AITC,101771
+Bardhaman Purba,270,Katwa,Ashim Kumar Sarkar,BJP,89356
+Bardhaman Purba,270,Katwa,Nirab Khan,CPI(M),23574
+Bardhaman–Durgapur,260,Bardhaman Dakshin,Kirti Azad,AITC,92692
+Bardhaman–Durgapur,260,Bardhaman Dakshin,Dilip Ghosh,BJP,85404
+Bardhaman–Durgapur,260,Bardhaman Dakshin,Sukriti Ghoshal,CPI(M),18341
+Bardhaman–Durgapur,263,Monteshwar,Kirti Azad,AITC,113438
+Bardhaman–Durgapur,263,Monteshwar,Dilip Ghosh,BJP,67696
+Bardhaman–Durgapur,263,Monteshwar,Sukriti Ghoshal,CPI(M),21060
+Bardhaman–Durgapur,266,Bardhaman Uttar(SC),Kirti Azad,AITC,123368
+Bardhaman–Durgapur,266,Bardhaman Uttar(SC),Dilip Ghosh,BJP,82123
+Bardhaman–Durgapur,266,Bardhaman Uttar(SC),Sukriti Ghoshal,CPI(M),28051
+Bardhaman–Durgapur,267,Bhatar,Kirti Azad,AITC,109501
+Bardhaman–Durgapur,267,Bhatar,Dilip Ghosh,BJP,77081
+Bardhaman–Durgapur,267,Bhatar,Sukriti Ghoshal,CPI(M),21051
+Bardhaman–Durgapur,274,Galsi(SC),Kirti Azad,AITC,107250
+Bardhaman–Durgapur,274,Galsi(SC),Dilip Ghosh,BJP,86496
+Bardhaman–Durgapur,274,Galsi(SC),Sukriti Ghoshal,CPI(M),21539
+Bardhaman–Durgapur,276,Durgapur Purba,Kirti Azad,AITC,85390
+Bardhaman–Durgapur,276,Durgapur Purba,Dilip Ghosh,BJP,83697
+Bardhaman–Durgapur,276,Durgapur Purba,Sukriti Ghoshal,CPI(M),24669
+Bardhaman–Durgapur,277,Durgapur Paschim,Dilip Ghosh,BJP,97112
+Bardhaman–Durgapur,277,Durgapur Paschim,Kirti Azad,AITC,85430
+Bardhaman–Durgapur,277,Durgapur Paschim,Sukriti Ghoshal,CPI(M),18140
+Asansol,275,Pandabeswar,Shatrughan Sinha,AITC,94707
+Asansol,275,Pandabeswar,S. S. Ahluwalia,BJP,54682
+Asansol,275,Pandabeswar,Jahanara Khan,CPI(M),11555
+Asansol,278,Raniganj,Shatrughan Sinha,AITC,83685
+Asansol,278,Raniganj,S. S. Ahluwalia,BJP,79233
+Asansol,278,Raniganj,Jahanara Khan,CPI(M),21326
+Asansol,279,Jamuria,Shatrughan Sinha,AITC,77209
+Asansol,279,Jamuria,S. S. Ahluwalia,BJP,65338
+Asansol,279,Jamuria,Jahanara Khan,CPI(M),22150
+Asansol,280,Asansol Dakshin,S. S. Ahluwalia,BJP,96739
+Asansol,280,Asansol Dakshin,Shatrughan Sinha,AITC,84582
+Asansol,280,Asansol Dakshin,Jahanara Khan,CPI(M),16897
+Asansol,281,Asansol Uttar,Shatrughan Sinha,AITC,94825
+Asansol,281,Asansol Uttar,S. S. Ahluwalia,BJP,90458
+Asansol,281,Asansol Uttar,Jahanara Khan,CPI(M),11772
+Asansol,282,Kulti,S. S. Ahluwalia,BJP,94108
+Asansol,282,Kulti,Shatrughan Sinha,AITC,79055
+Asansol,282,Kulti,Jahanara Khan,CPI(M),7183
+Asansol,283,Barabani,Shatrughan Sinha,AITC,89042
+Asansol,283,Barabani,S. S. Ahluwalia,BJP,63519
+Asansol,283,Barabani,Jahanara Khan,CPI(M),14571
+Bolpur,271,Ketugram,Asit Kumar Mal,AITC,119431
+Bolpur,271,Ketugram,Piya Saha,BJP,73419
+Bolpur,271,Ketugram,Shyamali Pradhan,CPI(M),13824
+Bolpur,272,Mangalkot,Asit Kumar Mal,AITC,117318
+Bolpur,272,Mangalkot,Piya Saha,BJP,70811
+Bolpur,272,Mangalkot,Shyamali Pradhan,CPI(M),17834
+Bolpur,273,Ausgram(SC),Asit Kumar Mal,AITC,110503
+Bolpur,273,Ausgram(SC),Piya Saha,BJP,76968
+Bolpur,273,Ausgram(SC),Shyamali Pradhan,CPI(M),21164
+Bolpur,286,Bolpur,Asit Kumar Mal,AITC,129462
+Bolpur,286,Bolpur,Piya Saha,BJP,81115
+Bolpur,286,Bolpur,Shyamali Pradhan,CPI(M),16202
+Bolpur,287,Nanoor(SC),Asit Kumar Mal,AITC,148830
+Bolpur,287,Nanoor(SC),Piya Saha,BJP,66620
+Bolpur,287,Nanoor(SC),Shyamali Pradhan,CPI(M),9512
+Bolpur,288,Labhpur,Asit Kumar Mal,AITC,124031
+Bolpur,288,Labhpur,Piya Saha,BJP,75648
+Bolpur,288,Labhpur,Shyamali Pradhan,CPI(M),7231
+Bolpur,290,Mayureswar,Asit Kumar Mal,AITC,101634
+Bolpur,290,Mayureswar,Piya Saha,BJP,80882
+Bolpur,290,Mayureswar,Shyamali Pradhan,CPI(M),13052
+Birbhum,284,Dubrajpur(SC),Satabdi Roy,AITC,102935
+Birbhum,284,Dubrajpur(SC),Debtanu Bhattacharya,BJP,84655
+Birbhum,284,Dubrajpur(SC),Milton Rashid,INC,10576
+Birbhum,285,Suri,Satabdi Roy,AITC,106922
+Birbhum,285,Suri,Debtanu Bhattacharya,BJP,94423
+Birbhum,285,Suri,Milton Rashid,INC,14672
+Birbhum,289,Sainthia(SC),Satabdi Roy,AITC,119460
+Birbhum,289,Sainthia(SC),Debtanu Bhattacharya,BJP,84223
+Birbhum,289,Sainthia(SC),Milton Rashid,INC,13308
+Birbhum,291,Rampurhat,Satabdi Roy,AITC,97579
+Birbhum,291,Rampurhat,Debtanu Bhattacharya,BJP,90618
+Birbhum,291,Rampurhat,Milton Rashid,INC,25609
+Birbhum,292,Hansan,Satabdi Roy,AITC,94405
+Birbhum,292,Hansan,Debtanu Bhattacharya,BJP,55447
+Birbhum,292,Hansan,Milton Rashid,INC,52643
+Birbhum,293,Nalhati,Satabdi Roy,AITC,87340
+Birbhum,293,Nalhati,Debtanu Bhattacharya,BJP,60914
+Birbhum,293,Nalhati,Milton Rashid,INC,52276
+Birbhum,294,Murarai,Satabdi Roy,AITC,106331
+Birbhum,294,Murarai,Milton Rashid,INC,56488
+Birbhum,294,Murarai,Debtanu Bhattacharya,BJP,47481
