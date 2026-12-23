@@ -39,6 +39,11 @@ export default function App() {
 
   const [mapLayer, setMapLayer] = useState<'ac' | 'constituency'>('ac')
 
+  const [showConstraints, setShowConstraints] = useState(false)
+  const [showWeights, setShowWeights] = useState(false)
+  const [showAdvanced, setShowAdvanced] = useState(false)
+  const [configPanelVisible, setConfigPanelVisible] = useState(true)
+
   useEffect(() => {
     setLoading(true)
     Promise.all([api.getStateInfo(), api.getGeography(), api.getPCs()])
@@ -130,277 +135,295 @@ export default function App() {
 
   if (loading || !stateInfo) {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', flexDirection: 'column', gap: 16 }}>
         <div className="spinner" />
+        <div style={{ color: 'var(--text-muted)', fontSize: 14 }}>Loading BoundaryLab...</div>
       </div>
     )
   }
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
-      {/* Top navigation tabs */}
-      <div style={{
-        display: 'flex', alignItems: 'center', padding: '0 16px', height: 40,
-        background: 'var(--bg-secondary)', borderBottom: '1px solid var(--border)', flexShrink: 0,
-      }}>
-        <span style={{ fontWeight: 700, fontSize: 15, marginRight: 24, color: 'var(--accent)' }}>BoundaryLab</span>
-        {(['optimizer', 'intelligence'] as const).map(tab => (
-          <button key={tab} onClick={() => setActiveTab(tab)} style={{
-            padding: '8px 16px', fontSize: 13, fontWeight: 600, cursor: 'pointer',
-            background: 'transparent', border: 'none',
-            color: activeTab === tab ? 'var(--accent)' : 'var(--text-secondary)',
-            borderBottom: activeTab === tab ? '2px solid var(--accent)' : '2px solid transparent',
-            marginBottom: -1,
-          }}>
-            {tab === 'optimizer' ? 'Optimizer' : 'Intelligence'}
+      {/* Top navigation */}
+      <div className="top-nav">
+        <span className="brand">BoundaryLab</span>
+        <span className="state-badge">West Bengal</span>
+        <div className="nav-tabs">
+          <button
+            className={`nav-tab ${activeTab === 'optimizer' ? 'active' : ''}`}
+            onClick={() => setActiveTab('optimizer')}
+          >
+            Redistricting optimizer
           </button>
-        ))}
+          <button
+            className={`nav-tab ${activeTab === 'intelligence' ? 'active' : ''}`}
+            onClick={() => setActiveTab('intelligence')}
+          >
+            Political intelligence
+          </button>
+        </div>
       </div>
 
       {activeTab === 'intelligence' ? (
         <IntelPage districts={stateInfo.districts} parties={stateInfo.parties} />
       ) : (
 
-      <div className="app-layout" style={{ flex: 1 }}>
-      {/* Left panel - Configuration */}
-      <div className="panel">
-        <div className="panel-header">Configuration</div>
-
-        <div className="section">
-          <div className="section-title">State Overview</div>
-          <div className="stat-grid">
-            <div className="stat-card">
-              <div className="value">{stateInfo.total_assembly_constituencies}</div>
-              <div className="label">Assembly Seats</div>
-            </div>
-            <div className="stat-card">
-              <div className="value">{stateInfo.existing_lok_sabha_seats}</div>
-              <div className="label">Current LS Seats</div>
-            </div>
-            <div className="stat-card">
-              <div className="value">{(stateInfo.total_population / 1e7).toFixed(1)}Cr</div>
-              <div className="label">Population</div>
-            </div>
-            <div className="stat-card">
-              <div className="value">{stateInfo.districts.length}</div>
-              <div className="label">Districts</div>
-            </div>
+      <div style={{ flex: 1, overflow: 'auto', padding: 28 }}>
+        {/* Stat cards row */}
+        <div className="stat-row">
+          <div className="stat-card">
+            <div className="label">Assembly seats</div>
+            <div className="value">{stateInfo.total_assembly_constituencies}</div>
+          </div>
+          <div className="stat-card">
+            <div className="label">Current LS seats</div>
+            <div className="value">{stateInfo.existing_lok_sabha_seats}</div>
+          </div>
+          <div className="stat-card">
+            <div className="label">Population</div>
+            <div className="value">{(stateInfo.total_population / 1e7).toFixed(1)} Cr</div>
+          </div>
+          <div className="stat-card">
+            <div className="label">Districts</div>
+            <div className="value">{stateInfo.districts.length}</div>
           </div>
         </div>
 
-        <div className="section">
-          <div className="section-title">Scenario</div>
-          <div className="field">
-            <label>Name</label>
-            <input value={scenarioName} onChange={e => setScenarioName(e.target.value)} />
-          </div>
-          <div className="field">
-            <label>Target LS Seats: {targetSeats}</label>
-            <input
-              type="range"
-              min={20}
-              max={80}
-              value={targetSeats}
-              onChange={e => setTargetSeats(+e.target.value)}
-            />
-          </div>
-          <div className="field">
-            <label>Max Population Deviation: {(maxDeviation * 100).toFixed(0)}%</label>
-            <input
-              type="range"
-              min={0.05}
-              max={0.30}
-              step={0.01}
-              value={maxDeviation}
-              onChange={e => setMaxDeviation(+e.target.value)}
-            />
-          </div>
-        </div>
+        {/* Main content: config + map side by side */}
+        <div style={{ display: 'grid', gridTemplateColumns: configPanelVisible ? '1fr 1.6fr' : '1fr', gap: 20, marginBottom: 20 }}>
 
-        <div className="section">
-          <div className="section-title">Freeze Constraints</div>
-          <div className="field">
-            <label>Freeze Districts</label>
-            <select
-              multiple
-              value={frozenDistricts}
-              onChange={e => {
-                const selected = Array.from(e.target.selectedOptions, o => o.value)
-                setFrozenDistricts(selected)
-              }}
-              style={{ height: 80, fontSize: 11 }}
-            >
-              {stateInfo.districts.map(d => (
-                <option key={d} value={d}>{d}</option>
-              ))}
-            </select>
-          </div>
-          <div className="field">
-            <label>Freeze PCs</label>
-            <select
-              multiple
-              value={frozenPCs}
-              onChange={e => {
-                const selected = Array.from(e.target.selectedOptions, o => o.value)
-                setFrozenPCs(selected)
-              }}
-              style={{ height: 80, fontSize: 11 }}
-            >
-              {pcList.map(pc => (
-                <option key={pc.pc_name} value={pc.pc_name}>
-                  {pc.pc_name} ({pc.ac_count} ACs)
-                </option>
-              ))}
-            </select>
-          </div>
-          {(frozenDistricts.length > 0 || frozenPCs.length > 0) && (
-            <div style={{ fontSize: 11, color: 'var(--text-secondary)', marginTop: 4 }}>
-              {frozenDistricts.length > 0 && <div>Districts: {frozenDistricts.join(', ')}</div>}
-              {frozenPCs.length > 0 && <div>PCs: {frozenPCs.join(', ')}</div>}
-              <button
-                className="btn"
-                style={{ marginTop: 4, padding: '2px 8px', fontSize: 11 }}
-                onClick={() => { setFrozenDistricts([]); setFrozenPCs([]) }}
-              >
-                Clear All
-              </button>
+          {/* Left column: config cards — collapsible */}
+          {configPanelVisible && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+
+            {/* Scenario setup card */}
+            <div className="dash-card">
+              <div className="dash-card-header">
+                <span className="icon">⚙</span>
+                Scenario setup
+              </div>
+              <div className="dash-card-body">
+                <div style={{ marginBottom: 18 }}>
+                  <label className="form-label">Name</label>
+                  <input className="form-input" value={scenarioName} onChange={e => setScenarioName(e.target.value)} />
+                </div>
+                <div style={{ marginBottom: 18 }}>
+                  <label className="form-label">
+                    Target LS seats
+                    <span className="value-display">{targetSeats}</span>
+                  </label>
+                  <input type="range" min={20} max={80} value={targetSeats} onChange={e => setTargetSeats(+e.target.value)} />
+                </div>
+                <div style={{ marginBottom: 24 }}>
+                  <label className="form-label">
+                    Population deviation
+                    <span className="value-display">{(maxDeviation * 100).toFixed(0)}%</span>
+                  </label>
+                  <input type="range" min={0.05} max={0.30} step={0.01} value={maxDeviation} onChange={e => setMaxDeviation(+e.target.value)} />
+                </div>
+                <button className="btn-primary" onClick={handleOptimize} disabled={optimizing}>
+                  {optimizing ? (
+                    <>
+                      <div className="spinner" style={{ width: 16, height: 16, borderWidth: 2 }} />
+                      Optimising...
+                    </>
+                  ) : (
+                    <>▶ Generate maps</>
+                  )}
+                </button>
+              </div>
             </div>
-          )}
-        </div>
 
-        <VoteOverridePanel
-          acList={geoData ? geoData.features.map(f => ({
-            id: f.properties!.id as string,
-            name: f.properties!.name as string,
-            district: f.properties!.district as string,
-          })) : []}
-          parties={stateInfo.parties}
-          overrides={voteOverrides}
-          electionWeights={electionWeights}
-          onOverridesChange={setVoteOverrides}
-        />
-
-        <div className="section">
-          <div className="section-title">Election Weights</div>
-          {stateInfo.elections
-            .sort((a, b) => b.year - a.year)
-            .map((elec, idx) => (
-              <div className="weight-row" key={elec.id}>
-                <span className="party-name">{elec.year}</span>
-                <input
-                  type="range"
-                  min={0}
-                  max={1}
-                  step={0.05}
-                  value={electionWeights[idx]?.weight ?? 0}
-                  onChange={e => updateElectionWeight(idx, +e.target.value)}
-                />
-                <span className="weight-val">
-                  {((electionWeights[idx]?.weight ?? 0) * 100).toFixed(0)}%
+            {/* Constraints card */}
+            <div className="dash-card">
+              <div className="dash-card-header" style={{ cursor: 'pointer' }} onClick={() => setShowConstraints(!showConstraints)}>
+                <span className="icon">🔒</span>
+                Constraints
+                <span style={{ marginLeft: 'auto', fontSize: 12, color: 'var(--text-muted)' }}>
+                  {showConstraints ? '▾' : '▸'}
                 </span>
               </div>
-            ))}
-        </div>
+              {showConstraints && (
+                <div className="dash-card-body">
+                  <div style={{ marginBottom: 16 }}>
+                    <label className="form-label">Freeze districts</label>
+                    <select
+                      className="form-select"
+                      multiple
+                      value={frozenDistricts}
+                      onChange={e => setFrozenDistricts(Array.from(e.target.selectedOptions, o => o.value))}
+                      style={{ height: 100 }}
+                    >
+                      {stateInfo.districts.map(d => <option key={d} value={d}>{d}</option>)}
+                    </select>
+                  </div>
+                  <div style={{ marginBottom: 16 }}>
+                    <label className="form-label">Freeze PCs</label>
+                    <select
+                      className="form-select"
+                      multiple
+                      value={frozenPCs}
+                      onChange={e => setFrozenPCs(Array.from(e.target.selectedOptions, o => o.value))}
+                      style={{ height: 100 }}
+                    >
+                      {pcList.map(pc => (
+                        <option key={pc.pc_name} value={pc.pc_name}>{pc.pc_name} ({pc.ac_count} ACs)</option>
+                      ))}
+                    </select>
+                  </div>
+                  {(frozenDistricts.length > 0 || frozenPCs.length > 0) && (
+                    <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginBottom: 12 }}>
+                      {frozenDistricts.length > 0 && <div style={{ marginBottom: 4 }}>Districts: {frozenDistricts.join(', ')}</div>}
+                      {frozenPCs.length > 0 && <div>PCs: {frozenPCs.join(', ')}</div>}
+                      <button className="btn-sm" style={{ marginTop: 8 }} onClick={() => { setFrozenDistricts([]); setFrozenPCs([]) }}>
+                        Clear all
+                      </button>
+                    </div>
+                  )}
 
-        <div className="section">
-          <div className="section-title">Party Objectives</div>
-          {partyObjectives.map((obj, idx) => (
-            <div className="weight-row" key={obj.party}>
-              <span
-                className="party-name"
-                style={{ color: PARTY_COLORS[obj.party] || '#9e9e9e' }}
-              >
-                {obj.party}
-              </span>
-              <input
-                type="range"
-                min={0}
-                max={1}
-                step={0.05}
-                value={obj.weight}
-                onChange={e => updatePartyWeight(idx, +e.target.value)}
-              />
-              <span className="weight-val">{(obj.weight * 100).toFixed(0)}%</span>
+                  <VoteOverridePanel
+                    acList={geoData ? geoData.features.map(f => ({
+                      id: f.properties!.id as string,
+                      name: f.properties!.name as string,
+                      district: f.properties!.district as string,
+                    })) : []}
+                    parties={stateInfo.parties}
+                    overrides={voteOverrides}
+                    electionWeights={electionWeights}
+                    onOverridesChange={setVoteOverrides}
+                  />
+                </div>
+              )}
             </div>
-          ))}
-        </div>
 
-        <div className="section">
-          <div className="section-title">Optimizer Settings</div>
-          <div className="field">
-            <label>Population Size: {popSize}</label>
-            <input
-              type="range"
-              min={20}
-              max={200}
-              step={10}
-              value={popSize}
-              onChange={e => setPopSize(+e.target.value)}
-            />
-          </div>
-          <div className="field">
-            <label>Generations: {generations}</label>
-            <input
-              type="range"
-              min={20}
-              max={300}
-              step={10}
-              value={generations}
-              onChange={e => setGenerations(+e.target.value)}
-            />
-          </div>
-        </div>
-
-        <button
-          className="btn btn-primary"
-          onClick={handleOptimize}
-          disabled={optimizing}
-        >
-          {optimizing ? 'Optimising…' : 'Generate Maps'}
-        </button>
-      </div>
-
-      {/* Center - Map */}
-      <div className="map-container">
-        {optimizing && (
-          <div className="loading-overlay">
-            <div style={{ textAlign: 'center' }}>
-              <div className="spinner" style={{ margin: '0 auto 12px' }} />
-              <div style={{ color: 'var(--text-secondary)', fontSize: 13 }}>
-                Running NSGA-II optimisation…
+            {/* Election weights card */}
+            <div className="dash-card">
+              <div className="dash-card-header" style={{ cursor: 'pointer' }} onClick={() => setShowWeights(!showWeights)}>
+                <span className="icon">📊</span>
+                Election weights
+                <span style={{ marginLeft: 'auto', fontSize: 12, color: 'var(--text-muted)' }}>
+                  {showWeights ? '▾' : '▸'}
+                </span>
               </div>
+              {showWeights && (
+                <div className="dash-card-body">
+                  {stateInfo.elections
+                    .sort((a, b) => b.year - a.year)
+                    .map((elec, idx) => (
+                      <div className="weight-row" key={elec.id}>
+                        <span className="party-name">{elec.year}</span>
+                        <input
+                          type="range"
+                          min={0} max={1} step={0.05}
+                          value={electionWeights[idx]?.weight ?? 0}
+                          onChange={e => updateElectionWeight(idx, +e.target.value)}
+                        />
+                        <span className="weight-val">
+                          {((electionWeights[idx]?.weight ?? 0) * 100).toFixed(0)}%
+                        </span>
+                      </div>
+                    ))}
+
+                  <div style={{ borderTop: '1px solid var(--border)', paddingTop: 16, marginTop: 16 }}>
+                    <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 12 }}>Party objectives</div>
+                    {partyObjectives.map((obj, idx) => (
+                      <div className="weight-row" key={obj.party}>
+                        <span className="party-name" style={{ color: PARTY_COLORS[obj.party] || '#78909c' }}>
+                          {obj.party}
+                        </span>
+                        <input
+                          type="range"
+                          min={0} max={1} step={0.05}
+                          value={obj.weight}
+                          onChange={e => updatePartyWeight(idx, +e.target.value)}
+                        />
+                        <span className="weight-val">{(obj.weight * 100).toFixed(0)}%</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Advanced settings */}
+            <div className="dash-card">
+              <div className="dash-card-header" style={{ cursor: 'pointer' }} onClick={() => setShowAdvanced(!showAdvanced)}>
+                <span className="icon">🧬</span>
+                Advanced settings
+                <span style={{ marginLeft: 'auto', fontSize: 12, color: 'var(--text-muted)' }}>
+                  {showAdvanced ? '▾' : '▸'}
+                </span>
+              </div>
+              {showAdvanced && (
+                <div className="dash-card-body">
+                  <div style={{ marginBottom: 16 }}>
+                    <label className="form-label">
+                      Population size
+                      <span className="value-display">{popSize}</span>
+                    </label>
+                    <input type="range" min={20} max={200} step={10} value={popSize} onChange={e => setPopSize(+e.target.value)} />
+                  </div>
+                  <div>
+                    <label className="form-label">
+                      Generations
+                      <span className="value-display">{generations}</span>
+                    </label>
+                    <input type="range" min={20} max={300} step={10} value={generations} onChange={e => setGenerations(+e.target.value)} />
+                  </div>
+                </div>
+              )}
             </div>
           </div>
-        )}
-        <MapView
-          geoData={geoData}
-          solutionGeojson={solutionGeojson}
-          acChanges={acChanges}
-          mapLayer={mapLayer}
-          onLayerChange={setMapLayer}
-          hasSolutions={solutions.length > 0}
-        />
-      </div>
+          )}
 
-      {/* Right panel - Results */}
-      <ComparisonPanel
-        scenario={scenario}
-        solutions={solutions}
-        selectedSolutionId={selectedSolutionId}
-        onSelectSolution={(id) => {
-          if (scenario) handleSelectSolution(scenario.id, id)
-        }}
-      />
-      {changedCount && (
-        <div style={{
-          position: 'absolute', bottom: 8, right: 8, padding: '4px 10px',
-          background: 'rgba(0,0,0,0.75)', borderRadius: 4, fontSize: 11,
-          color: '#ff9800', zIndex: 10,
-        }}>
-          {changedCount.changed}/{changedCount.total} ACs changed
+          {/* Right column: map */}
+          <div className="map-wrapper" style={{ position: 'relative' }}>
+            {/* Show/hide config panel toggle */}
+            {solutions.length > 0 && (
+              <div style={{ position: 'absolute', top: 14, left: 14, zIndex: 10 }}>
+                <button onClick={() => setConfigPanelVisible(!configPanelVisible)}
+                  style={{
+                    padding: '5px 12px', borderRadius: 'var(--radius-sm)',
+                    border: '1px solid var(--border)', background: 'var(--bg-card)',
+                    color: 'var(--text-secondary)', cursor: 'pointer', fontSize: 11,
+                    fontFamily: 'var(--font-sans)', boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
+                  }}>
+                  {configPanelVisible ? '◀ Hide config' : '▶ Show config'}
+                </button>
+              </div>
+            )}
+            {optimizing && (
+              <div className="loading-overlay">
+                <div style={{ textAlign: 'center' }}>
+                  <div className="spinner" style={{ margin: '0 auto 16px' }} />
+                  <div style={{ color: 'var(--text-secondary)', fontSize: 14 }}>Running NSGA-II optimisation...</div>
+                </div>
+              </div>
+            )}
+            <MapView
+              geoData={geoData}
+              solutionGeojson={solutionGeojson}
+              acChanges={acChanges}
+              mapLayer={mapLayer}
+              onLayerChange={setMapLayer}
+              hasSolutions={solutions.length > 0}
+            />
+          </div>
         </div>
-      )}
-    </div>
+
+        {/* Results section */}
+        {(solutions.length > 0 || changedCount) && (
+          <ComparisonPanel
+            scenario={scenario}
+            solutions={solutions}
+            selectedSolutionId={selectedSolutionId}
+            changedCount={changedCount}
+            onSelectSolution={(id) => {
+              if (scenario) handleSelectSolution(scenario.id, id)
+            }}
+          />
+        )}
+      </div>
 
       )}
     </div>

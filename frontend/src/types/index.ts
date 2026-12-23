@@ -173,6 +173,66 @@ export interface PatternInsight {
   flips?: Record<string, number>
 }
 
+export interface PartyIntelligence {
+  party: string
+  election: string
+  prev_election: string | null
+  summary: {
+    seats_won: number
+    seats_prev: number
+    seat_change: number
+    avg_share: number
+    avg_swing: number
+    close_losses: number
+    close_wins: number
+    total_acs: number
+  }
+  voter_recovery: {
+    recovered_seats: number
+    lost_seats: number
+    held_seats: number
+    grew_share: number
+    shrunk_share: number
+    net_seat_change: number
+  }
+  demographic_performance: {
+    segment: string
+    acs: number
+    avg_share: number
+    swing: number
+    wins: number
+    win_rate: number
+    vs_avg: number
+    top_rival: string
+    top_rival_wins: number
+  }[]
+  regional_performance: {
+    region: string
+    acs: number
+    avg_share: number
+    swing: number
+    wins: number
+    win_rate: number
+    vs_avg: number
+    top_rival: string
+    top_rival_wins: number
+  }[]
+  swot: {
+    strengths: { label: string; metric: number; detail: string }[]
+    weaknesses: { label: string; metric: number; detail: string }[]
+    opportunities: { label: string; metric: number; detail: string }[]
+    threats: { label: string; metric: number; detail: string }[]
+  }
+  outperformed: {
+    segment: string
+    party_share: number
+    party_wins: number
+    rival: string
+    rival_wins: number
+    total_acs: number
+  }[]
+}
+
 export interface AllianceSimResult {
   alliance_parties: string[]
   transfer_rate: number
@@ -183,7 +243,16 @@ export interface AllianceSimResult {
     seat_gain: number
     flipped_seats: number
     lost_seats: number
+    competitive_losses: number
+    flip_by_opponent: Record<string, number>
+    comp_by_opponent: Record<string, number>
+    margin_histogram: Record<string, number>
   }
+  key_discoveries: {
+    type: string
+    title: string
+    detail: string
+  }[]
   seats_without_alliance: Record<string, number>
   seats_with_alliance: Record<string, number>
   acs: {
@@ -198,6 +267,27 @@ export interface AllianceSimResult {
     projected_margin: number
     flipped: boolean
     lost: boolean
+  }[]
+  competitive_losses: {
+    ac_id: string
+    name: string
+    district: string
+    alliance_share: number
+    winner: string
+    margin: number
+    alliance_candidate: string
+    runner_up: string
+    alliance_rank: number
+  }[]
+  demographic_consolidation: {
+    segment: string
+    total_acs: number
+    alliance_wins: number
+    flipped: number
+    competitive_losses: number
+    avg_alliance_share: number
+    vs_overall: number
+    win_rate: number
   }[]
 }
 

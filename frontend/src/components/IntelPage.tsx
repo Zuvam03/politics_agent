@@ -3,6 +3,7 @@ import type { ACFragility, ACProfile, PatternInsight } from '../types'
 import { PARTY_COLORS } from '../types'
 import * as api from '../api/client'
 import AlliancePanel from './AlliancePanel'
+import PartyIntelPanel from './PartyIntelPanel'
 
 interface Props {
   districts: string[]
@@ -21,11 +22,11 @@ function Tooltip({ text, children }: { text: string; children: React.ReactNode }
       {show && (
         <div style={{
           position: 'absolute', bottom: '100%', left: '50%', transform: 'translateX(-50%)',
-          background: '#1a1a2e', border: '1px solid var(--border)', borderRadius: 6,
-          padding: '8px 12px', fontSize: 11, lineHeight: 1.4, color: 'var(--text-primary)',
+          background: 'var(--bg-card)', border: '1px solid var(--border-strong)', borderRadius: 'var(--radius)',
+          padding: '10px 14px', fontSize: 11, lineHeight: 1.5, color: 'var(--text-primary)',
           whiteSpace: 'pre-line', zIndex: 100, minWidth: 220, maxWidth: 340,
-          boxShadow: '0 4px 16px rgba(0,0,0,0.5)', pointerEvents: 'none',
-          marginBottom: 6,
+          boxShadow: '0 8px 32px rgba(0,0,0,0.5)', pointerEvents: 'none',
+          marginBottom: 8,
         }}>
           {text}
         </div>
@@ -35,10 +36,10 @@ function Tooltip({ text, children }: { text: string; children: React.ReactNode }
 }
 
 function FragilityBar({ score }: { score: number }) {
-  const color = score >= 70 ? '#f44336' : score >= 40 ? '#ff9800' : '#4caf50'
+  const color = score >= 70 ? 'var(--danger)' : score >= 40 ? 'var(--warning)' : 'var(--success)'
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-      <div style={{ width: 60, height: 6, background: 'rgba(255,255,255,0.1)', borderRadius: 3 }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+      <div style={{ width: 60, height: 5, background: 'var(--bg-inset)', borderRadius: 3 }}>
         <div style={{ width: `${score}%`, height: '100%', background: color, borderRadius: 3 }} />
       </div>
       <span style={{ fontSize: 11, color, fontWeight: 600 }}>{score}</span>
@@ -48,75 +49,373 @@ function FragilityBar({ score }: { score: number }) {
 
 function CompBadge({ comp }: { comp: string }) {
   const colors: Record<string, string> = {
-    Swing: '#f44336', Competitive: '#ff9800', Comfortable: '#2196f3', Safe: '#4caf50',
+    Swing: '#ef5350', Competitive: '#ffa726', Comfortable: '#5b8def', Safe: '#4caf50',
   }
+  const c = colors[comp] || '#78909c'
   return (
-    <span style={{
-      padding: '1px 6px', borderRadius: 3, fontSize: 10, fontWeight: 600,
-      background: `${colors[comp] || '#666'}22`, color: colors[comp] || '#666',
-      border: `1px solid ${colors[comp] || '#666'}44`,
+    <span className="comp-badge" style={{
+      background: `${c}18`, color: c, border: `1px solid ${c}30`,
     }}>{comp}</span>
   )
 }
 
-function TrendChart({ profile }: { profile: ACProfile }) {
+function MiniPie({ slices, size = 56 }: { slices: { value: number; color: string }[]; size?: number }) {
+  const r = size / 2 - 4
+  const circumference = 2 * Math.PI * r
+  const strokeWidth = size * 0.125
+  let offset = 0
+  return (
+    <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size}>
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--border)" strokeWidth={strokeWidth} />
+      {slices.filter(s => s.value > 0).map((s, i) => {
+        const dash = (s.value / 100) * circumference
+        const el = (
+          <circle key={i} cx={size / 2} cy={size / 2} r={r} fill="none"
+            stroke={s.color} strokeWidth={strokeWidth}
+            strokeDasharray={`${dash} ${circumference - dash}`}
+            strokeDashoffset={-offset}
+            transform={`rotate(-90 ${size / 2} ${size / 2})`} />
+        )
+        offset += dash
+        return el
+      })}
+    </svg>
+  )
+}
+
+function HorizontalGauge({ value, max = 100, color, label, suffix = '%', displayValue }: {
+  value: number; max?: number; color: string; label: string; suffix?: string; displayValue?: string
+}) {
+  const pct = Math.min((value / max) * 100, 100)
+  return (
+    <div style={{ marginBottom: 8 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, marginBottom: 3 }}>
+        <span style={{ color: 'var(--text-secondary)' }}>{label}</span>
+        <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
+          {displayValue ?? (suffix === '' ? Math.round(value) : value.toFixed(1) + suffix)}
+        </span>
+      </div>
+      <div style={{ display: 'flex', height: 6, borderRadius: 3, overflow: 'hidden' }}>
+        <div style={{ width: `${pct}%`, height: '100%', background: color, transition: 'width 0.3s' }} />
+        <div style={{ flex: 1, height: '100%', background: `${color}25` }} />
+      </div>
+    </div>
+  )
+}
+
+function getDensityInfo(density: number): { pct: number; label: string } {
+  const normalized = Math.min(100, (Math.sqrt(density) / Math.sqrt(5000)) * 100)
+  let label: string
+  if (density > 5000) label = 'Very High'
+  else if (density > 2000) label = 'High'
+  else if (density > 800) label = 'Moderate'
+  else if (density > 300) label = 'Low'
+  else label = 'Very Low'
+  return { pct: Math.min(normalized, 100), label }
+}
+
+function getCompLabel(margin: number): { label: string; color: string } {
+  if (margin > 20) return { label: 'Safe', color: '#4caf50' }
+  if (margin > 10) return { label: 'Comfortable', color: '#5b8def' }
+  if (margin > 5) return { label: 'Competitive', color: '#ffa726' }
+  return { label: 'Swing', color: '#ef5350' }
+}
+
+function ElectoralBarChart({ profile }: { profile: ACProfile }) {
+  const [selectedParties, setSelectedParties] = useState<Set<string>>(new Set())
+
   const elections = profile.trends.elections
   if (elections.length === 0) return null
 
-  const topParties = Object.entries(profile.trends.party_trends)
-    .map(([p, pts]) => ({ party: p, maxShare: Math.max(...pts.map(pt => pt.share)) }))
+  const allParties = new Set<string>()
+  elections.forEach(e => Object.keys(e.shares).forEach(p => allParties.add(p)))
+
+  const topParties = [...allParties]
+    .map(p => ({ party: p, maxShare: Math.max(...elections.map(e => e.shares[p] || 0)) }))
     .sort((a, b) => b.maxShare - a.maxShare)
-    .slice(0, 5)
+    .slice(0, 6)
     .map(x => x.party)
 
-  const W = 280, H = 120, PAD = 30, RIGHT_PAD = 10
-  const plotW = W - PAD - RIGHT_PAD, plotH = H - 30
-  const maxY = Math.max(
-    ...topParties.flatMap(p =>
-      (profile.trends.party_trends[p] || []).map(pt => pt.share)
-    ),
+  const visibleParties = selectedParties.size > 0
+    ? topParties.filter(p => selectedParties.has(p))
+    : topParties
+
+  const toggleParty = (party: string) => {
+    setSelectedParties(prev => {
+      const next = new Set(prev)
+      if (next.has(party)) next.delete(party)
+      else next.add(party)
+      return next
+    })
+  }
+
+  const maxShare = Math.max(
+    ...elections.flatMap(e => visibleParties.map(p => e.shares[p] || 0)),
     10
   )
+  const yMax = Math.ceil(maxShare / 10) * 10 + 5
+
+  const swingMap = new Map<string, { party_swings: Record<string, number>; winner_changed: boolean }>()
+  for (const s of profile.trends.swings) {
+    swingMap.set(s.to_election, s)
+  }
+
+  const BAR_HEIGHT = 180
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto' }}>
-      {[0, 25, 50, 75].filter(v => v <= maxY + 10).map(v => (
-        <g key={v}>
-          <line x1={PAD} y1={H - 20 - (v / maxY) * plotH} x2={W - RIGHT_PAD}
-            y2={H - 20 - (v / maxY) * plotH} stroke="rgba(255,255,255,0.08)" />
-          <text x={PAD - 4} y={H - 17 - (v / maxY) * plotH} fontSize="7"
-            fill="rgba(255,255,255,0.4)" textAnchor="end">{v}%</text>
-        </g>
-      ))}
-      {elections.map((e, i) => (
-        <text key={e.year} x={PAD + (i / Math.max(elections.length - 1, 1)) * plotW}
-          y={H - 6} fontSize="7" fill="rgba(255,255,255,0.5)" textAnchor="middle">
-          {e.year}
-        </text>
-      ))}
-      {topParties.map(party => {
-        const pts = profile.trends.party_trends[party] || []
-        if (pts.length < 2) return null
-        const color = PARTY_COLORS[party] || '#999'
-        const path = pts.map((pt, i) => {
-          const x = PAD + (i / Math.max(pts.length - 1, 1)) * plotW
-          const y = H - 20 - (pt.share / maxY) * plotH
-          return `${i === 0 ? 'M' : 'L'} ${x} ${y}`
-        }).join(' ')
-        return (
-          <g key={party}>
-            <path d={path} fill="none" stroke={color} strokeWidth="1.5" />
-            {pts.map((pt, i) => (
-              <circle key={i} cx={PAD + (i / Math.max(pts.length - 1, 1)) * plotW}
-                cy={H - 20 - (pt.share / maxY) * plotH} r="2.5" fill={color} />
+    <div>
+      {/* Party filter chips */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 14 }}>
+        {topParties.map(party => {
+          const color = PARTY_COLORS[party] || '#78909c'
+          const active = selectedParties.size === 0 || selectedParties.has(party)
+          return (
+            <button key={party} onClick={() => toggleParty(party)}
+              style={{
+                display: 'flex', alignItems: 'center', gap: 5,
+                padding: '4px 12px', borderRadius: 16,
+                border: `1.5px solid ${color}`, background: 'transparent',
+                color, fontSize: 11, fontWeight: 600, cursor: 'pointer',
+                opacity: active ? 1 : 0.3, transition: 'opacity 0.15s',
+                fontFamily: 'var(--font-sans)',
+              }}>
+              <span style={{ width: 8, height: 8, borderRadius: 2, background: color }} />
+              {party}
+            </button>
+          )
+        })}
+        {selectedParties.size > 0 && (
+          <button onClick={() => setSelectedParties(new Set())}
+            style={{
+              padding: '4px 10px', borderRadius: 16, border: '1px solid var(--border)',
+              background: 'transparent', color: 'var(--text-muted)', fontSize: 10,
+              cursor: 'pointer', fontFamily: 'var(--font-sans)',
+            }}>
+            Show all
+          </button>
+        )}
+      </div>
+
+      {/* Chart */}
+      <div style={{ background: 'var(--bg-inset)', borderRadius: 'var(--radius)', padding: '16px 12px 8px' }}>
+        <div style={{ display: 'flex', gap: 0 }}>
+          {/* Y axis labels */}
+          <div style={{ width: 32, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: BAR_HEIGHT, paddingRight: 4 }}>
+            {[yMax, Math.round(yMax * 0.75), Math.round(yMax * 0.5), Math.round(yMax * 0.25), 0].map(v => (
+              <span key={v} style={{ fontSize: 9, color: 'var(--text-muted)', textAlign: 'right' }}>{v}%</span>
             ))}
-            <text x={PAD + plotW + 3}
-              y={H - 20 - ((pts[pts.length - 1]?.share ?? 0) / maxY) * plotH + 3}
-              fontSize="7" fill={color}>{party}</text>
-          </g>
-        )
-      })}
-    </svg>
+          </div>
+
+          {/* Election columns */}
+          <div style={{ flex: 1, display: 'flex', justifyContent: 'space-around', position: 'relative' }}>
+            {/* Grid lines */}
+            <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+              {[0, 0.25, 0.5, 0.75, 1].map(pct => (
+                <div key={pct} style={{
+                  position: 'absolute', top: `${pct * 100}%`, left: 0, right: 0,
+                  borderTop: '1px solid rgba(255,255,255,0.04)',
+                }} />
+              ))}
+            </div>
+
+            {elections.map(e => {
+              const swing = swingMap.get(e.name)
+              const comp = getCompLabel(e.margin)
+              return (
+                <div key={e.election_id} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1 }}>
+                  {/* Bars */}
+                  <div style={{ display: 'flex', gap: 2, alignItems: 'flex-end', height: BAR_HEIGHT, padding: '0 4px' }}>
+                    {visibleParties.map(party => {
+                      const share = e.shares[party] || 0
+                      const isWinner = party === e.winner
+                      const barH = (share / yMax) * BAR_HEIGHT
+                      const color = PARTY_COLORS[party] || '#78909c'
+                      return (
+                        <div key={party} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative' }}>
+                          {share > 0 && (
+                            <span style={{
+                              fontSize: 8, fontWeight: 600, color, marginBottom: 2, whiteSpace: 'nowrap',
+                            }}>
+                              {share.toFixed(1)}
+                            </span>
+                          )}
+                          {isWinner && (
+                            <span style={{
+                              fontSize: 7, background: 'var(--accent-light)', color: 'var(--accent-text)',
+                              padding: '1px 4px', borderRadius: 3, marginBottom: 1, whiteSpace: 'nowrap',
+                            }}>Won</span>
+                          )}
+                          <div style={{
+                            width: Math.max(16, Math.min(28, 120 / visibleParties.length)),
+                            height: Math.max(2, barH),
+                            background: color,
+                            borderRadius: '3px 3px 0 0',
+                            opacity: isWinner ? 1 : 0.75,
+                            transition: 'height 0.3s',
+                          }} />
+                        </div>
+                      )
+                    })}
+                  </div>
+
+                  {/* Election label */}
+                  <div style={{
+                    borderTop: '1px solid var(--border)', paddingTop: 6, marginTop: 2,
+                    textAlign: 'center', width: '100%',
+                  }}>
+                    <div style={{ fontSize: 10, fontWeight: 600, color: 'var(--text-primary)' }}>
+                      {e.year}
+                    </div>
+                    <div style={{ fontSize: 8, color: 'var(--text-muted)', lineHeight: 1.3 }}>
+                      {e.type === 'assembly' ? 'Assembly' : 'Lok Sabha'}
+                    </div>
+                  </div>
+
+                  {/* Annotations */}
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 3, justifyContent: 'center', marginTop: 4 }}>
+                    <span style={{
+                      fontSize: 8, fontWeight: 600, padding: '1px 6px', borderRadius: 4,
+                      background: `${comp.color}18`, color: comp.color,
+                    }}>
+                      {comp.label} +{e.margin.toFixed(1)}%
+                    </span>
+                    {swing?.winner_changed && (
+                      <span style={{
+                        fontSize: 8, fontWeight: 600, padding: '1px 6px', borderRadius: 4,
+                        background: 'var(--warning-bg)', color: 'var(--warning)',
+                      }}>Flipped</span>
+                    )}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function DemographicsSection({ demographics }: { demographics: Record<string, number> }) {
+  if (Object.keys(demographics).length === 0) return null
+
+  const hindu = demographics.hindu_pct || 0
+  const muslim = demographics.muslim_pct || 0
+  const christian = demographics.christian_pct || 0
+  const otherRel = demographics.other_religion_pct || 0
+  const sc = demographics.sc_pct || 0
+  const st = demographics.st_pct || 0
+  const literate = demographics.literacy_pct || 0
+  const urban = demographics.urban_pct || 0
+
+  return (
+    <div>
+      <div style={{ fontSize: 15, fontWeight: 600, marginBottom: 12 }}>Demographics</div>
+
+      {/* Pie chart cards */}
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 16 }}>
+        {/* Religion */}
+        <div style={{ background: 'var(--bg-inset)', borderRadius: 'var(--radius-sm)', padding: 12, display: 'flex', alignItems: 'center', gap: 12 }}>
+          <MiniPie slices={[
+            { value: hindu, color: '#ff9800' },
+            { value: muslim, color: '#2196f3' },
+            { value: christian, color: '#4caf50' },
+            { value: otherRel, color: '#78909c' },
+          ]} />
+          <div style={{ fontSize: 11, lineHeight: 1.7 }}>
+            <div style={{ fontSize: 10, color: 'var(--text-muted)', marginBottom: 2, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Religion</div>
+            {hindu > 1 && <div><span style={{ display: 'inline-block', width: 7, height: 7, borderRadius: 2, background: '#ff9800', marginRight: 5, verticalAlign: 'middle' }} />Hindu <span style={{ fontWeight: 600 }}>{hindu.toFixed(1)}%</span></div>}
+            {muslim > 1 && <div><span style={{ display: 'inline-block', width: 7, height: 7, borderRadius: 2, background: '#2196f3', marginRight: 5, verticalAlign: 'middle' }} />Muslim <span style={{ fontWeight: 600 }}>{muslim.toFixed(1)}%</span></div>}
+            {christian > 1 && <div><span style={{ display: 'inline-block', width: 7, height: 7, borderRadius: 2, background: '#4caf50', marginRight: 5, verticalAlign: 'middle' }} />Christian <span style={{ fontWeight: 600 }}>{christian.toFixed(1)}%</span></div>}
+            {otherRel > 1 && <div><span style={{ display: 'inline-block', width: 7, height: 7, borderRadius: 2, background: '#78909c', marginRight: 5, verticalAlign: 'middle' }} />Other <span style={{ fontWeight: 600 }}>{otherRel.toFixed(1)}%</span></div>}
+          </div>
+        </div>
+
+        {/* Caste */}
+        <div style={{ background: 'var(--bg-inset)', borderRadius: 'var(--radius-sm)', padding: 12, display: 'flex', alignItems: 'center', gap: 12 }}>
+          <MiniPie slices={[
+            { value: sc, color: '#7c4dff' },
+            { value: st, color: '#00bfa5' },
+            { value: 100 - sc - st, color: 'rgba(255,255,255,0.08)' },
+          ]} />
+          <div style={{ fontSize: 11, lineHeight: 1.7 }}>
+            <div style={{ fontSize: 10, color: 'var(--text-muted)', marginBottom: 2, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Caste</div>
+            <div><span style={{ display: 'inline-block', width: 7, height: 7, borderRadius: 2, background: '#7c4dff', marginRight: 5, verticalAlign: 'middle' }} />SC <span style={{ fontWeight: 600 }}>{sc.toFixed(1)}%</span></div>
+            <div><span style={{ display: 'inline-block', width: 7, height: 7, borderRadius: 2, background: '#00bfa5', marginRight: 5, verticalAlign: 'middle' }} />ST <span style={{ fontWeight: 600 }}>{st.toFixed(1)}%</span></div>
+          </div>
+        </div>
+
+        {/* Literacy */}
+        <div style={{ background: 'var(--bg-inset)', borderRadius: 'var(--radius-sm)', padding: 12, display: 'flex', alignItems: 'center', gap: 12 }}>
+          <MiniPie slices={[
+            { value: literate, color: '#2196f3' },
+            { value: 100 - literate, color: 'rgba(255,255,255,0.08)' },
+          ]} />
+          <div style={{ fontSize: 11, lineHeight: 1.7 }}>
+            <div style={{ fontSize: 10, color: 'var(--text-muted)', marginBottom: 2, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Literacy</div>
+            <div><span style={{ fontWeight: 600 }}>{literate.toFixed(1)}%</span> literate</div>
+            {demographics.male_literacy_pct && (
+              <div style={{ color: 'var(--text-muted)', fontSize: 10 }}>
+                M: {demographics.male_literacy_pct.toFixed(1)}% / F: {(demographics.female_literacy_pct || 0).toFixed(1)}%
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Urbanization */}
+        <div style={{ background: 'var(--bg-inset)', borderRadius: 'var(--radius-sm)', padding: 12, display: 'flex', alignItems: 'center', gap: 12 }}>
+          <MiniPie slices={[
+            { value: urban, color: '#ffa726' },
+            { value: 100 - urban, color: 'rgba(255,255,255,0.08)' },
+          ]} />
+          <div style={{ fontSize: 11, lineHeight: 1.7 }}>
+            <div style={{ fontSize: 10, color: 'var(--text-muted)', marginBottom: 2, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Urbanization</div>
+            <div><span style={{ fontWeight: 600 }}>{urban.toFixed(1)}%</span> urban</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Socioeconomic indicators as gauges */}
+      <div style={{ background: 'var(--bg-inset)', borderRadius: 'var(--radius-sm)', padding: 14 }}>
+        <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 10, color: 'var(--text-secondary)' }}>Socioeconomic profile</div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 16px' }}>
+          {demographics.worker_participation_pct != null && (
+            <HorizontalGauge value={demographics.worker_participation_pct} color="#5b8def" label="Worker participation" />
+          )}
+          {demographics.cultivator_pct != null && (
+            <HorizontalGauge value={demographics.cultivator_pct} color="#4caf50" label="Cultivators (of workers)" />
+          )}
+          {demographics.agri_labourer_pct != null && (
+            <HorizontalGauge value={demographics.agri_labourer_pct} color="#ffa726" label="Agri labourers (of workers)" />
+          )}
+          {demographics.other_worker_pct != null && (
+            <HorizontalGauge value={demographics.other_worker_pct} color="#00bcd4" label="Services/industry workers" />
+          )}
+          {demographics.household_industry_pct != null && (
+            <HorizontalGauge value={demographics.household_industry_pct} max={20} color="#e91e63" label="Household industry" />
+          )}
+          {demographics.graduate_pct != null && (
+            <HorizontalGauge value={demographics.graduate_pct} max={20} color="#7c4dff" label="Graduate+" />
+          )}
+          {demographics.sex_ratio != null && (
+            <HorizontalGauge value={(demographics.sex_ratio / 1100) * 100} max={100} color="#ef5350"
+              label="Sex ratio (F per 1000 M)" displayValue={`${Math.round(demographics.sex_ratio)}`} />
+          )}
+          {demographics.pop_density != null && (() => {
+            const d = getDensityInfo(demographics.pop_density)
+            return <HorizontalGauge value={d.pct} max={100} color="#78909c"
+              label={`Pop density — ${d.label}`}
+              displayValue={`${Math.round(demographics.pop_density).toLocaleString()}/km²`} />
+          })()}
+          {demographics.child_0_6_pct != null && (
+            <HorizontalGauge value={demographics.child_0_6_pct} max={20} color="#ffa726" label="Children (0-6 yrs)" />
+          )}
+          {demographics.non_worker_pct != null && (
+            <HorizontalGauge value={demographics.non_worker_pct} color="#ef5350" label="Non-workers" />
+          )}
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -132,6 +431,9 @@ export default function IntelPage({ districts, parties }: Props) {
   const [searchTerm, setSearchTerm] = useState('')
   const [sortBy, setSortBy] = useState<'fragility' | 'margin' | 'name'>('fragility')
   const [loading, setLoading] = useState(true)
+  const [leftPanelVisible, setLeftPanelVisible] = useState(true)
+  const [patternsCollapsed, setPatternsCollapsed] = useState(true)
+  const [patternPartyFilter, setPatternPartyFilter] = useState<string>('all')
 
   useEffect(() => {
     setLoading(true)
@@ -163,23 +465,26 @@ export default function IntelPage({ districts, parties }: Props) {
   })
 
   if (loading) {
-    return <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', color: 'var(--text-secondary)' }}>Loading intelligence data...</div>
+    return (
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', flexDirection: 'column', gap: 12 }}>
+        <div className="spinner" />
+        <div style={{ color: 'var(--text-muted)', fontSize: 14 }}>Loading intelligence data...</div>
+      </div>
+    )
   }
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
       {/* Sub-tabs */}
-      <div style={{ display: 'flex', gap: 2, padding: '4px 10px', borderBottom: '1px solid var(--border)', flexShrink: 0 }}>
-        {(['fragility', 'alliance'] as const).map(v => (
-          <button key={v} onClick={() => setIntelView(v)} style={{
-            padding: '4px 14px', fontSize: 12, fontWeight: 600, cursor: 'pointer',
-            background: intelView === v ? 'var(--accent)' : 'transparent',
-            color: intelView === v ? '#fff' : 'var(--text-secondary)',
-            border: 'none', borderRadius: 4,
-          }}>
-            {v === 'fragility' ? 'AC Analysis' : 'Alliance Simulator'}
-          </button>
-        ))}
+      <div className="intel-tabs">
+        <button className={`intel-tab ${intelView === 'fragility' ? 'active' : ''}`}
+          onClick={() => setIntelView('fragility')}>
+          AC Analysis
+        </button>
+        <button className={`intel-tab ${intelView === 'alliance' ? 'active' : ''}`}
+          onClick={() => setIntelView('alliance')}>
+          Alliance Simulator
+        </button>
       </div>
 
       {intelView === 'alliance' ? (
@@ -187,254 +492,244 @@ export default function IntelPage({ districts, parties }: Props) {
       ) : (
 
       <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
-      {/* Left: AC list */}
-      <div style={{ width: 380, borderRight: '1px solid var(--border)', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-        {/* Filters */}
-        <div style={{ padding: '8px 10px', borderBottom: '1px solid var(--border)', fontSize: 11 }}>
-          <input
-            type="text" placeholder="Search ACs..."
-            value={searchTerm} onChange={e => setSearchTerm(e.target.value)}
-            style={{ width: '100%', marginBottom: 4, padding: '4px 8px', background: 'var(--bg-secondary)', border: '1px solid var(--border)', color: 'var(--text-primary)', borderRadius: 4, fontSize: 11 }}
-          />
-          <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
-            <select value={filterDistrict} onChange={e => setFilterDistrict(e.target.value)}
-              style={{ flex: 1, fontSize: 10, padding: '2px 4px', background: 'var(--bg-secondary)', border: '1px solid var(--border)', color: 'var(--text-primary)', borderRadius: 3 }}>
-              <option value="">All Districts</option>
-              {districts.map(d => <option key={d} value={d}>{d}</option>)}
-            </select>
-            <select value={filterParty} onChange={e => setFilterParty(e.target.value)}
-              style={{ flex: 1, fontSize: 10, padding: '2px 4px', background: 'var(--bg-secondary)', border: '1px solid var(--border)', color: 'var(--text-primary)', borderRadius: 3 }}>
-              <option value="">All Parties</option>
-              {parties.filter(p => PARTY_COLORS[p]).map(p => <option key={p} value={p}>{p}</option>)}
-            </select>
-            <select value={filterComp} onChange={e => setFilterComp(e.target.value)}
-              style={{ flex: 1, fontSize: 10, padding: '2px 4px', background: 'var(--bg-secondary)', border: '1px solid var(--border)', color: 'var(--text-primary)', borderRadius: 3 }}>
-              <option value="">All Types</option>
-              <option value="Swing">Swing</option>
-              <option value="Competitive">Competitive</option>
-              <option value="Comfortable">Comfortable</option>
-              <option value="Safe">Safe</option>
-            </select>
-          </div>
-          <div style={{ display: 'flex', gap: 4, marginTop: 4 }}>
-            <span style={{ color: 'var(--text-secondary)', fontSize: 10 }}>Sort:</span>
-            {(['fragility', 'margin', 'name'] as const).map(s => (
-              <button key={s} onClick={() => setSortBy(s)}
-                style={{ fontSize: 10, padding: '1px 6px', borderRadius: 3, border: '1px solid var(--border)', cursor: 'pointer', background: sortBy === s ? 'var(--accent)' : 'transparent', color: sortBy === s ? '#fff' : 'var(--text-secondary)' }}>
-                {s === 'fragility' ? 'Fragility' : s === 'margin' ? 'Margin' : 'Name'}
-              </button>
-            ))}
-            <span style={{ marginLeft: 'auto', color: 'var(--text-secondary)', fontSize: 10 }}>{sorted.length} ACs</span>
-          </div>
-        </div>
-
-        {/* AC rows */}
-        <div style={{ flex: 1, overflow: 'auto' }}>
-          {sorted.map(ac => (
-            <div key={ac.ac_id}
-              onClick={() => setSelectedAcId(ac.ac_id)}
-              style={{
-                padding: '6px 10px', cursor: 'pointer', borderBottom: '1px solid rgba(255,255,255,0.04)',
-                background: selectedAcId === ac.ac_id ? 'rgba(33,150,243,0.1)' : 'transparent',
-              }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div>
-                  <span style={{ fontSize: 12, fontWeight: 600 }}>{ac.name}</span>
-                  <span style={{ fontSize: 10, color: 'var(--text-secondary)', marginLeft: 6 }}>{ac.district}</span>
-                </div>
-                <CompBadge comp={ac.competitiveness} />
+        {/* Left: AC list — collapsible */}
+        {leftPanelVisible && (
+          <div style={{ width: 380, borderRight: '1px solid var(--border)', display: 'flex', flexDirection: 'column', overflow: 'hidden', background: 'var(--bg-card)', flexShrink: 0 }}>
+            {/* Search + filters */}
+            <div style={{ padding: '14px 18px', borderBottom: '1px solid var(--border)' }}>
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 8 }}>
+                <input
+                  type="text" placeholder="Search ACs..."
+                  value={searchTerm} onChange={e => setSearchTerm(e.target.value)}
+                  className="form-input"
+                  style={{ flex: 1 }}
+                />
+                <button onClick={() => setLeftPanelVisible(false)}
+                  title="Hide panel"
+                  style={{
+                    padding: '8px 10px', border: '1px solid var(--border)', borderRadius: 'var(--radius-sm)',
+                    background: 'transparent', color: 'var(--text-muted)', cursor: 'pointer', fontSize: 14,
+                    fontFamily: 'var(--font-sans)', flexShrink: 0,
+                  }}>
+                  ◀
+                </button>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 2 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span style={{ fontSize: 11, color: PARTY_COLORS[ac.winner] || '#999' }}>{ac.winner}</span>
-                  <span style={{ fontSize: 10, color: 'var(--text-secondary)' }}>+{ac.margin}%</span>
-                </div>
-                <Tooltip text={ac.fragility_explanation}>
-                  <FragilityBar score={ac.fragility_score} />
-                </Tooltip>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                <select value={filterDistrict} onChange={e => setFilterDistrict(e.target.value)} className="form-select" style={{ flex: 1 }}>
+                  <option value="">All districts</option>
+                  {districts.map(d => <option key={d} value={d}>{d}</option>)}
+                </select>
+                <select value={filterParty} onChange={e => setFilterParty(e.target.value)} className="form-select" style={{ flex: 1 }}>
+                  <option value="">All parties</option>
+                  {parties.filter(p => PARTY_COLORS[p]).map(p => <option key={p} value={p}>{p}</option>)}
+                </select>
+                <select value={filterComp} onChange={e => setFilterComp(e.target.value)} className="form-select" style={{ flex: 1 }}>
+                  <option value="">All types</option>
+                  <option value="Swing">Swing</option>
+                  <option value="Competitive">Competitive</option>
+                  <option value="Comfortable">Comfortable</option>
+                  <option value="Safe">Safe</option>
+                </select>
               </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Center: Patterns + details */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-        {/* Pattern insights bar */}
-        <div style={{ padding: '8px 12px', borderBottom: '1px solid var(--border)', maxHeight: 160, overflow: 'auto' }}>
-          <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Pattern Insights</div>
-          {patterns.slice(0, 8).map((p, i) => (
-            <div key={i} style={{ fontSize: 11, padding: '3px 0', borderBottom: '1px solid rgba(255,255,255,0.04)', display: 'flex', gap: 8, alignItems: 'flex-start' }}>
-              <span style={{
-                padding: '1px 5px', borderRadius: 3, fontSize: 9, fontWeight: 600, whiteSpace: 'nowrap',
-                background: p.type === 'party_surge' ? '#4caf5022' : p.type === 'party_decline' ? '#f4433622' : p.type === 'flipped_seats' ? '#ff980022' : '#2196f322',
-                color: p.type === 'party_surge' ? '#4caf50' : p.type === 'party_decline' ? '#f44336' : p.type === 'flipped_seats' ? '#ff9800' : '#2196f3',
-              }}>
-                {p.type === 'party_surge' ? 'SURGE' : p.type === 'party_decline' ? 'DECLINE' : p.type === 'flipped_seats' ? 'FLIPS' : p.type === 'close_losses' ? 'TARGET' : 'INFO'}
-              </span>
-              <span style={{ color: 'var(--text-primary)' }}>
-                {p.description}
-                {p.flips && (
-                  <span style={{ color: 'var(--text-secondary)', marginLeft: 4 }}>
-                    ({Object.entries(p.flips).map(([k, v]) => `${k}: ${v}`).join(', ')})
-                  </span>
-                )}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        {/* AC detail panel */}
-        <div style={{ flex: 1, overflow: 'auto', padding: 12 }}>
-          {!profile ? (
-            <div style={{ color: 'var(--text-secondary)', textAlign: 'center', marginTop: 40, fontSize: 13 }}>
-              Select an AC from the list to see its full profile
-            </div>
-          ) : (
-            <>
-              <div style={{ marginBottom: 12 }}>
-                <div style={{ fontSize: 18, fontWeight: 700 }}>{profile.name}</div>
-                <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
-                  {profile.district} &middot; PC: {profile.current_pc} &middot; Pop: {profile.population.toLocaleString()}
-                </div>
-              </div>
-
-              {/* Scores side-by-side */}
-              <div style={{ display: 'flex', gap: 12, marginBottom: 16 }}>
-                <div style={{ flex: 1, background: 'var(--bg-secondary)', borderRadius: 8, padding: 12 }}>
-                  <Tooltip text={profile.fragility.explanation}>
-                    <div style={{ fontSize: 11, color: 'var(--text-secondary)', marginBottom: 4 }}>Fragility Index</div>
-                  </Tooltip>
-                  <div style={{ fontSize: 28, fontWeight: 700, color: profile.fragility.score >= 70 ? '#f44336' : profile.fragility.score >= 40 ? '#ff9800' : '#4caf50' }}>
-                    {profile.fragility.score}<span style={{ fontSize: 14 }}>/100</span>
-                  </div>
-                  {Object.entries(profile.fragility.factors).map(([k, v]) => (
-                    <Tooltip key={k} text={v.detail}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, marginTop: 2 }}>
-                        <span style={{ color: 'var(--text-secondary)', textTransform: 'capitalize' }}>{k.replace('_', ' ')}</span>
-                        <span>{v.score}/{v.max}</span>
-                      </div>
-                    </Tooltip>
-                  ))}
-                </div>
-                <div style={{ flex: 1, background: 'var(--bg-secondary)', borderRadius: 8, padding: 12 }}>
-                  <Tooltip text={profile.consolidation.explanation}>
-                    <div style={{ fontSize: 11, color: 'var(--text-secondary)', marginBottom: 4 }}>Consolidation</div>
-                  </Tooltip>
-                  <div style={{ fontSize: 28, fontWeight: 700, color: profile.consolidation.score >= 70 ? '#4caf50' : profile.consolidation.score >= 40 ? '#ff9800' : '#f44336' }}>
-                    {profile.consolidation.score}<span style={{ fontSize: 14 }}>/100</span>
-                  </div>
-                  {Object.entries(profile.consolidation.factors).map(([k, v]) => (
-                    <Tooltip key={k} text={v.detail}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, marginTop: 2 }}>
-                        <span style={{ color: 'var(--text-secondary)', textTransform: 'capitalize' }}>{k.replace(/_/g, ' ')}</span>
-                        <span>{v.score}/{v.max}</span>
-                      </div>
-                    </Tooltip>
-                  ))}
-                </div>
-              </div>
-
-              {/* Latest result */}
-              <div style={{ marginBottom: 16 }}>
-                <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Latest Result</div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span style={{ color: PARTY_COLORS[profile.latest_winner] || '#fff', fontWeight: 700, fontSize: 16 }}>
-                    {profile.latest_winner}
-                  </span>
-                  <CompBadge comp={profile.competitiveness} />
-                  <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>+{profile.latest_margin}% margin</span>
-                </div>
-              </div>
-
-              {/* Trend chart */}
-              <div style={{ marginBottom: 16 }}>
-                <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Vote Share Trends</div>
-                <div style={{ background: 'var(--bg-secondary)', borderRadius: 8, padding: '8px 4px' }}>
-                  <TrendChart profile={profile} />
-                </div>
-              </div>
-
-              {/* Election history */}
-              <div style={{ marginBottom: 16 }}>
-                <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Election History</div>
-                {profile.trends.elections.map(e => (
-                  <div key={e.election_id} style={{ padding: '4px 0', borderBottom: '1px solid rgba(255,255,255,0.04)', fontSize: 11 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <span style={{ fontWeight: 600 }}>{e.name}</span>
-                      <span style={{ color: PARTY_COLORS[e.winner] || '#999' }}>
-                        {e.winner} +{e.margin}%
-                      </span>
-                    </div>
-                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 2 }}>
-                      {Object.entries(e.shares)
-                        .sort(([, a], [, b]) => b - a)
-                        .slice(0, 5)
-                        .map(([p, s]) => (
-                          <span key={p} style={{ color: PARTY_COLORS[p] || '#999', fontSize: 10 }}>
-                            {p}: {s}%
-                          </span>
-                        ))}
-                    </div>
-                  </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 8 }}>
+                <span style={{ color: 'var(--text-muted)', fontSize: 11 }}>Sort:</span>
+                {(['fragility', 'margin', 'name'] as const).map(s => (
+                  <button key={s} onClick={() => setSortBy(s)}
+                    className={`btn-sm ${sortBy === s ? 'active' : ''}`}
+                    style={{ padding: '3px 10px', fontSize: 11 }}>
+                    {s === 'fragility' ? 'Fragility' : s === 'margin' ? 'Margin' : 'Name'}
+                  </button>
                 ))}
+                <span style={{ marginLeft: 'auto', color: 'var(--text-muted)', fontSize: 11 }}>{sorted.length} ACs</span>
               </div>
+            </div>
 
-              {/* Swing analysis */}
-              {profile.trends.swings.length > 0 && (
-                <div style={{ marginBottom: 16 }}>
-                  <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Inter-Election Swings</div>
-                  {profile.trends.swings.map((s, i) => (
-                    <div key={i} style={{ padding: '4px 0', borderBottom: '1px solid rgba(255,255,255,0.04)', fontSize: 11 }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <span>{s.from_election} → {s.to_election}</span>
-                        {s.winner_changed && (
-                          <span style={{ color: '#ff9800', fontSize: 10, fontWeight: 600 }}>FLIPPED</span>
-                        )}
-                      </div>
-                      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 2 }}>
-                        {Object.entries(s.party_swings)
-                          .sort(([, a], [, b]) => Math.abs(b) - Math.abs(a))
-                          .slice(0, 5)
-                          .map(([p, d]) => (
-                            <span key={p} style={{ fontSize: 10, color: d > 0 ? '#4caf50' : '#f44336' }}>
-                              {p}: {d > 0 ? '+' : ''}{d}%
-                            </span>
-                          ))}
-                      </div>
+            {/* AC rows */}
+            <div style={{ flex: 1, overflow: 'auto' }}>
+              {sorted.map(ac => (
+                <div key={ac.ac_id}
+                  onClick={() => setSelectedAcId(ac.ac_id)}
+                  style={{
+                    padding: '9px 18px', cursor: 'pointer', borderBottom: '1px solid var(--border)',
+                    background: selectedAcId === ac.ac_id ? 'var(--accent-light)' : 'transparent',
+                    transition: 'background 0.1s',
+                  }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div>
+                      <span style={{ fontSize: 12, fontWeight: 600 }}>{ac.name}</span>
+                      <span style={{ fontSize: 10, color: 'var(--text-muted)', marginLeft: 6 }}>{ac.district}</span>
+                    </div>
+                    <CompBadge comp={ac.competitiveness} />
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 3 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <span style={{ fontSize: 11, color: PARTY_COLORS[ac.winner] || '#78909c', fontWeight: 500 }}>{ac.winner}</span>
+                      <span style={{ fontSize: 10, color: 'var(--text-muted)' }}>+{ac.margin}%</span>
+                    </div>
+                    <Tooltip text={ac.fragility_explanation}>
+                      <FragilityBar score={ac.fragility_score} />
+                    </Tooltip>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Right: Patterns + detail */}
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', minWidth: 0 }}>
+          {/* Show panel button when hidden */}
+          {!leftPanelVisible && (
+            <div style={{ padding: '8px 16px', borderBottom: '1px solid var(--border)', flexShrink: 0 }}>
+              <button onClick={() => setLeftPanelVisible(true)}
+                style={{
+                  padding: '5px 14px', border: '1px solid var(--border)', borderRadius: 'var(--radius-sm)',
+                  background: 'transparent', color: 'var(--text-secondary)', cursor: 'pointer',
+                  fontSize: 12, fontFamily: 'var(--font-sans)',
+                }}>
+                ▶ Show AC list
+              </button>
+            </div>
+          )}
+
+          {/* Party Intelligence Panel */}
+          <PartyIntelPanel parties={parties} />
+
+          {/* Pattern insights — collapsible */}
+          <div style={{ borderBottom: '1px solid var(--border)', flexShrink: 0 }}>
+            <div
+              onClick={() => setPatternsCollapsed(!patternsCollapsed)}
+              style={{
+                padding: '10px 20px', cursor: 'pointer', display: 'flex',
+                justifyContent: 'space-between', alignItems: 'center',
+              }}>
+              <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)' }}>Election patterns</span>
+              <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>
+                {patterns.length} {patternsCollapsed ? '▸' : '▾'}
+              </span>
+            </div>
+            {!patternsCollapsed && (
+              <div style={{ padding: '0 20px 10px', maxHeight: 120, overflow: 'auto' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                  {patterns.slice(0, 10).map((p, i) => (
+                    <div key={i} style={{ fontSize: 11, display: 'flex', gap: 6, alignItems: 'flex-start' }}>
+                      {p.party && (
+                        <span style={{
+                          fontSize: 9, fontWeight: 700, padding: '1px 5px', borderRadius: 3, flexShrink: 0,
+                          background: `${PARTY_COLORS[p.party] || '#78909c'}18`,
+                          color: PARTY_COLORS[p.party] || '#78909c',
+                        }}>{p.party}</span>
+                      )}
+                      <span className="pattern-badge" style={{
+                        fontSize: 9,
+                        background: p.type === 'party_surge' ? 'var(--success-bg)' : p.type === 'party_decline' ? 'var(--danger-bg)' : p.type === 'flipped_seats' ? 'var(--warning-bg)' : 'var(--accent-light)',
+                        color: p.type === 'party_surge' ? 'var(--success)' : p.type === 'party_decline' ? 'var(--danger)' : p.type === 'flipped_seats' ? 'var(--warning)' : 'var(--accent-text)',
+                      }}>
+                        {p.type === 'party_surge' ? 'SURGE' : p.type === 'party_decline' ? 'DECLINE' : p.type === 'flipped_seats' ? 'FLIPS' : p.type === 'close_losses' ? 'TARGET' : 'INFO'}
+                      </span>
+                      <span style={{ color: 'var(--text-muted)', lineHeight: 1.3 }}>{p.description}</span>
                     </div>
                   ))}
                 </div>
-              )}
+              </div>
+            )}
+          </div>
 
-              {/* Demographics */}
-              {Object.keys(profile.demographics).length > 0 && (
-                <div>
-                  <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Demographics (Census 2011)</div>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2px 12px', fontSize: 11 }}>
-                    {[
-                      ['hindu_pct', 'Hindu'], ['muslim_pct', 'Muslim'], ['christian_pct', 'Christian'],
-                      ['sc_pct', 'SC'], ['st_pct', 'ST'], ['literacy_pct', 'Literacy'],
-                      ['urban_pct', 'Urban'], ['sex_ratio', 'Sex Ratio'],
-                    ].map(([key, label]) => {
-                      const val = profile.demographics[key]
-                      if (val == null) return null
-                      return (
-                        <div key={key} style={{ display: 'flex', justifyContent: 'space-between', padding: '2px 0' }}>
-                          <span style={{ color: 'var(--text-secondary)' }}>{label}</span>
-                          <span>{key === 'sex_ratio' ? Math.round(val) : val.toFixed(1)}
-                            {key !== 'sex_ratio' ? '%' : ''}</span>
-                        </div>
-                      )
-                    })}
+          {/* AC detail panel */}
+          <div style={{ flex: 1, overflow: 'auto', padding: 20 }}>
+            {!profile ? (
+              <div className="empty-state">
+                <div className="icon" style={{ fontSize: 48 }}>&#128202;</div>
+                <div>Select an AC from the list to see its full profile</div>
+              </div>
+            ) : (
+              <>
+                {/* Header */}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 18 }}>
+                  <div>
+                    <div style={{ fontSize: 20, fontWeight: 700, letterSpacing: '-0.02em' }}>{profile.name}</div>
+                    <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 3 }}>
+                      {profile.district} &middot; PC: {profile.current_pc} &middot; Pop: {profile.population.toLocaleString()}
+                    </div>
+                  </div>
+                  {leftPanelVisible && (
+                    <button onClick={() => setLeftPanelVisible(false)}
+                      style={{
+                        padding: '5px 12px', border: '1px solid var(--border)', borderRadius: 'var(--radius-sm)',
+                        background: 'transparent', color: 'var(--text-muted)', cursor: 'pointer',
+                        fontSize: 11, fontFamily: 'var(--font-sans)',
+                      }}>
+                      ◀ Hide panel
+                    </button>
+                  )}
+                </div>
+
+                {/* Scores */}
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 20 }}>
+                  <div style={{ background: 'var(--bg-inset)', borderRadius: 'var(--radius)', padding: 14 }}>
+                    <Tooltip text={profile.fragility.explanation}>
+                      <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 4, fontWeight: 500 }}>Fragility index</div>
+                    </Tooltip>
+                    <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: '-0.03em', color: profile.fragility.score >= 70 ? 'var(--danger)' : profile.fragility.score >= 40 ? 'var(--warning)' : 'var(--success)' }}>
+                      {profile.fragility.score}<span style={{ fontSize: 14, color: 'var(--text-muted)' }}>/100</span>
+                    </div>
+                    <div style={{ marginTop: 6 }}>
+                      {Object.entries(profile.fragility.factors).map(([k, v]) => (
+                        <Tooltip key={k} text={v.detail}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, marginTop: 3, color: 'var(--text-secondary)' }}>
+                            <span style={{ textTransform: 'capitalize' }}>{k.replace(/_/g, ' ')}</span>
+                            <span style={{ fontWeight: 500 }}>{v.score}/{v.max}</span>
+                          </div>
+                        </Tooltip>
+                      ))}
+                    </div>
+                  </div>
+                  <div style={{ background: 'var(--bg-inset)', borderRadius: 'var(--radius)', padding: 14 }}>
+                    <Tooltip text={profile.consolidation.explanation}>
+                      <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 4, fontWeight: 500 }}>Consolidation</div>
+                    </Tooltip>
+                    <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: '-0.03em', color: profile.consolidation.score >= 70 ? 'var(--success)' : profile.consolidation.score >= 40 ? 'var(--warning)' : 'var(--danger)' }}>
+                      {profile.consolidation.score}<span style={{ fontSize: 14, color: 'var(--text-muted)' }}>/100</span>
+                    </div>
+                    <div style={{ marginTop: 6 }}>
+                      {Object.entries(profile.consolidation.factors).map(([k, v]) => (
+                        <Tooltip key={k} text={v.detail}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, marginTop: 3, color: 'var(--text-secondary)' }}>
+                            <span style={{ textTransform: 'capitalize' }}>{k.replace(/_/g, ' ')}</span>
+                            <span style={{ fontWeight: 500 }}>{v.score}/{v.max}</span>
+                          </div>
+                        </Tooltip>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              )}
-            </>
-          )}
+
+                {/* Latest result */}
+                <div style={{ marginBottom: 20 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <span style={{ color: PARTY_COLORS[profile.latest_winner] || '#fff', fontWeight: 700, fontSize: 18 }}>
+                      {profile.latest_winner}
+                    </span>
+                    <CompBadge comp={profile.competitiveness} />
+                    <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>+{profile.latest_margin}% margin</span>
+                  </div>
+                </div>
+
+                {/* Combined electoral bar chart */}
+                <div style={{ marginBottom: 24 }}>
+                  <div style={{ fontSize: 15, fontWeight: 600, marginBottom: 10 }}>Electoral performance</div>
+                  <ElectoralBarChart profile={profile} />
+                </div>
+
+                {/* Demographics */}
+                <div style={{ marginBottom: 24 }}>
+                  <DemographicsSection demographics={profile.demographics} />
+                </div>
+              </>
+            )}
+          </div>
         </div>
       </div>
-    </div>
 
       )}
     </div>

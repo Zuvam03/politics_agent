@@ -735,3 +735,278 @@ def detect_cross_election_patterns(
 
     patterns.sort(key=lambda x: x.get("ac_count", 0), reverse=True)
     return patterns
+
+
+# ---------------------------------------------------------------------------
+# Region mapping for clustering
+# ---------------------------------------------------------------------------
+
+REGION_MAP: dict[str, str] = {
+    "DARJILING": "North Bengal", "JALPAIGURI": "North Bengal",
+    "KOCH BIHAR": "North Bengal", "UTTAR DINAJPUR": "North Bengal",
+    "DAKSHIN DINAJPUR": "North Bengal", "MALDAH": "North Bengal",
+    "ALIPURDUAR": "North Bengal", "KALIMPONG": "North Bengal",
+    "MURSHIDABAD": "Central Bengal", "BIRBHUM": "Central Bengal",
+    "BARDDHAMAN": "Central Bengal", "NADIA": "Central Bengal",
+    "PURBA BARDHAMAN": "Central Bengal", "PASCHIM BARDHAMAN": "Central Bengal",
+    "NORTH 24 PARGANAS": "South Bengal", "SOUTH 24 PARGANAS": "South Bengal",
+    "HAORA": "South Bengal", "HUGLI": "South Bengal",
+    "KOLKATA": "Kolkata",
+    "PURBA MEDINIPUR": "South Bengal", "PASCHIM MEDINIPUR": "South Bengal",
+    "JHARGRAM": "South Bengal",
+    "BANKURA": "Western Bengal", "PURULIA": "Western Bengal",
+}
+
+
+def _resolve_region(district: str) -> str:
+    d = district.upper().strip().rstrip(" *")
+    for key, region in REGION_MAP.items():
+        if key in d or d in key:
+            return region
+    return "Other"
+
+
+# ---------------------------------------------------------------------------
+# Party Intelligence Engine — SWOT, clusters, voter recovery
+# ---------------------------------------------------------------------------
+
+_DEMO_SEGMENTS: list[tuple[str, str, object]] = [
+    ("hindu_pct", "Hindu-majority (>70%)", lambda v: v is not None and v > 70),
+    ("muslim_pct", "Muslim-majority (>40%)", lambda v: v is not None and v > 40),
+    ("sc_pct", "SC-dominant (>20%)", lambda v: v is not None and v > 20),
+    ("st_pct", "ST-dominant (>10%)", lambda v: v is not None and v > 10),
+    ("urban_pct", "Urban (>50%)", lambda v: v is not None and v > 50),
+    ("urban_pct", "Rural (<30% urban)", lambda v: v is not None and v < 30),
+    ("literacy_pct", "High literacy (>80%)", lambda v: v is not None and v > 80),
+    ("literacy_pct", "Low literacy (<65%)", lambda v: v is not None and v < 65),
+    ("graduate_pct", "Educated (grad >5%)", lambda v: v is not None and v > 5),
+    ("worker_participation_pct", "High workers (>40%)", lambda v: v is not None and v > 40),
+    ("agri_labourer_pct", "Agri-labour (>25%)", lambda v: v is not None and v > 25),
+]
+
+
+def compute_party_intelligence(
+    party: str,
+    geo_units: dict[str, GeoUnit],
+    records: list[ElectionRecord],
+    elections: dict[str, Election],
+) -> dict:
+    """Full party intelligence: demographics, regions, SWOT, voter recovery."""
+    sorted_elecs = sorted(elections.values(), key=lambda e: e.year, reverse=True)
+    if not sorted_elecs:
+        return {}
+
+    latest = sorted_elecs[0]
+    prev = sorted_elecs[1] if len(sorted_elecs) >= 2 else None
+
+    ac_data: list[dict] = []
+    for ac_id, unit in geo_units.items():
+        rec_latest = next(
+            (r for r in records if r.geo_unit_id == ac_id and r.election_id == latest.id), None
+        )
+        if not rec_latest:
+            continue
+        shares_latest = _vote_shares(rec_latest)
+        w_latest, m_latest = _winner_and_margin(rec_latest)
+        party_share = shares_latest.get(party, 0.0)
+
+        party_share_prev = 0.0
+        w_prev = ""
+        if prev:
+            rec_prev = next(
+                (r for r in records if r.geo_unit_id == ac_id and r.election_id == prev.id), None
+            )
+            if rec_prev:
+                shares_prev = _vote_shares(rec_prev)
+                party_share_prev = shares_prev.get(party, 0.0)
+                w_prev, _ = _winner_and_margin(rec_prev)
+
+        region = _resolve_region(unit.district)
+        ac_data.append({
+            "ac_id": ac_id, "name": unit.name, "district": unit.district,
+            "region": region, "demographics": unit.demographics,
+            "share": round(party_share * 100, 2),
+            "share_prev": round(party_share_prev * 100, 2),
+            "swing": round((party_share - party_share_prev) * 100, 2),
+            "won": w_latest == party,
+            "won_prev": w_prev == party,
+            "winner": w_latest, "margin": round(m_latest * 100, 2),
+            "close_loss": w_latest != party and m_latest < 0.05 and party_share > 0,
+            "close_win": w_latest == party and m_latest < 0.05,
+        })
+
+    if not ac_data:
+        return {}
+
+    total_acs = len(ac_data)
+    seats_won = sum(1 for a in ac_data if a["won"])
+    seats_prev = sum(1 for a in ac_data if a["won_prev"])
+    avg_share = round(sum(a["share"] for a in ac_data) / total_acs, 1)
+    avg_swing = round(sum(a["swing"] for a in ac_data) / total_acs, 1)
+    close_losses = sum(1 for a in ac_data if a["close_loss"])
+    close_wins = sum(1 for a in ac_data if a["close_win"])
+
+    # --- Demographic performance ---
+    demo_perf: list[dict] = []
+    for field, label, condition in _DEMO_SEGMENTS:
+        seg_acs = [a for a in ac_data if condition(a["demographics"].get(field))]
+        if len(seg_acs) < 3:
+            continue
+        seg_avg = round(sum(a["share"] for a in seg_acs) / len(seg_acs), 1)
+        seg_swing = round(sum(a["swing"] for a in seg_acs) / len(seg_acs), 1)
+        seg_wins = sum(1 for a in seg_acs if a["won"])
+        seg_win_rate = round(seg_wins / len(seg_acs) * 100, 1)
+        rival_shares: dict[str, float] = {}
+        for a in seg_acs:
+            if a["winner"] != party:
+                rival_shares[a["winner"]] = rival_shares.get(a["winner"], 0) + 1
+        top_rival = max(rival_shares, key=lambda k: rival_shares[k]) if rival_shares else ""
+        top_rival_wins = rival_shares.get(top_rival, 0)
+        demo_perf.append({
+            "segment": label,
+            "acs": len(seg_acs),
+            "avg_share": seg_avg,
+            "swing": seg_swing,
+            "wins": seg_wins,
+            "win_rate": seg_win_rate,
+            "vs_avg": round(seg_avg - avg_share, 1),
+            "top_rival": top_rival,
+            "top_rival_wins": int(top_rival_wins),
+        })
+    demo_perf.sort(key=lambda d: -d["avg_share"])
+
+    # --- Regional performance ---
+    regions: dict[str, list] = {}
+    for a in ac_data:
+        regions.setdefault(a["region"], []).append(a)
+
+    region_perf: list[dict] = []
+    for region, acs in sorted(regions.items()):
+        r_avg = round(sum(a["share"] for a in acs) / len(acs), 1)
+        r_swing = round(sum(a["swing"] for a in acs) / len(acs), 1)
+        r_wins = sum(1 for a in acs if a["won"])
+        r_win_rate = round(r_wins / len(acs) * 100, 1)
+        rival_shares: dict[str, float] = {}
+        for a in acs:
+            if a["winner"] != party:
+                rival_shares[a["winner"]] = rival_shares.get(a["winner"], 0) + 1
+        top_rival = max(rival_shares, key=lambda k: rival_shares[k]) if rival_shares else ""
+        top_rival_wins = rival_shares.get(top_rival, 0)
+        region_perf.append({
+            "region": region,
+            "acs": len(acs),
+            "avg_share": r_avg,
+            "swing": r_swing,
+            "wins": r_wins,
+            "win_rate": r_win_rate,
+            "vs_avg": round(r_avg - avg_share, 1),
+            "top_rival": top_rival,
+            "top_rival_wins": int(top_rival_wins),
+        })
+    region_perf.sort(key=lambda r: -r["avg_share"])
+
+    # --- Voter recovery analysis ---
+    recovered = sum(1 for a in ac_data if a["won"] and not a["won_prev"])
+    lost_seats = sum(1 for a in ac_data if not a["won"] and a["won_prev"])
+    held_seats = sum(1 for a in ac_data if a["won"] and a["won_prev"])
+    grew_share = sum(1 for a in ac_data if a["swing"] > 2)
+    shrunk_share = sum(1 for a in ac_data if a["swing"] < -2)
+
+    # --- SWOT ---
+    strengths: list[dict] = []
+    weaknesses: list[dict] = []
+    opportunities: list[dict] = []
+    threats: list[dict] = []
+
+    for d in demo_perf:
+        if d["vs_avg"] > 5 and d["win_rate"] > 60:
+            strengths.append({
+                "label": d["segment"], "metric": d["avg_share"],
+                "detail": f"{d['win_rate']}% win rate, {d['wins']}/{d['acs']} seats",
+            })
+    for r in region_perf:
+        if r["vs_avg"] > 5 and r["win_rate"] > 60:
+            strengths.append({
+                "label": r["region"], "metric": r["avg_share"],
+                "detail": f"{r['win_rate']}% win rate, {r['wins']}/{r['acs']} seats",
+            })
+    for d in demo_perf:
+        if d["vs_avg"] < -5 and d["win_rate"] < 30:
+            weaknesses.append({
+                "label": d["segment"], "metric": d["avg_share"],
+                "detail": f"Only {d['win_rate']}% win rate, rival {d['top_rival']} wins {d['top_rival_wins']}",
+            })
+    for r in region_perf:
+        if r["vs_avg"] < -5 and r["win_rate"] < 30:
+            weaknesses.append({
+                "label": r["region"], "metric": r["avg_share"],
+                "detail": f"Only {r['win_rate']}% win rate",
+            })
+    if close_losses > 5:
+        opportunities.append({
+            "label": f"{close_losses} close losses (<5%)", "metric": close_losses,
+            "detail": "Seats winnable with small swing",
+        })
+    for d in demo_perf:
+        if d["swing"] > 3 and d["win_rate"] < 50:
+            opportunities.append({
+                "label": f"Rising in {d['segment']}", "metric": d["swing"],
+                "detail": f"+{d['swing']}% swing but only {d['win_rate']}% win rate — room to convert",
+            })
+    for r in region_perf:
+        if r["swing"] > 3 and r["win_rate"] < 50:
+            opportunities.append({
+                "label": f"Rising in {r['region']}", "metric": r["swing"],
+                "detail": f"+{r['swing']}% swing, room to convert",
+            })
+    for d in demo_perf:
+        if d["swing"] < -3 and d["win_rate"] > 40:
+            threats.append({
+                "label": f"Eroding in {d['segment']}", "metric": d["swing"],
+                "detail": f"{d['swing']}% swing despite {d['win_rate']}% win rate — base under attack",
+            })
+    for r in region_perf:
+        if r["swing"] < -3 and r["win_rate"] > 40:
+            threats.append({
+                "label": f"Eroding in {r['region']}", "metric": r["swing"],
+                "detail": f"{r['swing']}% swing, losing ground",
+            })
+
+    # --- Competitive landscape: doing OK but rival does better ---
+    outperformed: list[dict] = []
+    for d in demo_perf:
+        if d["top_rival"] and d["top_rival_wins"] > d["wins"] and d["avg_share"] > 15:
+            outperformed.append({
+                "segment": d["segment"],
+                "party_share": d["avg_share"],
+                "party_wins": d["wins"],
+                "rival": d["top_rival"],
+                "rival_wins": d["top_rival_wins"],
+                "total_acs": d["acs"],
+            })
+
+    return {
+        "party": party,
+        "election": latest.name,
+        "prev_election": prev.name if prev else None,
+        "summary": {
+            "seats_won": seats_won, "seats_prev": seats_prev,
+            "seat_change": seats_won - seats_prev,
+            "avg_share": avg_share, "avg_swing": avg_swing,
+            "close_losses": close_losses, "close_wins": close_wins,
+            "total_acs": total_acs,
+        },
+        "voter_recovery": {
+            "recovered_seats": recovered, "lost_seats": lost_seats,
+            "held_seats": held_seats,
+            "grew_share": grew_share, "shrunk_share": shrunk_share,
+            "net_seat_change": recovered - lost_seats,
+        },
+        "demographic_performance": demo_perf,
+        "regional_performance": region_perf,
+        "swot": {
+            "strengths": strengths[:5], "weaknesses": weaknesses[:5],
+            "opportunities": opportunities[:5], "threats": threats[:5],
+        },
+        "outperformed": outperformed,
+    }

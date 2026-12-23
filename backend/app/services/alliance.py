@@ -44,13 +44,14 @@ def _vote_shares(rec: ElectionRecord) -> dict[str, float]:
     return {p: round(v / total * 100, 2) for p, v in rec.votes_by_party.items()}
 
 
-def _winner(shares: dict[str, float]) -> tuple[str, float]:
+def _winner(shares: dict[str, float]) -> tuple[str, float, str]:
+    """Return (winner_party, margin, runner_up_party)."""
     if not shares:
-        return ("None", 0.0)
+        return ("None", 0.0, "None")
     sorted_p = sorted(shares.items(), key=lambda x: x[1], reverse=True)
     winner_share = sorted_p[0][1]
-    runner_up_share = sorted_p[1][1] if len(sorted_p) > 1 else 0.0
-    return (sorted_p[0][0], round(winner_share - runner_up_share, 2))
+    runner_up = sorted_p[1] if len(sorted_p) > 1 else ("None", 0.0)
+    return (sorted_p[0][0], round(winner_share - runner_up[1], 2), runner_up[0])
 
 
 def simulate_alliance(
@@ -77,7 +78,7 @@ def simulate_alliance(
             continue
 
         shares = _vote_shares(rec)
-        original_winner, original_margin = _winner(shares)
+        original_winner, original_margin, _ = _winner(shares)
 
         # Find alliance parties present in this AC
         allied_shares = {p: shares.get(p, 0.0) for p in alliance_parties}
@@ -100,7 +101,14 @@ def simulate_alliance(
         if strongest_ally:
             projected[f"Alliance ({strongest_ally})"] = alliance_combined
 
-        proj_winner, proj_margin = _winner(projected)
+        proj_winner, proj_margin, proj_runner_up = _winner(projected)
+
+        # Determine alliance's rank in projected results
+        sorted_proj = sorted(projected.items(), key=lambda x: x[1], reverse=True)
+        alliance_key = f"Alliance ({strongest_ally})" if strongest_ally else ""
+        alliance_rank = next(
+            (i + 1 for i, (p, _) in enumerate(sorted_proj) if p == alliance_key), 0
+        )
 
         # Did the alliance flip this seat?
         flipped = (original_winner not in alliance_parties) and proj_winner.startswith("Alliance")
@@ -126,6 +134,8 @@ def simulate_alliance(
             "alliance_combined_share": alliance_combined,
             "projected_winner": proj_winner,
             "projected_margin": proj_margin,
+            "projected_runner_up": proj_runner_up,
+            "alliance_rank": alliance_rank,
             "flipped": flipped,
             "lost": lost,
         })
@@ -139,6 +149,154 @@ def simulate_alliance(
     )
     projected_alliance_seats = seats_with_alliance.get("Alliance", 0)
 
+    # --- Competitive fights: lost but within 5% margin ---
+    competitive_losses = [
+        r for r in results
+        if not r["flipped"] and not r["lost"]
+        and not r["projected_winner"].startswith("Alliance")
+        and r["projected_margin"] < 5
+        and r["alliance_combined_share"] > 0
+    ]
+    competitive_losses.sort(key=lambda r: r["projected_margin"])
+
+    # --- Demographic consolidation analysis ---
+    demo_keys = [
+        ("muslim_pct", "Muslim-majority (>40%)", lambda v: v > 40),
+        ("sc_pct", "SC-dominant (>20%)", lambda v: v > 20),
+        ("st_pct", "ST-dominant (>10%)", lambda v: v > 10),
+        ("urban_pct", "Urban (>50%)", lambda v: v > 50),
+        ("urban_pct", "Rural (<30% urban)", lambda v: v < 30),
+        ("literacy_pct", "Low literacy (<65%)", lambda v: v < 65),
+        ("worker_participation_pct", "High workers (>40%)", lambda v: v is not None and v > 40),
+    ]
+    demographic_analysis = []
+    for demo_field, demo_label, condition in demo_keys:
+        matching_acs = []
+        for r in results:
+            u = geo_units.get(r["ac_id"])
+            if not u:
+                continue
+            val = u.demographics.get(demo_field)
+            if val is not None and condition(val):
+                matching_acs.append(r)
+        if len(matching_acs) < 3:
+            continue
+        total_in_seg = len(matching_acs)
+        flipped_in_seg = sum(1 for r in matching_acs if r["flipped"])
+        competitive_in_seg = sum(
+            1 for r in matching_acs
+            if not r["flipped"] and not r["projected_winner"].startswith("Alliance")
+            and r["projected_margin"] < 5
+        )
+        won_in_seg = sum(1 for r in matching_acs if r["projected_winner"].startswith("Alliance"))
+        avg_alliance_share = round(
+            sum(r["alliance_combined_share"] for r in matching_acs) / total_in_seg, 1
+        )
+        # Compare to overall alliance average
+        overall_avg = round(
+            sum(r["alliance_combined_share"] for r in results if r["alliance_combined_share"] > 0)
+            / max(1, sum(1 for r in results if r["alliance_combined_share"] > 0)),
+            1,
+        )
+        demographic_analysis.append({
+            "segment": demo_label,
+            "total_acs": total_in_seg,
+            "alliance_wins": won_in_seg,
+            "flipped": flipped_in_seg,
+            "competitive_losses": competitive_in_seg,
+            "avg_alliance_share": avg_alliance_share,
+            "vs_overall": round(avg_alliance_share - overall_avg, 1),
+            "win_rate": round(won_in_seg / total_in_seg * 100, 1),
+        })
+    demographic_analysis.sort(key=lambda d: -d["avg_alliance_share"])
+
+    # --- Opponent distribution for flips and competitive losses ---
+    flip_by_opponent: dict[str, int] = {}
+    for r in results:
+        if r["flipped"]:
+            flip_by_opponent[r["original_winner"]] = flip_by_opponent.get(r["original_winner"], 0) + 1
+    comp_by_opponent: dict[str, int] = {}
+    for r in competitive_losses:
+        w = r["projected_winner"]
+        comp_by_opponent[w] = comp_by_opponent.get(w, 0) + 1
+
+    # Margin histogram buckets for competitive losses
+    margin_hist = {"0-1%": 0, "1-2%": 0, "2-3%": 0, "3-4%": 0, "4-5%": 0}
+    for r in competitive_losses:
+        m = r["projected_margin"]
+        if m < 1:
+            margin_hist["0-1%"] += 1
+        elif m < 2:
+            margin_hist["1-2%"] += 1
+        elif m < 3:
+            margin_hist["2-3%"] += 1
+        elif m < 4:
+            margin_hist["3-4%"] += 1
+        else:
+            margin_hist["4-5%"] += 1
+
+    # --- Key Discoveries ---
+    discoveries: list[dict] = []
+    # 1. Strongest demographic hold
+    if demographic_analysis:
+        best_demo = max(demographic_analysis, key=lambda d: d["win_rate"])
+        if best_demo["win_rate"] > 0:
+            discoveries.append({
+                "type": "strength",
+                "title": f"Strongest hold: {best_demo['segment']}",
+                "detail": f"Alliance wins {best_demo['win_rate']}% of {best_demo['total_acs']} ACs in this segment, {best_demo['vs_overall']:+.1f}% above average",
+            })
+        # Weakest / opportunity
+        worst_demo = min(demographic_analysis, key=lambda d: d["win_rate"])
+        if worst_demo["total_acs"] >= 5 and worst_demo != best_demo:
+            discoveries.append({
+                "type": "weakness",
+                "title": f"Weakest segment: {worst_demo['segment']}",
+                "detail": f"Only {worst_demo['win_rate']}% win rate across {worst_demo['total_acs']} ACs, {worst_demo['vs_overall']:+.1f}% vs average",
+            })
+        # Best opportunity — high competitive losses
+        opp_demo = max(demographic_analysis, key=lambda d: d["competitive_losses"])
+        if opp_demo["competitive_losses"] >= 3:
+            discoveries.append({
+                "type": "opportunity",
+                "title": f"Biggest opportunity: {opp_demo['segment']}",
+                "detail": f"{opp_demo['competitive_losses']} close losses in {opp_demo['total_acs']} ACs — small swing could flip these seats",
+            })
+
+    # 2. Dominant opponent analysis
+    if comp_by_opponent:
+        top_opp = max(comp_by_opponent, key=lambda k: comp_by_opponent[k])
+        discoveries.append({
+            "type": "threat",
+            "title": f"Main barrier: {top_opp}",
+            "detail": f"{top_opp} blocks alliance in {comp_by_opponent[top_opp]} of {len(competitive_losses)} close fights",
+        })
+
+    # 3. Near-win concentration
+    near_wins = [r for r in competitive_losses if r["projected_margin"] < 2]
+    if len(near_wins) >= 3:
+        districts: dict[str, int] = {}
+        for r in near_wins:
+            d = r.get("district", "")
+            districts[d] = districts.get(d, 0) + 1
+        top_dist = max(districts, key=lambda k: districts[k])
+        if districts[top_dist] >= 2:
+            discoveries.append({
+                "type": "opportunity",
+                "title": f"Near-win cluster: {top_dist}",
+                "detail": f"{districts[top_dist]} seats lost by <2% in this district alone — targeted campaign could flip them",
+            })
+
+    # 4. Cross-demographic pattern: find strongest interaction
+    for da in demographic_analysis:
+        if da["flipped"] >= 2 and da["win_rate"] > 50:
+            discoveries.append({
+                "type": "strength",
+                "title": f"Flip engine: {da['segment']}",
+                "detail": f"Alliance flipped {da['flipped']} seats in this segment with {da['avg_alliance_share']}% combined vote — this is where consolidation works best",
+            })
+            break
+
     return {
         "alliance_parties": alliance_parties,
         "transfer_rate": transfer_rate,
@@ -149,10 +307,27 @@ def simulate_alliance(
             "seat_gain": projected_alliance_seats - original_alliance_seats,
             "flipped_seats": sum(1 for r in results if r["flipped"]),
             "lost_seats": sum(1 for r in results if r["lost"]),
+            "competitive_losses": len(competitive_losses),
+            "flip_by_opponent": flip_by_opponent,
+            "comp_by_opponent": comp_by_opponent,
+            "margin_histogram": margin_hist,
         },
         "seats_without_alliance": seats_without,
         "seats_with_alliance": seats_with_alliance,
         "acs": results,
+        "competitive_losses": [
+            {
+                "ac_id": r["ac_id"], "name": r["name"], "district": r["district"],
+                "alliance_share": r["alliance_combined_share"],
+                "winner": r["projected_winner"], "margin": r["projected_margin"],
+                "alliance_candidate": r["alliance_candidate"],
+                "runner_up": r["projected_runner_up"],
+                "alliance_rank": r["alliance_rank"],
+            }
+            for r in competitive_losses
+        ],
+        "demographic_consolidation": demographic_analysis,
+        "key_discoveries": discoveries,
     }
 
 

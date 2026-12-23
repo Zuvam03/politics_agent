@@ -1,4 +1,4 @@
-import type { StateInfo, ScenarioConfig, SolutionSummary, MapSolution, PCInfo, VoteOverride, OverridePreview, ACFragility, ACProfile, PatternInsight, AllianceSimResult, AlliancePresets } from '../types'
+import type { StateInfo, ScenarioConfig, SolutionSummary, MapSolution, PCInfo, VoteOverride, OverridePreview, ACFragility, ACProfile, PatternInsight, AllianceSimResult, AlliancePresets, PartyIntelligence } from '../types'
 
 const BASE = '/api'
 
@@ -122,6 +122,10 @@ export async function getCorrelation(metric: string, party: string): Promise<{
 }
 
 // Alliance endpoints
+export async function getPartyIntelligence(party: string): Promise<PartyIntelligence> {
+  return fetchJson(`/intel/party/${encodeURIComponent(party)}`)
+}
+
 export async function getAlliancePresets(): Promise<AlliancePresets> {
   return fetchJson('/intel/alliance/presets')
 }

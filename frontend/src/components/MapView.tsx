@@ -88,29 +88,19 @@ export default function MapView({ geoData, solutionGeojson, acChanges, mapLayer,
           id: 'ac-fill',
           type: 'fill',
           source: 'ac-data',
-          paint: {
-            'fill-color': colorExpr,
-            'fill-opacity': 0.5,
-          },
+          paint: { 'fill-color': colorExpr, 'fill-opacity': 0.5 },
         })
         map.addLayer({
           id: 'ac-outline',
           type: 'line',
           source: 'ac-data',
-          paint: {
-            'line-color': '#ffffff',
-            'line-width': 0.5,
-            'line-opacity': 0.6,
-          },
+          paint: { 'line-color': '#ffffff', 'line-width': 0.5, 'line-opacity': 0.6 },
         })
       }
     }
 
-    if (map.isStyleLoaded()) {
-      addLayers()
-    } else {
-      map.on('load', addLayers)
-    }
+    if (map.isStyleLoaded()) addLayers()
+    else map.on('load', addLayers)
   }, [geoData])
 
   useEffect(() => {
@@ -125,29 +115,16 @@ export default function MapView({ geoData, solutionGeojson, acChanges, mapLayer,
 
         const partyColors: [string, string][] = Object.entries(PARTY_COLORS)
         const colorExpr: any[] = ['match', ['get', 'winner']]
-        partyColors.forEach(([party, color]) => {
-          colorExpr.push(party, color)
-        })
+        partyColors.forEach(([party, color]) => { colorExpr.push(party, color) })
         colorExpr.push('#666')
 
         map.addLayer({
-          id: 'constituency-fill',
-          type: 'fill',
-          source: 'constituency-data',
-          paint: {
-            'fill-color': colorExpr,
-            'fill-opacity': 0.6,
-          },
+          id: 'constituency-fill', type: 'fill', source: 'constituency-data',
+          paint: { 'fill-color': colorExpr, 'fill-opacity': 0.6 },
         })
         map.addLayer({
-          id: 'constituency-outline',
-          type: 'line',
-          source: 'constituency-data',
-          paint: {
-            'line-color': '#ffffff',
-            'line-width': 1.5,
-            'line-opacity': 0.9,
-          },
+          id: 'constituency-outline', type: 'line', source: 'constituency-data',
+          paint: { 'line-color': '#ffffff', 'line-width': 1.5, 'line-opacity': 0.9 },
         })
       }
 
@@ -162,11 +139,8 @@ export default function MapView({ geoData, solutionGeojson, acChanges, mapLayer,
       }
     }
 
-    if (map.isStyleLoaded()) {
-      addConstituencyLayers()
-    } else {
-      map.on('load', addConstituencyLayers)
-    }
+    if (map.isStyleLoaded()) addConstituencyLayers()
+    else map.on('load', addConstituencyLayers)
   }, [solutionGeojson, mapLayer])
 
   useEffect(() => {
@@ -179,47 +153,21 @@ export default function MapView({ geoData, solutionGeojson, acChanges, mapLayer,
 
         const partyColors: [string, string][] = Object.entries(PARTY_COLORS)
         const colorExpr: any[] = ['match', ['get', 'winner']]
-        partyColors.forEach(([party, color]) => {
-          colorExpr.push(party, color)
-        })
+        partyColors.forEach(([party, color]) => { colorExpr.push(party, color) })
         colorExpr.push('#666')
 
         map.addLayer({
-          id: 'ac-changes-fill',
-          type: 'fill',
-          source: 'ac-changes',
+          id: 'ac-changes-fill', type: 'fill', source: 'ac-changes',
           paint: {
-            'fill-color': [
-              'case',
-              ['get', 'changed'],
-              colorExpr,
-              '#555555',
-            ] as any,
-            'fill-opacity': [
-              'case',
-              ['get', 'changed'],
-              0.7,
-              0.15,
-            ] as any,
+            'fill-color': ['case', ['get', 'changed'], colorExpr, '#555555'] as any,
+            'fill-opacity': ['case', ['get', 'changed'], 0.7, 0.15] as any,
           },
         })
         map.addLayer({
-          id: 'ac-changes-outline',
-          type: 'line',
-          source: 'ac-changes',
+          id: 'ac-changes-outline', type: 'line', source: 'ac-changes',
           paint: {
-            'line-color': [
-              'case',
-              ['get', 'changed'],
-              '#ffffff',
-              '#444444',
-            ] as any,
-            'line-width': [
-              'case',
-              ['get', 'changed'],
-              1.0,
-              0.3,
-            ] as any,
+            'line-color': ['case', ['get', 'changed'], '#ffffff', '#444444'] as any,
+            'line-width': ['case', ['get', 'changed'], 1.0, 0.3] as any,
             'line-opacity': 0.8,
           },
         })
@@ -232,7 +180,6 @@ export default function MapView({ geoData, solutionGeojson, acChanges, mapLayer,
         map.setLayoutProperty('ac-changes-fill', 'visibility', showChanges ? 'visible' : 'none')
         map.setLayoutProperty('ac-changes-outline', 'visibility', showChanges ? 'visible' : 'none')
       }
-
       if (showChanges) {
         if (map.getLayer('ac-fill')) map.setLayoutProperty('ac-fill', 'visibility', 'none')
         if (map.getLayer('ac-outline')) map.setLayoutProperty('ac-outline', 'visibility', 'none')
@@ -241,11 +188,8 @@ export default function MapView({ geoData, solutionGeojson, acChanges, mapLayer,
       }
     }
 
-    if (map.isStyleLoaded()) {
-      updateChangesLayer()
-    } else {
-      map.on('load', updateChangesLayer)
-    }
+    if (map.isStyleLoaded()) updateChangesLayer()
+    else map.on('load', updateChangesLayer)
   }, [acChanges, showChangesOnly])
 
   useEffect(() => {
@@ -253,9 +197,7 @@ export default function MapView({ geoData, solutionGeojson, acChanges, mapLayer,
     if (!map) return
 
     const popup = new maplibregl.Popup({
-      closeButton: false,
-      closeOnClick: false,
-      className: 'tooltip-popup',
+      closeButton: false, closeOnClick: false, className: 'tooltip-popup',
     })
     popupRef.current = popup
 
@@ -263,8 +205,7 @@ export default function MapView({ geoData, solutionGeojson, acChanges, mapLayer,
       const activeLayer = showChangesOnly && acChanges
         ? 'ac-changes-fill'
         : mapLayer === 'constituency' && solutionGeojson
-          ? 'constituency-fill'
-          : 'ac-fill'
+          ? 'constituency-fill' : 'ac-fill'
 
       if (!map.getLayer(activeLayer)) return
 
@@ -287,9 +228,7 @@ export default function MapView({ geoData, solutionGeojson, acChanges, mapLayer,
           Pop: ${Number(props.population).toLocaleString()}<br/>
           Winner: <span style="color:${PARTY_COLORS[props.winner] || '#fff'}">${props.winner}</span><br/>
           Margin: ${(Number(props.winning_margin) * 100).toFixed(1)}%<br/>
-          ${Object.entries(shares).map(([p, s]) =>
-            `${p}: ${((s as number) * 100).toFixed(1)}%`
-          ).join('<br/>')}
+          ${Object.entries(shares).map(([p, s]) => `${p}: ${((s as number) * 100).toFixed(1)}%`).join('<br/>')}
         `
       } else if (activeLayer === 'ac-changes-fill') {
         const changed = props.changed === true || props.changed === 'true'
@@ -299,7 +238,7 @@ export default function MapView({ geoData, solutionGeojson, acChanges, mapLayer,
           Constituency: ${props.constituency_id}<br/>
           Current PC: ${props.current_pc}<br/>
           Winner: <span style="color:${PARTY_COLORS[props.winner] || '#fff'}">${props.winner}</span><br/>
-          <span style="color:${changed ? '#ff9800' : '#4caf50'}">${changed ? 'Changed' : 'Unchanged'}</span>
+          <span style="color:${changed ? '#ffa726' : '#4caf50'}">${changed ? 'Changed' : 'Unchanged'}</span>
         `
       } else {
         html = `
@@ -313,56 +252,53 @@ export default function MapView({ geoData, solutionGeojson, acChanges, mapLayer,
     }
 
     map.on('mousemove', onMouseMove)
-    return () => {
-      map.off('mousemove', onMouseMove)
-      popup.remove()
-    }
+    return () => { map.off('mousemove', onMouseMove); popup.remove() }
   }, [mapLayer, solutionGeojson, showChangesOnly, acChanges])
 
   return (
     <>
-      <div className="map-overlay">
-        <button
-          className={`btn ${mapLayer === 'ac' ? 'active' : ''}`}
-          onClick={() => onLayerChange('ac')}
-        >
-          Assembly Constituencies
-        </button>
-        {hasSolutions && (
+      <div className="map-header">
+        <div className="map-tabs">
           <button
-            className={`btn ${mapLayer === 'constituency' ? 'active' : ''}`}
-            onClick={() => { setShowChangesOnly(false); onLayerChange('constituency') }}
+            className={`map-tab ${mapLayer === 'ac' && !showChangesOnly ? 'active' : ''}`}
+            onClick={() => { setShowChangesOnly(false); onLayerChange('ac') }}
           >
-            Generated Map
+            Assembly view
           </button>
-        )}
-        {acChanges && (
-          <button
-            className={`btn ${showChangesOnly ? 'active' : ''}`}
-            onClick={() => {
-              setShowChangesOnly(prev => !prev)
-              if (!showChangesOnly) onLayerChange('ac')
-            }}
-            style={showChangesOnly ? { background: '#ff9800', borderColor: '#ff9800' } : {}}
-          >
-            Show Changes
-          </button>
-        )}
+          {hasSolutions && (
+            <button
+              className={`map-tab ${mapLayer === 'constituency' && !showChangesOnly ? 'active' : ''}`}
+              onClick={() => { setShowChangesOnly(false); onLayerChange('constituency') }}
+            >
+              Generated map
+            </button>
+          )}
+          {acChanges && (
+            <button
+              className={`map-tab ${showChangesOnly ? 'active' : ''}`}
+              onClick={() => {
+                setShowChangesOnly(prev => !prev)
+                if (!showChangesOnly) onLayerChange('ac')
+              }}
+              style={showChangesOnly ? { background: 'var(--warning-bg)', color: 'var(--warning)' } : {}}
+            >
+              Show changes
+            </button>
+          )}
+        </div>
       </div>
 
-      <div ref={containerRef} style={{ width: '100%', height: '100%' }} />
+      <div ref={containerRef} style={{ width: '100%', height: 440 }} />
 
-      {mapLayer === 'constituency' && solutionGeojson && (
-        <div className="legend">
-          <div className="legend-title">Winner</div>
-          {Object.entries(PARTY_COLORS).map(([party, color]) => (
-            <div className="legend-item" key={party}>
-              <div className="legend-swatch" style={{ background: color }} />
-              <span>{party}</span>
-            </div>
-          ))}
-        </div>
-      )}
+      <div className="map-legend-bar">
+        {Object.entries(PARTY_COLORS).slice(0, 6).map(([party, color]) => (
+          <div className="map-legend-item" key={party}>
+            <div className="map-legend-swatch" style={{ background: color }} />
+            <span>{party}</span>
+          </div>
+        ))}
+        <span style={{ marginLeft: 'auto', fontSize: 11, color: 'var(--text-muted)' }}>Data: ECI, Census 2011</span>
+      </div>
     </>
   )
 }

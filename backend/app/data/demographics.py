@@ -22,26 +22,21 @@ def _load_census_2011() -> dict[str, dict[str, float]]:
         print(f"  WARNING: Census 2011 data not found at {path}")
         return {}
 
+    int_fields = {"population", "sex_ratio", "pop_density", "area_sq_km"}
     result: dict[str, dict[str, float]] = {}
     with open(path, encoding="utf-8") as f:
         reader = csv.DictReader(f)
         for row in reader:
             district = row["district"].strip()
-            result[district] = {
-                "population": int(row["population"]),
-                "hindu_pct": float(row["hindu_pct"]),
-                "muslim_pct": float(row["muslim_pct"]),
-                "christian_pct": float(row["christian_pct"]),
-                "other_religion_pct": float(row["other_religion_pct"]),
-                "sc_pct": float(row["sc_pct"]),
-                "st_pct": float(row["st_pct"]),
-                "literacy_pct": float(row["literacy_pct"]),
-                "male_literacy_pct": float(row["male_literacy_pct"]),
-                "female_literacy_pct": float(row["female_literacy_pct"]),
-                "urban_pct": float(row["urban_pct"]),
-                "sex_ratio": int(row["sex_ratio"]),
-                "pop_density": int(row["pop_density"]),
-            }
+            d: dict[str, float] = {}
+            for key, val in row.items():
+                if key == "district":
+                    continue
+                try:
+                    d[key] = int(val) if key in int_fields else float(val)
+                except (ValueError, TypeError):
+                    pass
+            result[district] = d
     return result
 
 

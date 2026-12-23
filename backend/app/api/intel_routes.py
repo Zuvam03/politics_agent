@@ -12,6 +12,7 @@ from app.services.intel import (
     compute_swing_analysis,
     detect_patterns,
     detect_cross_election_patterns,
+    compute_party_intelligence,
 )
 from app.services.alliance import (
     PRESET_ALLIANCES,
@@ -157,6 +158,14 @@ def get_demographic_correlation(
         "point_count": len(points),
         "points": points,
     }
+
+
+@router.get("/api/intel/party/{party}")
+def get_party_intelligence(party: str):
+    """Full party intelligence: SWOT, demographics, regions, voter recovery."""
+    return compute_party_intelligence(
+        party, store.geo_units, store.election_records, store.elections
+    )
 
 
 # --- Alliance endpoints ---

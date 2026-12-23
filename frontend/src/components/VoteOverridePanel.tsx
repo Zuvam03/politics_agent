@@ -78,41 +78,44 @@ export default function VoteOverridePanel({ acList, parties, overrides, election
   const overrideCount = Object.keys(overrides).length
 
   return (
-    <div className="section">
+    <div style={{ marginTop: 16, borderTop: '1px solid var(--border)', paddingTop: 16 }}>
       <div
-        className="section-title"
-        style={{ cursor: 'pointer', userSelect: 'none' }}
+        className="section-collapse-header"
         onClick={() => setExpanded(!expanded)}
       >
-        Vote Overrides {overrideCount > 0 && `(${overrideCount})`} {expanded ? '▾' : '▸'}
+        <span className="title">
+          Vote overrides {overrideCount > 0 && <span style={{ color: 'var(--accent-text)', fontWeight: 400, fontSize: 12 }}>({overrideCount})</span>}
+        </span>
+        <span className="arrow" style={{ transform: expanded ? 'rotate(90deg)' : 'rotate(0deg)' }}>▶</span>
       </div>
 
       {expanded && (
-        <>
+        <div style={{ paddingTop: 8 }}>
           {/* Existing overrides */}
           {overrideCount > 0 && (
-            <div style={{ marginBottom: 8 }}>
+            <div style={{ marginBottom: 12 }}>
               {Object.entries(overrides).map(([acId, ov]) => {
                 const ac = acList.find(a => a.id === acId)
                 return (
                   <div key={acId} style={{
                     display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                    padding: '3px 6px', marginBottom: 2, background: 'rgba(255,255,255,0.05)',
-                    borderRadius: 4, fontSize: 11,
+                    padding: '8px 12px', marginBottom: 4, background: 'var(--bg-inset)',
+                    borderRadius: 'var(--radius-sm)', fontSize: 12,
                   }}>
                     <span style={{ flex: 1 }}>
                       <strong>{ac?.name ?? acId}</strong>
                       {Object.entries(ov.delta_shares).map(([p, d]) => (
                         <span key={p} style={{
-                          marginLeft: 6,
-                          color: d > 0 ? '#4caf50' : '#f44336',
+                          marginLeft: 8,
+                          color: d > 0 ? 'var(--success)' : 'var(--danger)',
+                          fontWeight: 500,
                         }}>
                           {p}: {d > 0 ? '+' : ''}{d}%
                         </span>
                       ))}
                     </span>
                     <button
-                      style={{ background: 'none', border: 'none', color: '#f44336', cursor: 'pointer', padding: '0 4px' }}
+                      style={{ background: 'none', border: 'none', color: 'var(--danger)', cursor: 'pointer', padding: '0 4px', fontSize: 14 }}
                       onClick={() => handleRemoveOverride(acId)}
                     >✕</button>
                   </div>
@@ -122,8 +125,8 @@ export default function VoteOverridePanel({ acList, parties, overrides, election
           )}
 
           {/* Add new override */}
-          <div className="field">
-            <label>Select AC</label>
+          <div style={{ marginBottom: 12 }}>
+            <label className="form-label">Select AC</label>
             <select
               value={selectedAc}
               onChange={e => {
@@ -131,7 +134,7 @@ export default function VoteOverridePanel({ acList, parties, overrides, election
                 setDeltas({})
                 setPreview(null)
               }}
-              style={{ fontSize: 11 }}
+              className="form-select"
             >
               <option value="">-- Choose an AC --</option>
               {acList.map(ac => (
@@ -144,17 +147,17 @@ export default function VoteOverridePanel({ acList, parties, overrides, election
 
           {selectedAc && (
             <>
-              <div style={{ fontSize: 11, color: 'var(--text-secondary)', marginBottom: 4 }}>
+              <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 8 }}>
                 Delta mode: adjust vote share % (must sum to 0)
               </div>
               {displayParties.map(party => (
                 <div key={party} style={{
-                  display: 'flex', alignItems: 'center', gap: 6,
-                  marginBottom: 2, fontSize: 11,
+                  display: 'flex', alignItems: 'center', gap: 8,
+                  marginBottom: 6, fontSize: 12,
                 }}>
                   <span style={{
-                    width: 40,
-                    color: PARTY_COLORS[party] || '#9e9e9e',
+                    width: 46,
+                    color: PARTY_COLORS[party] || '#78909c',
                     fontWeight: 600,
                   }}>{party}</span>
                   <input
@@ -165,20 +168,17 @@ export default function VoteOverridePanel({ acList, parties, overrides, election
                       ...prev,
                       [party]: parseFloat(e.target.value) || 0,
                     }))}
-                    style={{
-                      width: 60, padding: '2px 4px',
-                      background: 'var(--bg-secondary)', border: '1px solid var(--border)',
-                      color: 'var(--text-primary)', borderRadius: 3, fontSize: 11,
-                    }}
+                    className="form-input"
+                    style={{ width: 70, padding: '6px 10px' }}
                   />
-                  <span style={{ color: 'var(--text-secondary)' }}>%</span>
+                  <span style={{ color: 'var(--text-muted)' }}>%</span>
                   {preview && (
-                    <span style={{ color: 'var(--text-secondary)' }}>
-                      {((preview.historical_shares[party] ?? 0) * 100).toFixed(1)}→
+                    <span style={{ color: 'var(--text-muted)', fontSize: 11 }}>
+                      {((preview.historical_shares[party] ?? 0) * 100).toFixed(1)} →{' '}
                       <strong style={{
                         color: (preview.projected_shares[party] ?? 0) > (preview.historical_shares[party] ?? 0)
-                          ? '#4caf50' : (preview.projected_shares[party] ?? 0) < (preview.historical_shares[party] ?? 0)
-                          ? '#f44336' : 'var(--text-secondary)',
+                          ? 'var(--success)' : (preview.projected_shares[party] ?? 0) < (preview.historical_shares[party] ?? 0)
+                          ? 'var(--danger)' : 'var(--text-muted)',
                       }}>
                         {((preview.projected_shares[party] ?? 0) * 100).toFixed(1)}%
                       </strong>
@@ -187,23 +187,23 @@ export default function VoteOverridePanel({ acList, parties, overrides, election
                 </div>
               ))}
               <div style={{
-                fontSize: 11, marginTop: 4,
-                color: Math.abs(deltaSum) > 0.5 ? '#f44336' : 'var(--text-secondary)',
+                fontSize: 12, marginTop: 8,
+                color: Math.abs(deltaSum) > 0.5 ? 'var(--danger)' : 'var(--text-muted)',
               }}>
                 Net: {deltaSum > 0 ? '+' : ''}{deltaSum.toFixed(1)}%
                 {Math.abs(deltaSum) > 0.5 && ' (must be 0)'}
               </div>
               <button
-                className="btn"
-                style={{ marginTop: 4, padding: '3px 10px', fontSize: 11 }}
+                className="btn-primary"
+                style={{ marginTop: 12, padding: '8px 16px', fontSize: 13 }}
                 onClick={handleAddOverride}
                 disabled={Math.abs(deltaSum) > 0.5 || Object.values(deltas).every(d => d === 0)}
               >
-                Add Override
+                Add override
               </button>
             </>
           )}
-        </>
+        </div>
       )}
     </div>
   )
